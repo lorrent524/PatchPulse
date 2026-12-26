@@ -60,7 +60,7 @@ To regenerate the standalone page, its embedded copy and the [daily CSV](results
 
 ## License and credits
 
-Original project code is provided under the [MIT License](LICENSE), copyright 2026 Atristraya. The license does not extend to player content, third-party material or the underlying game. See the [Unicode notice](docs/UNICODE-NOTICE.txt) for the normalization data. The aggregate research tables and editorial text are distinct from the project code.
+Original project code is provided under the [MIT License](LICENSE), copyright 2026 Atristraya. The license does not extend to player content, third-party material or the underlying game. See the [Unicode notice](docs/UNICODE-NOTICE.txt) for the normalization data. The aggregate research tables and editorial text are outside this MIT grant.
 
 By Atristraya. Developed with Codex, with feedback from Claude. Independent project, unaffiliated with Team Cherry, Team Cart Fix or Valve.
 

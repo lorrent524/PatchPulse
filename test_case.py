@@ -38,6 +38,12 @@ class PublicCase(unittest.TestCase):
     def test_version_evidence_requires_two_explicit_mentions(self):
         self.assertEqual(association({"BV": 2, "IU": 3, "NN": 4})["explicit"], 2)
 
+    def test_receipt_points_to_the_public_checker(self):
+        record = load(ROOT / "data/date-receipt.json")
+        for field, mode in (("offline", "--check"), ("online", "--fetch")):
+            self.assertEqual(record[field].split()[-2:], ["src/check_dates.py", mode])
+        self.assertTrue((ROOT / "src/check_dates.py").is_file())
+
     def test_calendar_gap_is_rejected(self):
         self.data["days"].pop("2025-10-14")
         with self.assertRaisesRegex(ValueError, "calendar"):

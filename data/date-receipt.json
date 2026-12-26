@@ -22,7 +22,7 @@
       "utc": "2025-10-16T03:48:11Z"
     }
   },
-  "offline": "python -B -X utf8 tools/source075.py --check",
-  "online": "python -B -X utf8 tools/source075.py --fetch",
+  "offline": "python -B -X utf8 src/check_dates.py --check",
+  "online": "python -B -X utf8 src/check_dates.py --fetch",
   "limits": "Offline verification compares each date title to its Unix timestamp and to the saved UTC records. Authenticating the HTML digest and HTML positions requires the original Internet Archive capture."
 }

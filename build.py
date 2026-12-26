@@ -57,7 +57,7 @@ def compute():
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="Replace the two generated files")
+    parser.add_argument("--write", action="store_true", help="Rebuild the case page, refresh its copy in the workbench, and write the daily CSV")
     args = parser.parse_args()
     outputs = compute()
     for name, result in outputs.items():

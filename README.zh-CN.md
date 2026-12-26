@@ -36,7 +36,7 @@ python build.py
 python -m unittest -v
 ```
 
-第一个命令从公开汇总重算 51 天和四期结果，核对页面、分类表、核查单及公告时间。第二个命令运行九项测试。执行 `python build.py --write` 可重新生成离线页面与逐日表。
+第一个命令从公开汇总重算 51 天和四期结果，核对页面、分类表、核查单及公告时间。第二个命令运行十项测试。执行 `python build.py --write` 可重新生成离线页面与逐日表。
 
 ## 能验证到哪一步
 
@@ -46,6 +46,6 @@ python -m unittest -v
 
 ## 署名与许可
 
-项目原创代码按 [MIT 许可证](LICENSE) 提供，署名 Atristraya。许可范围不包含评测原文、游戏内容及第三方材料。Unicode 数据遵循[原许可声明](docs/UNICODE-NOTICE.txt)。研究汇总表与案例文案单独列示。
+项目原创代码按 [MIT 许可证](LICENSE) 提供，署名 Atristraya。许可范围不包含评测原文、游戏内容及第三方材料。Unicode 数据遵循[原许可声明](docs/UNICODE-NOTICE.txt)。本次 MIT 授权不含研究汇总表与案例文案。
 
 PatchPulse 0.7.5 · Atristraya · 独立作品集项目。使用 Codex 辅助开发和评测判读，Claude 参与审查。
