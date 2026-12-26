@@ -1,0 +1,41 @@
+{
+  "app": 1030300,
+  "game": "Hollow Knight: Silksong",
+  "publisher": "Team Cherry",
+  "timezone": "UTC",
+  "events": [
+    {
+      "id": "first_beta",
+      "description": "A first revision of the Simplified Chinese text was available on the opt-in public beta branch in build 1.0.28954.",
+      "posted_utc": "2025-10-16T03:45:56Z",
+      "timestamp": 1760586356,
+      "edited_utc": "2025-10-16T03:48:11Z",
+      "edited_timestamp": 1760586491,
+      "source": "https://steamcommunity.com/app/1030300/discussions/0/506216918921794871/",
+      "archive": "https://web.archive.org/web/20251018180838/https://steamcommunity.com/app/1030300/discussions/0/506216918921794871/",
+      "evidence": "Archived Steam developer post. Matched forum_op_506216918921794871, span.date[data-timestamp] and separate forum_audit edit. Steam displayed 15 Oct 2025, 20:45:56 PDT. The live discussion can redirect to a forum list.",
+      "corroboration": "https://technode.com/2025/10/16/hollow-knight-silksong-beta-update-addresses-controversial-chinese-translation/"
+    },
+    {
+      "id": "cart_fix_beta",
+      "description": "The opt-in beta switched to a translation by fan group Team Cart Fix. This update also changed controller support.",
+      "posted_utc": "2025-10-28T07:57:40Z",
+      "timestamp": 1761638260,
+      "edited_utc": "2025-11-06T05:55:05Z",
+      "edited_timestamp": 1762408505,
+      "source": "https://steamcommunity.com/app/1030300/discussions/0/603045243319975841/",
+      "evidence": "Steam developer post and separate edit data-timestamp fields. The edited post lists 1.0.29235. That version number cannot be dated to the initial post from this source alone."
+    },
+    {
+      "id": "patch_4_pc",
+      "description": "Patch 4, version 1.0.29242, brought the Team Cart Fix translation to the regular PC release. The translation had previously been available as a mod.",
+      "posted_utc": "2025-11-07T04:53:53Z",
+      "timestamp": 1762491233,
+      "source": "https://steamcommunity.com/games/1030300/announcements/detail/595164831678464451",
+      "api": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1030300&enddate=1762600000&count=12&maxlength=1",
+      "evidence": "Steam news date field for version 1.0.29242. The developer blog confirms PC availability, authorship of the translation and prior mod distribution.",
+      "corroboration": "https://www.teamcherry.com.au/blog/silksong-patch-4/"
+    }
+  ],
+  "limits": "Dates are UTC announcement timestamps. They are neither exact deployment times nor evidence of which build any reviewer played. Whole-day periods include pre-announcement hours on each boundary day."
+}

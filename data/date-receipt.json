@@ -1,0 +1,28 @@
+{
+  "original": "https://steamcommunity.com/app/1030300/discussions/0/506216918921794871/",
+  "capture": "https://web.archive.org/web/20251018180838id_/https://steamcommunity.com/app/1030300/discussions/0/506216918921794871/",
+  "main_div_id": "forum_op_506216918921794871",
+  "purpose": "Steam first Chinese beta announcement. The publishing time does not establish a build deployment time.",
+  "method": "Inside the unique main post div, select .forum_op_header span.date[data-timestamp] and the separate .forum_audit span[data-timestamp]. Keep only the two opening tags.",
+  "digest_basis": "Entire HTTP 200 response body after gzip decoding, prior to UTF-8 conversion. Offsets count bytes from zero.",
+  "receipt": {
+    "memento_utc": "2025-10-18T18:08:38Z",
+    "html_bytes": 117816,
+    "html_sha256": "28739496b86d2300811621291fbe6ca0ff504bfd4cfb1bdb8d84ec12d0f93d21",
+    "posted": {
+      "opening_tag": "<span class=\"date\" title=\"October 15, 2025 @ 8:45:56 pm PDT\" data-timestamp=\"1760586356\">",
+      "offset": 34729,
+      "timestamp": 1760586356,
+      "utc": "2025-10-16T03:45:56Z"
+    },
+    "edited": {
+      "opening_tag": "<span  title=\"October 15, 2025 @ 8:48:11 pm PDT\" data-timestamp=\"1760586491\">",
+      "offset": 41322,
+      "timestamp": 1760586491,
+      "utc": "2025-10-16T03:48:11Z"
+    }
+  },
+  "offline": "python -B -X utf8 tools/source075.py --check",
+  "online": "python -B -X utf8 tools/source075.py --fetch",
+  "limits": "Offline verification compares each date title to its Unix timestamp and to the saved UTC records. Authenticating the HTML digest and HTML positions requires the original Internet Archive capture."
+}

@@ -1,0 +1,70 @@
+{
+  "labels": {
+    "1": "文风与角色口吻",
+    "2": "难懂或不顺",
+    "3": "原意偏差与增删",
+    "4": "网络梗与出戏",
+    "5": "译名与术语",
+    "6": "文字呈现与语言支持",
+    "7": "其他具体问题",
+    "G": "只表达不满"
+  },
+  "briefs": {
+    "1": {
+      "zh": "有评测认为对话刻意仿古，文言和白话混杂，人物说话的口吻不自然。单纯不喜欢文风，不自动归为错译。",
+      "title": "Register and character voice",
+      "signal": "Readers objected to ornate phrasing and shifts between classical and conversational Chinese.",
+      "check": "Compare each speaker’s adjacent lines in the launch and current scripts. Ask a Chinese editor to distinguish deliberate characterization from an accidental shift in register.",
+      "unknown": "Affected speakers, line IDs and current build coverage."
+    },
+    "2": {
+      "zh": "玩家有时能认出每个字，却难以把一句话读顺，或读完碑文和对话仍不清楚剧情。提到故事本身复杂，不能自动归因于翻译。",
+      "title": "Reading comprehension",
+      "signal": "Some players struggled to follow Chinese dialogue or inscriptions and described the phrasing as unnatural.",
+      "check": "Read the passage in its scene, then have a reader paraphrase who did what and why. Compare the intended meaning and the current Chinese text before changing it.",
+      "unknown": "Whether the difficulty stems from the original writing or its translation. Exact passages and builds require verification."
+    },
+    "3": {
+      "zh": "争议集中在译文是否改了原意、加了原文没有的解释，或遗漏了信息。需要调出对应原文逐句核实。",
+      "title": "Meaning, omissions and additions",
+      "signal": "Players questioned whether the Chinese text altered story details, added interpretation or omitted information.",
+      "check": "Align source and translated versions of dialogue and journal entries by string ID. Review omissions, added motives and changes to the information revealed.",
+      "unknown": "Which lines actually differ and whether the differences remain in the current build."
+    },
+    "4": {
+      "zh": "有玩家觉得突兀的流行语或不合场景的表达让人出戏。评论者自己玩梗，与译文中出现梗是两回事。",
+      "title": "Immersion and contemporary references",
+      "signal": "Some wording was perceived as a distracting reference or as out of place in its scene.",
+      "check": "Inspect the in-game sentence and surrounding dialogue before attributing a joke to the translation. Confirm the intended tone with the writer.",
+      "unknown": "The exact in-game wording and whether the apparent reference was deliberate."
+    },
+    "5": {
+      "zh": "有意见指向地名、角色和头衔的译法，也有玩家认为改名后反而更绕口。不同名称偏好需要与实际不一致分开。",
+      "title": "Names and terminology",
+      "signal": "Players questioned choices of location names, character names or titles. A preference does not establish inconsistent usage.",
+      "check": "Compare map labels, journal entries and dialogue against a shared glossary. Track where a changed name may interfere with navigation or recognition.",
+      "unknown": "Which strings are inconsistent, which are preferences and which versions players saw."
+    },
+    "6": {
+      "zh": "两轮都指出文字呈现或语言支持问题的记录只出现在第一期。先区分是否能选对语言、是否能正确显示文字，再核查翻译。",
+      "title": "Text display and language support",
+      "signal": "Both readings flagged display or language support concerns in the first window only.",
+      "check": "Record the language setting, platform and visible text. Check font rendering and language availability before assigning a translation review.",
+      "unknown": "The affected builds, screens and settings."
+    },
+    "7": {
+      "zh": "这一类包括无法归入前六类的具体反馈，例如有评测担心地图命名提前透露信息。实际是否剧透还需对照游戏进度。",
+      "title": "Other specific concerns",
+      "signal": "This group includes a concern about a map label giving away a story detail too early. Each report needs its own context.",
+      "check": "Compare the first point at which the map name becomes visible with the intended story reveal. Check the source label and the current localized label.",
+      "unknown": "Player progression, the design intent and the affected build."
+    },
+    "G": {
+      "zh": "玩家批评翻译质量，但没有点出词句、地点或可复核的错误。应当保留为反馈，不能据此推断是误译、漏译或文风问题。",
+      "title": "General dissatisfaction / intake only",
+      "signal": "These reviews criticize localization without identifying a specific text defect. Keep them separate from actionable findings.",
+      "check": "Seek a passage, scene or screenshot and the build the player actually used. Do not assign a defect type from a general complaint.",
+      "unknown": "Affected string, symptom, version and whether the complaint concerns an earlier release."
+    }
+  }
+}

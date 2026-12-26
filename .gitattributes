@@ -1,0 +1,4 @@
+* text=auto eol=lf
+docs/*.html -text
+*.csv -text
+*.png binary

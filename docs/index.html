@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="How Chinese Steam reviews changed across two Silksong translation revisions. Inspect 51 days of data and try an offline Chinese review desk.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PatchPulse · What can a Steam recommendation hide?">
+<meta property="og:description" content="After Patch 4, 17 of 18 reviews flagged for translation criticism still recommended Silksong. Explore a bilingual case with 51 days of data.">
+<meta property="og:image" content="https://lorrent524.github.io/PatchPulse/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:url" content="https://lorrent524.github.io/PatchPulse/">
+<meta name="twitter:card" content="summary_large_image">
+<title>PatchPulse · Silksong | Simplified Chinese localization</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#221c3f;--wine:#a2134c;--soft:#665d79;--paper:#fbf8f2;--line:#cfc6d7;--serif:'Baskerville','Georgia','STSong','SimSun',serif;--mono:'Consolas','Courier New',monospace}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 75% 4%,#e6dff3 0,transparent 58%) 0 0/100% 720px no-repeat,var(--paper);font:17px/1.53 'Segoe UI','Microsoft YaHei UI',sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{margin:auto;width:min(90%,1120px)}
+header,footer,.brand,.phase,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:16px 0;border-bottom:1px solid}
+footer{padding:24px 0 40px;font:13px var(--mono);border-top:1px solid;margin-top:55px}
+.brand{font:italic 600 32px var(--serif);letter-spacing:-.05em;gap:5px}
+.brand svg{width:39px;color:#513884}
+.tools{justify-content:flex-start;gap:5px}
+button{color:inherit;font:600 14px/1.32 'Segoe UI','Microsoft YaHei UI',sans-serif;padding:9px 16px;border:1px solid #8e829f;background:transparent;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--paper);border-color:var(--ink);background:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.opening{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:10px;padding:38px 0 32px}
+.plate svg{display:block;width:100%;height:auto}
+.eyebrow,.stamp{font:600 13px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--wine)}
+h1,h2,.deck{font-family:var(--serif);text-wrap:balance;letter-spacing:-.035em;margin:12px 0;line-height:1.08}
+h1{font-size:clamp(43px,4.7vw,68px);font-weight:500}
+h2{font-size:clamp(35px,3.8vw,48px);font-weight:500}
+.deck{font-size:clamp(24px,2.1vw,32px);line-height:1.32;letter-spacing:-.018em}
+.deck b{color:var(--wine);white-space:nowrap}
+p{margin:10px 0;text-wrap:pretty;max-width:90ch}
+.note,small{font-size:15px;line-height:1.5;color:var(--soft)}
+#headline .note{margin:15px 0 0;max-width:60ch}
+#readout{background:linear-gradient(112deg,#261d43,#46335c);color:var(--paper);padding:26px 34px 22px}
+#readout .eyebrow,#readout .note{color:#e8dff5}
+#readout p{max-width:100%;font-size:17px}
+#readout .stamp{color:#ffcbde;display:block;margin-top:12px}
+.counters,.phases{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;gap:3%}
+.counters>div{display:flex;gap:16px;align-items:center}
+.counters>div+div{padding-left:9%;border-left:1px solid #ffffff50}
+.counters b{font:normal 65px/.95 var(--serif);color:#ffbad1}
+.counters span{max-width:21ch;font-size:17px;line-height:1.3}
+#timeline,#aspects,#notes{padding-top:42px}
+#aspects,#notes{border-top:1px solid var(--line);margin-top:42px}
+.phase{border-bottom:1px solid var(--line);padding-bottom:8px;align-items:baseline;flex-wrap:wrap;gap:3px}
+.phase span{font:14px var(--mono);color:var(--soft)}
+.phases p{display:grid;grid-template-columns:1fr auto;align-items:center;line-height:1.3;margin:10px 0;font-size:16px}
+.phases p b{font-size:21px}
+.phases p+p b{color:var(--wine)}
+.phases small{text-align:right;grid-column:2;font:13px var(--mono)}
+.track{background:#e8dfea;display:block;height:5px;margin:6px 0 0}
+.track i{display:block;background:var(--wine);height:100%}
+#aspects .tools{margin:22px 0 10px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 1.8%;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;color:var(--soft);font-size:15px;line-height:1.3;vertical-align:bottom}
+th:first-child{text-align:left;width:30%;padding-left:0}
+td:last-child,th:last-child{padding-right:0;color:var(--soft)}
+td:nth-child(4){color:var(--wine);font-weight:700}
+td .track{height:3px}
+td .track i{background:#644d88}
+th small{display:block;font-weight:400}
+.callout{border-left:3px solid var(--wine);padding-left:20px;margin-top:26px;font:23px/1.4 var(--serif)}
+details{border-bottom:1px solid var(--line);padding:0 10px}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+details[open]{background:#eee9f35c}
+details[open] summary,summary:hover,.method summary{color:var(--wine)}
+details p{margin:0 0 14px;padding-left:17px}
+:lang(zh-CN) h1,:lang(zh-CN) h2{line-height:1.28;font-weight:600;letter-spacing:.01em}
+:lang(zh-CN) .deck,:lang(zh-CN) .callout{line-height:1.55}
+@media(max-width:900px){
+ .counters b{font-size:51px}.counters span{font-size:16px}.counters>div{gap:9px}.counters>div+div{padding-left:6%}
+ .phases p{font-size:14px}.phases p b{font-size:18px}.opening{grid-template-columns:1.95fr 1fr}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ .opening{display:block;position:relative;padding:26px 0 20px}
+ .plate{position:absolute;right:0;top:11px;width:25%}
+ .opening .eyebrow{max-width:74%;min-height:12vw;display:flex;align-items:center}
+ h1{font-size:clamp(34px,8.5vw,45px)}h2{font-size:30px}
+ .deck{font-size:23px}
+ .counters,.phases{display:block}
+ #readout{padding:20px}
+ .counters>div,.counters>div+div{padding:6px 0;border:0;gap:8px}
+ .counters b{font-size:39px;min-width:50px}
+ .counters span{max-width:100%}
+ .counters{margin:6px 0}
+ #readout p{font-size:16px}
+ .phases>div{margin:22px 0}
+ .phase{font-size:18px}
+ .phases p{grid-template-columns:1fr 30% 31%;font-size:15px}
+ .phases p b{text-align:right}
+ .phases small{grid-column:3}
+ #timeline,#aspects,#notes{padding-top:25px}#aspects,#notes{margin-top:25px}
+ .brand{font-size:24px;gap:2px}.brand svg{width:27px}
+ button{font-size:13px;padding:8px}
+ header{gap:4px;flex-wrap:wrap;padding:12px 0}
+ .eyebrow,.stamp{font-size:12px;letter-spacing:.04em}
+ table{font-size:14px;line-height:1.25}
+ th,td{padding:11px 1.2%}
+ th:first-child{width:28%}
+ th small,thead th{font-size:12px;overflow-wrap:anywhere}
+ .callout{font-size:20px}details{padding:0}
+}
+@media(max-width:375px){header .tools{margin-left:auto}table{font-size:13px}thead th{font-size:11px}.phase span{font-size:12px}footer{font-size:11px}.phases small{font-size:12px}}
+@media print{body{background:white;font-size:11pt}header,main,footer{width:100%}button,.tools{display:none!important}#readout{background:white;color:var(--ink);padding:14px 0;border-block:1px solid}#readout .eyebrow,#readout .note,#readout .stamp,.counters b{color:var(--ink)}#readout,.phases,table,details{break-inside:avoid}h2{break-after:avoid}}
+
+header>div:first-child{min-width:0}
+.brand{justify-content:start}
+#mission{color:var(--soft);font-size:14px;line-height:1.45;margin-top:3px}
+#headline .stamp{margin-top:13px;font-size:12px}
+h1 b{color:var(--wine);font-weight:500;white-space:nowrap}
+.opening{padding-block:29px 24px}
+#timeline{padding-top:25px;border-top:1px solid var(--ink)}
+#timeline .tools{margin:18px 0}
+#timeline h2{margin-bottom:5px}
+.phases{grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4%}
+.phase{display:grid;gap:4px;padding-block:4px 11px}.stamp{white-space:normal;text-wrap:balance}
+.phase span{font-size:13px}
+#surge{padding:21px 0 25px;border-top:1px solid var(--line);margin-top:22px}
+#surge h2{font-size:clamp(25px,3vw,34px)}
+#surge summary{font-size:16px;padding:10px 0}
+#surge>p,.note{max-width:102ch}
+#aspects{border:0;margin:0}
+#notes .method summary,#sources summary,a{color:var(--wine)}
+footer{gap:15px;line-height:1.5}
+footer button{flex-shrink:0}
+th:first-child{width:26%}
+td:nth-child(4){color:inherit;font-weight:400}
+td:nth-child(5){color:var(--wine);font-weight:700}
+th:last-child{width:10%}
+@media(min-width:701px) and (max-width:1000px){.phases{grid-template-columns:1fr 1fr;gap:20px}.phase{display:flex}}
+@media(max-width:850px){header{flex-wrap:wrap;gap:8px}header .tools{flex-shrink:0}#mission{max-width:50ch}}
+@media(max-width:700px){header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:6px}header>div:first-child{display:contents}#mission{grid-column:span 2;grid-row:2;font-size:13px}.phase{display:flex}.phases>div{margin:13px 0}.phases p{margin:5px 0}#timeline .tools{margin:14px 0}.phase span{font-size:13px}#aspects table{font-size:12px}.phases p b{font-size:16px}th:first-child{width:25%}th:last-child{width:12%}th,td{padding:10px .65%}thead th{font-size:11px}th small{font-size:11px}.opening{padding-block:22px 18px}.opening .eyebrow{max-width:71%}}
+@media(max-width:390px){#aspects table{font-size:11px}thead th{font-size:10px}#timeline button{font-size:12px}#leave{font-size:12px;padding:8px 4px}#timeline .tools{gap:3px}.phases p{font-size:14px}th:first-child{width:23%}th:last-child{width:13%}}
+
+.trend075{color:#241b3d;--tone075:#a61550;min-width:0;margin:0;padding:16px 0 0;border-top:1px solid #c0b3cd;line-height:1.45}
+.trendTitle,.read075{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.trendTitle strong{font:600 23px/1.3 var(--serif);letter-spacing:-.02em}
+.trendTitle span,.read075 small{font-size:13px;color:#625775}
+.plot075{position:relative;width:100%;height:clamp(204px,26vh,280px);margin:10px 0 3px;cursor:crosshair;outline-offset:3px;touch-action:pan-y;color:var(--tone075)}
+.plot075:focus-visible{outline:2px solid var(--tone075)}
+.plot075 svg{display:block;width:100%;overflow:visible;font-family:'Consolas','Microsoft YaHei',monospace}
+.plot075 text{fill:#625775}
+.plot075 .event075{font-weight:600;fill:#503771;font-family:'Segoe UI','Microsoft YaHei UI',sans-serif}
+.plot075 .peak075{fill:var(--tone075);font-weight:bold;font-size:14px}
+.read075{font:600 15px/1.55 var(--mono);color:var(--tone075);min-height:26px;margin:6px 0}
+.read075 small{font:14px/1.45 'Segoe UI','Microsoft YaHei UI',sans-serif}
+.compact075{margin:0 0 14px;padding-top:12px}
+.compact075 .plot075{height:184px}
+@media(max-width:680px){.trendTitle strong{font-size:21px}.plot075{height:208px}.trendTitle span{font-size:12px}.read075{font-size:14px}.read075 small{font-size:12px}.trend075{padding-top:12px}}
+@media(max-width:440px){.read075 small{display:none}.trendTitle{display:grid;gap:2px}.plot075{height:190px}.read075{font-size:13px}}
+
+header{padding-block:12px}
+.opening{grid-template-columns:1fr 17%;gap:2%;padding:20px 0}
+h1{font-size:clamp(35px,3.55vw,52px);margin:7px 0 9px;letter-spacing:-.043em}
+:lang(zh-CN) h1{font-size:clamp(32px,3.1vw,48px)}
+.deck{font-size:clamp(19px,1.67vw,24px);margin:0;letter-spacing:-.01em;text-wrap:pretty}
+.deck b{white-space:normal}
+#headline .stamp{margin-top:9px;color:var(--soft);letter-spacing:.025em}
+#timeline{padding:0;border:0}
+.periods075{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.6%;margin:16px 0}
+.periods075 .phase{display:grid;grid-template-rows:1fr auto;align-content:start;justify-content:start;align-items:start;font-size:16px;gap:4px;padding-bottom:7px}
+.ratio075,.rec075{display:flex;align-items:baseline;gap:6px;justify-content:space-between}
+.ratio075{margin:6px 0 3px}
+.ratio075 b{font:500 36px/1.1 var(--serif);color:var(--wine);letter-spacing:-.04em}
+.ratio075 span{font:14px var(--mono);color:var(--soft)}
+.rec075{font-size:15px}
+.sources075{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:15px}
+.sources075 a{text-underline-offset:4px}
+#aspects table{width:100%;overflow-wrap:anywhere}
+#aspects th:first-child{width:29%}
+#aspects th:last-child{width:auto}
+#aspects tbody th{font-weight:500}
+#notes .method{border-top:1px solid var(--ink);margin-top:30px}
+#readout{margin:7px 0}
+#readout .note{display:block}
+@media(min-width:851px) and (max-width:1110px){.phase{display:grid}.ratio075 b{font-size:31px}}
+@media(max-width:850px){
+ .periods075{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 6%}
+ .phase{font-size:15px}.rec075{font-size:14px}
+ .ratio075 b{font-size:30px}
+}
+@media(max-width:700px){
+ .opening{padding:14px 0 16px}.plate{width:21%;top:6px}
+ .opening .eyebrow{max-width:77%;min-height:11vw;line-height:1.35}
+ h1,:lang(zh-CN) h1{font-size:clamp(28px,7.3vw,38px)}.deck{font-size:18px}
+ #headline .stamp{font-size:11px}#mission{font-size:12px}
+ .ratio075 span{font-size:12px}.periods075{gap:15px 5%}
+ .ratio075 b{font-size:27px}
+ .phase{display:grid;font-size:14px}.phase span{font-size:12px}
+ .rec075{font-size:13px}
+ #aspects table{font-size:13px}#aspects thead th{font-size:12px}#aspects th small{font-size:10px}
+ #aspects th:first-child{width:27%}
+}
+@media(max-width:400px){#aspects table{font-size:12px}#aspects thead th{font-size:11px}.ratio075{flex-wrap:wrap;gap:2px}.ratio075 b{font-size:25px}.ratio075 span{font-size:11px}.rec075{font-size:12px}}
+@media(max-width:355px){.ratio075{display:grid}header .tools{gap:3px}header .brand{font-size:21px}header .brand svg{width:22px}#leave{font-size:11px}}
+@media print{.trend075,.periods075,#surge,#readout{break-inside:avoid}.read075 small{display:none}.plot075{height:180px}}
+.flag075::before{content:'　·　'}
+@media(max-width:700px){.flag075{display:block}.flag075::before{content:''}}
+@media(max-width:355px){.opening{padding-block:10px 12px}.deck{font-size:17px}.trendTitle strong{font-size:19px}.plot075{height:170px}.trend075{padding-top:8px}header{padding-block:8px}}
+
+@media(max-width:600px){:lang(zh-CN) h1 wbr,.top075 h2 wbr{display:block}.top075 h2,#headline:lang(zh-CN) h1{word-break:keep-all;overflow-wrap:normal;text-wrap:balance}.top075 .serial{font-size:11px;letter-spacing:0}}
+
+@media(max-width:345px){#headline:lang(zh-CN) h1{font-size:25px}}
+
+.periods075 .phase strong{line-height:1.35}
+.periods075 .phase span{line-height:1.35}
+@media(min-width:851px) and (max-width:970px){.periods075 .phase{font-size:15px}}
+@media(max-width:700px){.periods075 .phase{font-size:14px}}
+@media(max-width:370px){.periods075 .phase{min-height:64px}}
+footer nav.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}
+footer nav.links a{text-underline-offset:3px}
+
+@media(min-width:1000px) and (max-height:720px){
+ header{padding-block:7px}.brand{font-size:28px}.brand svg{width:32px}
+ .opening{padding-block:12px}.plate{width:90%;justify-self:end}
+ h1{font-size:clamp(34px,3.3vw,44px)}
+ .trend075{padding-top:10px}.plot075{height:clamp(164px,26vh,188px);margin-top:5px}
+ .periods075{margin:8px 0 14px}.ratio075{margin-top:4px}
+ .ratio075 b{font-size:32px}
+}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M23 23C-4-19-3 36 23 23C-20 39 15 56 23 23C30-7 58-1 35 17C15 31 29 55 42 39C55 20 9 35 23 23Z"/><path d="M9 10L39 39M9 41L39 7" stroke-width="1"/></g><path fill="#ae1444" d="M24 13L27 21L34 24L27 26L24 35L21 26L14 24L21 21Z"/></svg>PatchPulse</div><div id="mission"></div></div><div class="tools"><button id="leave" hidden>← Workspace</button><button id="lang" lang="zh-CN">中文版</button></div></header>
+<main>
+<div class="opening"><div id="headline"></div><div class="plate"><svg viewBox="0 0 520 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silkmoth">
+    <defs>
+      <linearGradient id="wash" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#161735"/><stop offset=".48" stop-color="#34316c"/><stop offset=".85" stop-color="#6961a2"/><stop offset="1" stop-color="#ede3f3"/></linearGradient>
+      <radialGradient id="lunar"><stop stop-color="#f8f2f7"/><stop offset=".84" stop-color="#f2e7ed"/><stop offset="1" stop-color="#f5dce2"/></radialGradient>
+      <linearGradient id="dust" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fbf8f0"/><stop offset=".6" stop-color="#c1bde4"/><stop offset="1" stop-color="#645b9a"/></linearGradient>
+      <pattern id="scrim" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)"><path d="M0 0V3" stroke="#262344" stroke-opacity=".46" stroke-width=".66"/></pattern>
+      <pattern id="minidot" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" fill="#655c91"/></pattern>
+    </defs>
+    <g transform="translate(257 170)" fill="none" stroke="#6b628d" stroke-width=".65">
+     <circle r="126" stroke="none" fill="url(#lunar)"/><circle r="130"/><circle r="136" stroke-dasharray=".8 3.2"/>
+     <path d="M0-158V166M-230 0H232" stroke-dasharray="2 5"/>
+     <ellipse rx="227" ry="78" transform="rotate(-23)" stroke-opacity=".65"/>
+     <ellipse rx="213" ry="76" transform="rotate(18)" stroke-dasharray="1 3" stroke-opacity=".6"/>
+    </g><g color="#423568"><path transform="translate(254 24) scale(8)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(488 122) scale(8)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(431 269) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(100 80) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(67 225) scale(9)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(129 265) scale(3)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(392 50) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(315 313) scale(10)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(314 49) scale(4)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(30 125) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(182 299) scale(7)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/></g><g stroke="#b72454" fill="none" stroke-width="1.5">
+    <path d="M-12 267C65 273 132 210 103 181C81 159 56 198 114 222C181 249 304 177 388 138C465 103 452 13 387 40C349 58 372 122 434 160S482 207 530 188"/>
+    </g><g transform="translate(257 152) rotate(-12) scale(.96)" stroke="#242143" stroke-linejoin="round">
+    <g id="wing">
+    <path d="M-6 10C-81 4-143 22-155 63Q-155 69-147 71Q-151 84-139 81Q-144 98-130 93Q-128 113-113 103Q-103 119-86 104C-70 109-80 148-114 164C-75 158-59 125-50 96Q-36 100-31 86Q-24 88-19 71Q-8 71-6 10Z" fill="url(#wash)" stroke-width="1.5"/>
+    <path d="M-9 10Q-146-2-152 65Q-137 63-143 76Q-128 68-134 85Q-120 78-123 96Q-114 86-108 101Q-95 87-84 98C-72 104-70 132-97 154C-59 131-74 98-50 84Q-43 92-36 76Q-27 79-23 64Q-19 67-8 34Z" fill="url(#dust)"/>
+    <path d="M-10 15C-92-2-144 42-144 58Q-132 53-132 66Q-116 60-119 76Q-106 69-105 85Q-92 75-81 88Q-75 81-66 89Q-58 73-47 79Q-43 66-34 67Q-24 62-10 15Z" fill="url(#scrim)"/>
+    <path d="M-8 20C-82 14-137 35-130 56C-114 50-115 67-108 62Q-97 59-94 72Q-81 65-77 79Q-71 65-61 72Q-57 61-48 61Q-33 62-8 20Z" fill="url(#wash)"/>
+    <path d="M-9 18Q-67.0 12.0 -143.0 54.0" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-65.9 13.1 -139.5 58.5" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-64.7 14.3 -135.9 62.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-63.6 15.4 -132.4 67.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-62.5 16.5 -128.8 71.5" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-61.4 17.6 -125.3 75.5" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-60.2 18.8 -121.7 79.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-59.1 19.9 -118.2 82.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-58.0 21.0 -114.6 86.2" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-56.8 22.2 -111.1 89.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-55.7 23.3 -107.5 91.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-54.6 24.4 -104.0 94.0" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-53.5 25.5 -100.4 95.9" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-52.3 26.7 -96.9 97.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-51.2 27.8 -93.3 98.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-50.1 28.9 -89.8 98.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-48.9 30.1 -86.2 99.0" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-47.8 31.2 -82.7 98.7" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-46.7 32.3 -79.1 97.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-45.5 33.5 -75.6 96.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-44.4 34.6 -72.0 95.2" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-43.3 35.7 -68.5 93.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-42.2 36.8 -64.9 90.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-41.0 38.0 -61.4 88.1" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-39.9 39.1 -57.8 85.1" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-38.8 40.2 -54.3 81.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-37.6 41.4 -50.7 78.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-36.5 42.5 -47.2 74.4" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-35.4 43.6 -43.6 70.5" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-34.3 44.7 -40.1 66.4" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-33.1 45.9 -36.5 62.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-32.0 47.0 -33.0 58.0" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><g transform="translate(-84 53) rotate(33)">
+    <path fill="#f3ece7" d="M-27 0Q-10-19 12-10Q24-6 30 0Q5 21-27 0Z"/><ellipse rx="14" ry="11" fill="#28254e"/>
+    <ellipse rx="9" ry="7" stroke="#fff9ee" fill="none"/><circle r="4" fill="#bd264f"/><circle r="2" cx="-4" cy="-2" fill="#fffbed" stroke="none"/>
+    </g>
+    <path d="M-4 0C-51-49-150-81-221-83C-211-65-205-38-197-27Q-201-16-190-10Q-193 3-181 6Q-182 22-170 24Q-164 44-152 37Q-143 53-125 44Q-112 57-94 46Q-75 54-66 42Q-35 45-4 17Z" fill="url(#wash)" stroke-width="1.6"/>
+    <path d="M-9-1C-70-53-170-76-215-80C-203-64-206-43-185-26Q-187-19-178-14Q-179-3-171-1Q-168 11-159 12Q-153 25-145 22Q-133 37-123 29Q-106 41-96 32Q-75 42-66 32Q-46 36-9 13Z" fill="url(#dust)"/>
+    <path d="M-15 3C-101-58-166-55-206-73Q-181-33-167-28C-159-5-130-7-119 10Q-86 31-15 11Z" fill="url(#wash)"/>
+    <path d="M-16 0C-94-48-164-59-196-69C-155-27-102-13-16 9Z" fill="#eee7ec"/>
+    <path d="M-8 0C-90-45-148-69-214-79Q-188-49-180-29Q-179-15-163-14Q-160 0-151-3Q-145 10-133 9Q-117 21-104 18Q-80 34-51 26L-8 9Z" fill="url(#scrim)" stroke-width=".75"/>
+    <g fill="none" stroke="#29234f" stroke-width=".9">
+     <path d="M-8 0C-120-71-173-48-219-81M-9 5Q-71-30-137-33L-188-10M-10 8L-112-15L-179 5M-10 12Q-64 4-107-6L-169 22M-107-6L-152 35M-137-33L-112-15L-107-6L-87 5L-126 43M-87 5L-94 46M-60 12L-66 40"/>
+    </g><path d="M-9 9Q-75.0 -16.0 -194.0 -31.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-73.9 -15.1 -190.8 -28.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-72.9 -14.3 -187.6 -25.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-71.8 -13.4 -184.4 -22.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-70.7 -12.6 -181.2 -20.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-69.6 -11.7 -178.0 -17.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-68.6 -10.9 -174.8 -15.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-67.5 -10.0 -171.6 -12.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-66.4 -9.2 -168.4 -10.4" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-65.3 -8.3 -165.2 -8.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-64.3 -7.5 -162.0 -5.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-63.2 -6.6 -158.9 -3.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-62.1 -5.8 -155.7 -1.4" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-61.0 -4.9 -152.5 0.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-60.0 -4.0 -149.3 2.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-58.9 -3.2 -146.1 4.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-57.8 -2.3 -142.9 6.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-56.8 -1.5 -139.7 8.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-55.7 -0.6 -136.5 10.4" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-54.6 0.2 -133.3 12.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-53.5 1.1 -130.1 13.9" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-52.5 1.9 -126.9 15.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-51.4 2.8 -123.7 17.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-50.3 3.6 -120.5 18.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-49.2 4.5 -117.3 20.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-48.2 5.3 -114.1 21.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-47.1 6.2 -110.9 23.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-46.0 7.0 -107.7 24.3" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-45.0 7.9 -104.5 25.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-43.9 8.8 -101.3 26.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-42.8 9.6 -98.1 28.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-41.7 10.5 -95.0 29.1" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-40.7 11.3 -91.8 30.1" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-39.6 12.2 -88.6 31.1" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-38.5 13.0 -85.4 32.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-37.4 13.9 -82.2 32.9" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-36.4 14.7 -79.0 33.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-35.3 15.6 -75.8 34.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-34.2 16.4 -72.6 35.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-33.1 17.3 -69.4 35.9" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-32.1 18.1 -66.2 36.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-31.0 19.0 -63.0 37.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><g transform="translate(-127 -20) rotate(16)">
+    <path d="M-38-1Q-7-31 34 1Q-6 26-38-1Z" fill="#2b274f" stroke="#f9f5ee" stroke-width="1.3"/>
+    <path d="M-31-1Q-4-23 27 0Q-3 19-31-1Z" fill="#fcf6ed"/>
+    <ellipse cx="-3" rx="13" ry="10" fill="#252047"/>
+    <ellipse cx="-3" rx="8" ry="6" fill="#a82652" stroke="#ece0df" stroke-width=".8"/>
+    <path d="M-3 -7L0 0L-3 7L-6 0Z" fill="#f7f0e2" stroke="none"/>
+    </g>
+    <path d="M-200-43Q-155 55-68 38M-212-65Q-180 27-85 25" stroke="#f9f4f3" fill="none" stroke-dasharray="1.4 3.1" stroke-width="2"/>
+    <path d="M-202-58C-186-20-156 28-86 30" stroke="#b72653" fill="none" stroke-width="1.4"/>
+    <ellipse cx="-190" cy="-26" rx="2" ry="1.36" fill="#f9f6ec" stroke="none" transform="rotate(26 -190 -26)"/><ellipse cx="-183" cy="-9" rx="2.4" ry="1.6320000000000001" fill="#f9f6ec" stroke="none" transform="rotate(26 -183 -9)"/><ellipse cx="-175" cy="4" rx="3" ry="2.04" fill="#f9f6ec" stroke="none" transform="rotate(26 -175 4)"/><ellipse cx="-163" cy="19" rx="3.8" ry="2.584" fill="#f9f6ec" stroke="none" transform="rotate(26 -163 19)"/><ellipse cx="-151" cy="31" rx="4" ry="2.72" fill="#f9f6ec" stroke="none" transform="rotate(26 -151 31)"/><ellipse cx="-127" cy="38" rx="5" ry="3.4000000000000004" fill="#f9f6ec" stroke="none" transform="rotate(26 -127 38)"/><ellipse cx="-98" cy="41" rx="4" ry="2.72" fill="#f9f6ec" stroke="none" transform="rotate(26 -98 41)"/><ellipse cx="-75" cy="40" rx="2.4" ry="1.6320000000000001" fill="#f9f6ec" stroke="none" transform="rotate(26 -75 40)"/><ellipse cx="-142" cy="67" rx="2" ry="1.36" fill="#f9f6ec" stroke="none" transform="rotate(26 -142 67)"/><ellipse cx="-131" cy="78" rx="2" ry="1.36" fill="#f9f6ec" stroke="none" transform="rotate(26 -131 78)"/><ellipse cx="-120" cy="88" rx="2.6" ry="1.7680000000000002" fill="#f9f6ec" stroke="none" transform="rotate(26 -120 88)"/><ellipse cx="-106" cy="96" rx="3" ry="2.04" fill="#f9f6ec" stroke="none" transform="rotate(26 -106 96)"/><ellipse cx="-91" cy="98" rx="2.6" ry="1.7680000000000002" fill="#f9f6ec" stroke="none" transform="rotate(26 -91 98)"/><path d="M-5-13 Q-20-54-56-63 Q-78-66-72-54" fill="none" stroke-width="1.3"/><circle cx="-72" cy="-54" r="2" fill="#312752"/>
+    <path d="M-5.0 -13.0l-4.0 -1m4.0 1l2 -0.0" fill="none" stroke-width=".65"/><path d="M-6.2 -16.2l-4.9 -1m4.9 1l2 -0.6" fill="none" stroke-width=".65"/><path d="M-7.5 -19.4l-5.7 -1m5.7 1l2 -1.2" fill="none" stroke-width=".65"/><path d="M-8.9 -22.4l-6.6 -1m6.6 1l2 -1.8" fill="none" stroke-width=".65"/><path d="M-10.3 -25.3l-7.4 -1m7.4 1l2 -2.4" fill="none" stroke-width=".65"/><path d="M-11.8 -28.1l-8.1 -1m8.1 1l2 -2.9" fill="none" stroke-width=".65"/><path d="M-13.4 -30.8l-8.8 -1m8.8 1l2 -3.4" fill="none" stroke-width=".65"/><path d="M-15.0 -33.5l-9.4 -1m9.4 1l2 -3.9" fill="none" stroke-width=".65"/><path d="M-16.8 -36.0l-9.9 -1m9.9 1l2 -4.2" fill="none" stroke-width=".65"/><path d="M-18.5 -38.4l-10.3 -1m10.3 1l2 -4.5" fill="none" stroke-width=".65"/><path d="M-20.4 -40.7l-10.7 -1m10.7 1l2 -4.8" fill="none" stroke-width=".65"/><path d="M-22.3 -42.9l-10.9 -1m10.9 1l2 -4.9" fill="none" stroke-width=".65"/><path d="M-24.2 -45.0l-11.0 -1m11.0 1l2 -5.0" fill="none" stroke-width=".65"/><path d="M-26.3 -47.0l-11.0 -1m11.0 1l2 -5.0" fill="none" stroke-width=".65"/><path d="M-28.4 -48.9l-10.9 -1m10.9 1l2 -4.9" fill="none" stroke-width=".65"/><path d="M-30.6 -50.7l-10.7 -1m10.7 1l2 -4.8" fill="none" stroke-width=".65"/><path d="M-32.8 -52.4l-10.3 -1m10.3 1l2 -4.5" fill="none" stroke-width=".65"/><path d="M-35.1 -54.0l-9.9 -1m9.9 1l2 -4.2" fill="none" stroke-width=".65"/><path d="M-37.5 -55.5l-9.4 -1m9.4 1l2 -3.9" fill="none" stroke-width=".65"/><path d="M-39.9 -56.8l-8.8 -1m8.8 1l2 -3.4" fill="none" stroke-width=".65"/><path d="M-42.4 -58.1l-8.1 -1m8.1 1l2 -2.9" fill="none" stroke-width=".65"/><path d="M-45.0 -59.3l-7.4 -1m7.4 1l2 -2.4" fill="none" stroke-width=".65"/><path d="M-47.7 -60.4l-6.6 -1m6.6 1l2 -1.8" fill="none" stroke-width=".65"/><path d="M-50.4 -61.4l-5.7 -1m5.7 1l2 -1.2" fill="none" stroke-width=".65"/></g><use href="#wing" transform="scale(-1 1)"/>
+     <path d="M0-18C-17-10-13 18-6 40L0 65L7 39C15 9 15-11 0-18Z" fill="#27244f" stroke-width="1.4"/>
+     <path d="M-3-11Q-6 16 0 57L3 5Z" fill="url(#dust)"/>
+     <circle cy="-12" r="8" fill="#241f3f"/><path d="M-3-16L0-10L3-16" stroke="#eee6e0" fill="none"/>
+     <path d="M-11 12Q0 21 11 12M-10 21Q0 29 10 21M-8 29Q0 37 8 29M-6 37Q0 44 6 37M-4 46Q0 50 4 46" stroke="#e0cfd2" fill="none"/>
+     <circle cy="1" r="6" fill="#b12254" stroke="#eee5e6" stroke-width="1.3"/>
+    </g>
+    <g fill="none" stroke="#bd1d57" stroke-width="1.6"><path d="M-15 269C71 275 130 210 103 181M212 246C322 280 340 177 400 189C444 200 431 234 386 223C317 206 309 243 267 249Q234 254 212 246" /></g>
+    <g transform="translate(348 236) rotate(-19)"><path d="M-83 0L73-2Q86 1 73 2Z" fill="#342558"/><ellipse cx="70" rx="6" ry="1" fill="#fff7e2"/></g>
+    </svg></div></div>
+<div id="timeline"></div>
+<div id="surge"></div>
+<div id="readout"></div>
+<div id="aspects"></div>
+<div id="notes"></div>
+</main>
+<footer><div><span id="credit"></span><nav class="links" aria-label="Project"><a href="workbench.html" id="desklink">Review desk ↗</a><a href="https://github.com/lorrent524/PatchPulse" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></div><button id="top">Back to top ↑</button></footer>
+<script>
+'use strict';
+const study={"daily":[{"day":"2025-10-01","n":610,"up":521,"cells":{"FU":1,"NN":11,"NO":1,"OO":32,"QQ":1},"screened":46,"complaints":32,"improved":0,"uncertain":2,"other":12,"remaining":14},{"day":"2025-10-02","n":622,"up":537,"cells":{"FF":3,"NN":4,"NO":1,"OO":22,"QQ":1,"UU":1},"screened":32,"complaints":22,"improved":3,"uncertain":2,"other":8,"remaining":7},{"day":"2025-10-03","n":636,"up":558,"cells":{"FF":1,"NN":3,"NO":2,"NU":1,"OO":50,"OQ":1,"QQ":1},"screened":59,"complaints":50,"improved":1,"uncertain":4,"other":5,"remaining":8},{"day":"2025-10-04","n":574,"up":508,"cells":{"FF":2,"FU":1,"NN":4,"OO":26,"QQ":1,"UO":1},"screened":35,"complaints":26,"improved":2,"uncertain":2,"other":7,"remaining":7},{"day":"2025-10-05","n":565,"up":490,"cells":{"FN":1,"NN":5,"OO":37,"QQ":1},"screened":44,"complaints":37,"improved":0,"uncertain":0,"other":7,"remaining":7},{"day":"2025-10-06","n":540,"up":460,"cells":{"FF":2,"NN":6,"OO":30,"QQ":1},"screened":39,"complaints":30,"improved":2,"uncertain":0,"other":9,"remaining":7},{"day":"2025-10-07","n":542,"up":472,"cells":{"FF":1,"FN":1,"NN":5,"OO":29,"QO":1},"screened":37,"complaints":29,"improved":1,"uncertain":1,"other":7,"remaining":7},{"day":"2025-10-08","n":400,"up":357,"cells":{"FF":1,"NN":6,"NO":1,"OO":23},"screened":31,"complaints":23,"improved":1,"uncertain":1,"other":7,"remaining":7},{"day":"2025-10-09","n":250,"up":212,"cells":{"NN":6,"OO":13},"screened":19,"complaints":13,"improved":0,"uncertain":0,"other":6,"remaining":6},{"day":"2025-10-10","n":252,"up":214,"cells":{"FN":1,"NN":3,"OO":7},"screened":11,"complaints":7,"improved":0,"uncertain":0,"other":4,"remaining":4},{"day":"2025-10-11","n":295,"up":272,"cells":{"NN":3,"OO":17},"screened":20,"complaints":17,"improved":0,"uncertain":0,"other":3,"remaining":3},{"day":"2025-10-12","n":353,"up":310,"cells":{"FN":1,"OO":25,"UU":1},"screened":27,"complaints":25,"improved":0,"uncertain":1,"other":1,"remaining":2},{"day":"2025-10-13","n":228,"up":207,"cells":{"NN":2,"OO":14},"screened":16,"complaints":14,"improved":0,"uncertain":0,"other":2,"remaining":2},{"day":"2025-10-14","n":265,"up":240,"cells":{"FF":1,"NN":3,"OO":16},"screened":20,"complaints":16,"improved":1,"uncertain":0,"other":4,"remaining":3},{"day":"2025-10-15","n":194,"up":175,"cells":{"NN":6,"OO":9},"screened":15,"complaints":9,"improved":0,"uncertain":0,"other":6,"remaining":6},{"day":"2025-10-16","n":230,"up":201,"cells":{"FF":11,"NN":3,"OO":30,"UU":1},"screened":45,"complaints":30,"improved":11,"uncertain":1,"other":14,"remaining":4},{"day":"2025-10-17","n":207,"up":178,"cells":{"FF":2,"NN":1,"OO":24,"UO":1},"screened":28,"complaints":24,"improved":2,"uncertain":1,"other":3,"remaining":2},{"day":"2025-10-18","n":271,"up":243,"cells":{"FF":2,"NN":1,"OO":22,"UU":1},"screened":26,"complaints":22,"improved":2,"uncertain":1,"other":3,"remaining":2},{"day":"2025-10-19","n":247,"up":222,"cells":{"NN":4,"NO":2,"OO":17},"screened":23,"complaints":17,"improved":0,"uncertain":2,"other":4,"remaining":6},{"day":"2025-10-20","n":147,"up":128,"cells":{"FO":1,"NN":2,"OO":9},"screened":12,"complaints":9,"improved":0,"uncertain":1,"other":2,"remaining":3},{"day":"2025-10-21","n":144,"up":130,"cells":{"OO":10,"QQ":1},"screened":11,"complaints":10,"improved":0,"uncertain":0,"other":1,"remaining":1},{"day":"2025-10-22","n":126,"up":109,"cells":{"NN":1,"OO":10,"UU":2},"screened":13,"complaints":10,"improved":0,"uncertain":2,"other":1,"remaining":3},{"day":"2025-10-23","n":121,"up":101,"cells":{"NN":2,"OO":11},"screened":13,"complaints":11,"improved":0,"uncertain":0,"other":2,"remaining":2},{"day":"2025-10-24","n":99,"up":90,"cells":{"NN":1,"OO":5,"QQ":1},"screened":7,"complaints":5,"improved":0,"uncertain":0,"other":2,"remaining":2},{"day":"2025-10-25","n":178,"up":160,"cells":{"FF":1,"NN":4,"OO":8,"QQ":1},"screened":14,"complaints":8,"improved":1,"uncertain":0,"other":6,"remaining":5},{"day":"2025-10-26","n":172,"up":158,"cells":{"OO":14,"QQ":1,"UU":1},"screened":16,"complaints":14,"improved":0,"uncertain":1,"other":1,"remaining":2},{"day":"2025-10-27","n":103,"up":90,"cells":{"FF":2,"OO":7,"QQ":1},"screened":10,"complaints":7,"improved":2,"uncertain":0,"other":3,"remaining":1},{"day":"2025-10-28","n":88,"up":81,"cells":{"NF":1,"NN":1,"OO":4},"screened":6,"complaints":4,"improved":0,"uncertain":0,"other":2,"remaining":2},{"day":"2025-10-29","n":148,"up":135,"cells":{"FF":4,"FO":1,"NF":1,"NN":5,"OO":7},"screened":18,"complaints":7,"improved":4,"uncertain":1,"other":10,"remaining":7},{"day":"2025-10-30","n":115,"up":100,"cells":{"FF":1,"NN":2,"OO":11},"screened":14,"complaints":11,"improved":1,"uncertain":0,"other":3,"remaining":2},{"day":"2025-10-31","n":124,"up":111,"cells":{"FF":2,"NN":1,"OO":4,"UU":1},"screened":8,"complaints":4,"improved":2,"uncertain":1,"other":3,"remaining":2},{"day":"2025-11-01","n":136,"up":124,"cells":{"FF":2,"NF":1,"NN":3,"OO":6,"UU":1},"screened":13,"complaints":6,"improved":2,"uncertain":1,"other":6,"remaining":5},{"day":"2025-11-02","n":132,"up":121,"cells":{"FF":1,"NF":1,"NN":1,"NO":1,"OO":2},"screened":6,"complaints":2,"improved":1,"uncertain":1,"other":3,"remaining":3},{"day":"2025-11-03","n":93,"up":85,"cells":{"NN":1,"OO":6},"screened":7,"complaints":6,"improved":0,"uncertain":0,"other":1,"remaining":1},{"day":"2025-11-04","n":75,"up":67,"cells":{"NN":2,"NO":1,"OO":3},"screened":6,"complaints":3,"improved":0,"uncertain":1,"other":2,"remaining":3},{"day":"2025-11-05","n":81,"up":68,"cells":{"OO":3},"screened":3,"complaints":3,"improved":0,"uncertain":0,"other":0,"remaining":0},{"day":"2025-11-06","n":75,"up":71,"cells":{"OO":2},"screened":2,"complaints":2,"improved":0,"uncertain":0,"other":0,"remaining":0},{"day":"2025-11-07","n":118,"up":112,"cells":{"FF":2,"FN":1,"NN":6,"OO":1,"QQ":2},"screened":12,"complaints":1,"improved":2,"uncertain":0,"other":11,"remaining":9},{"day":"2025-11-08","n":133,"up":121,"cells":{"FF":4,"NN":3,"OO":1},"screened":8,"complaints":1,"improved":4,"uncertain":0,"other":7,"remaining":3},{"day":"2025-11-09","n":112,"up":100,"cells":{"FF":4,"OO":1},"screened":5,"complaints":1,"improved":4,"uncertain":0,"other":4,"remaining":0},{"day":"2025-11-10","n":77,"up":70,"cells":{"FF":4,"NN":1,"OO":2},"screened":7,"complaints":2,"improved":4,"uncertain":0,"other":5,"remaining":1},{"day":"2025-11-11","n":65,"up":61,"cells":{"FF":1,"FU":1,"NN":2,"OO":1},"screened":5,"complaints":1,"improved":1,"uncertain":1,"other":3,"remaining":3},{"day":"2025-11-12","n":79,"up":69,"cells":{"FF":1,"NN":3,"OO":1},"screened":5,"complaints":1,"improved":1,"uncertain":0,"other":4,"remaining":3},{"day":"2025-11-13","n":92,"up":78,"cells":{"FF":5,"OO":2},"screened":7,"complaints":2,"improved":5,"uncertain":0,"other":5,"remaining":0},{"day":"2025-11-14","n":79,"up":65,"cells":{"FF":5,"FN":1,"OO":2,"QQ":1},"screened":9,"complaints":2,"improved":5,"uncertain":0,"other":7,"remaining":2},{"day":"2025-11-15","n":104,"up":98,"cells":{"FF":3,"UU":1},"screened":4,"complaints":0,"improved":3,"uncertain":1,"other":3,"remaining":1},{"day":"2025-11-16","n":98,"up":91,"cells":{"FF":4,"OO":1},"screened":5,"complaints":1,"improved":4,"uncertain":0,"other":4,"remaining":0},{"day":"2025-11-17","n":68,"up":60,"cells":{"FF":1,"NN":1,"QQ":1},"screened":3,"complaints":0,"improved":1,"uncertain":0,"other":3,"remaining":2},{"day":"2025-11-18","n":75,"up":64,"cells":{"FF":5,"NF":1,"OO":3},"screened":9,"complaints":3,"improved":5,"uncertain":0,"other":6,"remaining":1},{"day":"2025-11-19","n":75,"up":68,"cells":{"NN":2,"OO":2},"screened":4,"complaints":2,"improved":0,"uncertain":0,"other":2,"remaining":2},{"day":"2025-11-20","n":55,"up":49,"cells":{"FF":1,"OO":1},"screened":2,"complaints":1,"improved":1,"uncertain":0,"other":1,"remaining":0}],"phases":[{"start":"2025-10-01","end":"2025-10-15","n":6326,"up":5533,"cells":{"FF":11,"FN":4,"FU":2,"NN":67,"NO":5,"NU":1,"OO":350,"OQ":1,"QO":1,"QQ":6,"UO":1,"UU":2},"screened":451,"complaints":350,"improved":11,"uncertain":13,"other":88,"remaining":90,"complaints_up":null,"bothSpecific":121,"differentThemes":4,"shared":{"1":44,"2":65,"3":36,"4":3,"5":11,"6":5,"7":3,"G":225},"either":{"1":50,"2":67,"3":40,"4":3,"5":13,"6":6,"7":8,"G":234}},{"start":"2025-10-16","end":"2025-10-27","n":2045,"up":1810,"cells":{"FF":18,"FO":1,"NN":19,"NO":2,"OO":167,"QQ":5,"UO":1,"UU":5},"screened":218,"complaints":167,"improved":18,"uncertain":9,"other":42,"remaining":33,"complaints_up":139,"bothSpecific":53,"differentThemes":3,"shared":{"1":14,"2":26,"3":18,"4":2,"5":15,"6":0,"7":1,"G":111},"either":{"1":16,"2":31,"3":19,"4":4,"5":15,"6":0,"7":2,"G":116}},{"start":"2025-10-28","end":"2025-11-06","n":1067,"up":963,"cells":{"FF":10,"FO":1,"NF":4,"NN":16,"NO":2,"OO":48,"UU":2},"screened":83,"complaints":48,"improved":10,"uncertain":5,"other":30,"remaining":25,"complaints_up":47,"bothSpecific":15,"differentThemes":3,"shared":{"1":3,"2":10,"3":1,"4":0,"5":4,"6":0,"7":0,"G":30},"either":{"1":6,"2":12,"3":1,"4":0,"5":6,"6":0,"7":1,"G":34}},{"start":"2025-11-07","end":"2025-11-20","n":1230,"up":1106,"cells":{"FF":40,"FN":2,"FU":1,"NF":1,"NN":18,"OO":18,"QQ":4,"UU":1},"screened":85,"complaints":18,"improved":40,"uncertain":2,"other":65,"remaining":27,"complaints_up":17,"bothSpecific":2,"differentThemes":1,"shared":{"1":1,"2":0,"3":1,"4":0,"5":0,"6":0,"7":0,"G":15},"either":{"1":1,"2":0,"3":2,"4":0,"5":0,"6":0,"7":0,"G":16}}],"surge":{"n":437,"up":379,"cells":{"FF":13,"NN":4,"OO":54,"UO":1,"UU":1},"screened":73,"complaints":54,"improved":13,"uncertain":2,"other":17,"remaining":6,"start":"2025-10-16","end":"2025-10-17","complaints_up":35,"assessed":54,"explicit":17,"unassessed":0,"mentionCells":{"BB":3,"II":7,"IU":1,"NI":8,"NN":21,"UU":4,"VV":10},"unedited":{"cells":{"BB":2,"II":5,"IU":1,"NI":6,"NN":19,"UU":3,"VV":9},"assessed":45,"explicit":14}},"total":{"n":10668,"up":9412,"cells":{"FF":79,"FN":6,"FO":2,"FU":3,"NF":5,"NN":120,"NO":9,"NU":1,"OO":583,"OQ":1,"QO":1,"QQ":15,"UO":2,"UU":10},"screened":837,"complaints":583,"improved":79,"uncertain":29,"other":225,"remaining":175},"labels":{"1":"文风与角色口吻","2":"难懂或不顺","3":"原意偏差与增删","4":"网络梗与出戏","5":"译名与术语","6":"文字呈现与语言支持","7":"其他具体问题","G":"只表达不满"},"briefs":{"1":{"zh":"有评测认为对话刻意仿古，文言和白话混杂，人物说话的口吻不自然。单纯不喜欢文风，不自动归为错译。","title":"Register and character voice","signal":"Readers objected to ornate phrasing and shifts between classical and conversational Chinese.","check":"Compare each speaker’s adjacent lines in the launch and current scripts. Ask a Chinese editor to distinguish deliberate characterization from an accidental shift in register.","unknown":"Affected speakers, line IDs and current build coverage."},"2":{"zh":"玩家有时能认出每个字，却难以把一句话读顺，或读完碑文和对话仍不清楚剧情。提到故事本身复杂，不能自动归因于翻译。","title":"Reading comprehension","signal":"Some players struggled to follow Chinese dialogue or inscriptions and described the phrasing as unnatural.","check":"Read the passage in its scene, then have a reader paraphrase who did what and why. Compare the intended meaning and the current Chinese text before changing it.","unknown":"Whether the difficulty stems from the original writing or its translation. Exact passages and builds require verification."},"3":{"zh":"争议集中在译文是否改了原意、加了原文没有的解释，或遗漏了信息。需要调出对应原文逐句核实。","title":"Meaning, omissions and additions","signal":"Players questioned whether the Chinese text altered story details, added interpretation or omitted information.","check":"Align source and translated versions of dialogue and journal entries by string ID. Review omissions, added motives and changes to the information revealed.","unknown":"Which lines actually differ and whether the differences remain in the current build."},"4":{"zh":"有玩家觉得突兀的流行语或不合场景的表达让人出戏。评论者自己玩梗，与译文中出现梗是两回事。","title":"Immersion and contemporary references","signal":"Some wording was perceived as a distracting reference or as out of place in its scene.","check":"Inspect the in-game sentence and surrounding dialogue before attributing a joke to the translation. Confirm the intended tone with the writer.","unknown":"The exact in-game wording and whether the apparent reference was deliberate."},"5":{"zh":"有意见指向地名、角色和头衔的译法，也有玩家认为改名后反而更绕口。不同名称偏好需要与实际不一致分开。","title":"Names and terminology","signal":"Players questioned choices of location names, character names or titles. A preference does not establish inconsistent usage.","check":"Compare map labels, journal entries and dialogue against a shared glossary. Track where a changed name may interfere with navigation or recognition.","unknown":"Which strings are inconsistent, which are preferences and which versions players saw."},"6":{"zh":"两轮都指出文字呈现或语言支持问题的记录只出现在第一期。先区分是否能选对语言、是否能正确显示文字，再核查翻译。","title":"Text display and language support","signal":"Both readings flagged display or language support concerns in the first window only.","check":"Record the language setting, platform and visible text. Check font rendering and language availability before assigning a translation review.","unknown":"The affected builds, screens and settings."},"7":{"zh":"这一类包括无法归入前六类的具体反馈，例如有评测担心地图命名提前透露信息。实际是否剧透还需对照游戏进度。","title":"Other specific concerns","signal":"This group includes a concern about a map label giving away a story detail too early. Each report needs its own context.","check":"Compare the first point at which the map name becomes visible with the intended story reveal. Check the source label and the current localized label.","unknown":"Player progression, the design intent and the affected build."},"G":{"zh":"玩家批评翻译质量，但没有点出词句、地点或可复核的错误。应当保留为反馈，不能据此推断是误译、漏译或文风问题。","title":"General dissatisfaction / intake only","signal":"These reviews criticize localization without identifying a specific text defect. Keep them separate from actionable findings.","check":"Seek a passage, scene or screenshot and the build the player actually used. Do not assign a defect type from a general complaint.","unknown":"Affected string, symptom, version and whether the complaint concerns an earlier release."}},"official":{"app":1030300,"game":"Hollow Knight: Silksong","publisher":"Team Cherry","timezone":"UTC","events":[{"id":"first_beta","description":"A first revision of the Simplified Chinese text was available on the opt-in public beta branch in build 1.0.28954.","posted_utc":"2025-10-16T03:45:56Z","timestamp":1760586356,"edited_utc":"2025-10-16T03:48:11Z","edited_timestamp":1760586491,"source":"https://steamcommunity.com/app/1030300/discussions/0/506216918921794871/","archive":"https://web.archive.org/web/20251018180838/https://steamcommunity.com/app/1030300/discussions/0/506216918921794871/","evidence":"Archived Steam developer post. Matched forum_op_506216918921794871, span.date[data-timestamp] and separate forum_audit edit. Steam displayed 15 Oct 2025, 20:45:56 PDT. The live discussion can redirect to a forum list.","corroboration":"https://technode.com/2025/10/16/hollow-knight-silksong-beta-update-addresses-controversial-chinese-translation/"},{"id":"cart_fix_beta","description":"The opt-in beta switched to a translation by fan group Team Cart Fix. This update also changed controller support.","posted_utc":"2025-10-28T07:57:40Z","timestamp":1761638260,"edited_utc":"2025-11-06T05:55:05Z","edited_timestamp":1762408505,"source":"https://steamcommunity.com/app/1030300/discussions/0/603045243319975841/","evidence":"Steam developer post and separate edit data-timestamp fields. The edited post lists 1.0.29235. That version number cannot be dated to the initial post from this source alone."},{"id":"patch_4_pc","description":"Patch 4, version 1.0.29242, brought the Team Cart Fix translation to the regular PC release. The translation had previously been available as a mod.","posted_utc":"2025-11-07T04:53:53Z","timestamp":1762491233,"source":"https://steamcommunity.com/games/1030300/announcements/detail/595164831678464451","api":"https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1030300\u0026enddate=1762600000\u0026count=12\u0026maxlength=1","evidence":"Steam news date field for version 1.0.29242. The developer blog confirms PC availability, authorship of the translation and prior mod distribution.","corroboration":"https://www.teamcherry.com.au/blog/silksong-patch-4/"}],"limits":"Dates are UTC announcement timestamps. They are neither exact deployment times nor evidence of which build any reviewer played. Whole-day periods include pre-announcement hours on each boundary day."}};
+/* The same unsmoothed daily series drives the two offline pages.
+   All date positions are equally spaced UTC posting days. Interpolation is linear. */
+function ppTrend075(host,rows,english,compact=false){
+ const t=(a,b)=>english?a:b, pct=r=>(100*r.complaints/r.n).toFixed(1)+'%';
+ const fmt=(i,short=false)=>{
+   const [,m,d]=rows[i].day.split('-').map(Number);
+   return short?m+'/'+d:t(d+' '+(m===10?'Oct':'Nov'),m+' 月 '+d+' 日');
+ };
+ const peak=rows.reduce((i,r,j)=>r.complaints/r.n>rows[i].complaints/rows[i].n?j:i,0);
+ const points=[0,15,27,37,50];
+ const captions=t(['October','First beta','Team Cart Fix beta','Patch 4','November'],['10 月','首轮改译公测','玩家译本公测','正式上线','11 月']);
+ let selected=peak,layout=null;
+ host.className='trend075'+(compact?' compact075':'');
+ host.innerHTML=`<div class="trendTitle"><strong>${t('Translation complaints by day','每天有多少评测在批评翻译？')}</strong><span>${t('Share of all reviews · UTC','占当天全部评测 · UTC')}</span></div>
+ <div class="plot075" role="slider" aria-label="${t('Daily complaint share. Use the arrow keys to inspect each day.','逐日翻译投诉占比，按左右方向键查看每天的数量。')}" tabindex="0" aria-valuemin="1" aria-valuemax="${rows.length}"></div>
+ <div class="read075"><span></span><small>${t('Point, tap or use ← →','指向折线、轻触或按 ← →')}</small></div>`;
+ const plot=host.querySelector('.plot075'),readout=host.querySelector('.read075 span');
+ const pick=j=>{
+   selected=Math.max(0,Math.min(rows.length-1,j));
+   const r=rows[selected];
+   const words=fmt(selected)+'　'+r.complaints+' / '+r.n+'　'+pct(r);
+   readout.textContent=words;
+   plot.setAttribute('aria-valuenow',selected+1);plot.setAttribute('aria-valuetext',words);
+   if(layout){
+    const {x,y,base,top}=layout;
+    const px=x(selected),py=y(r),layer=plot.querySelector('.cursor075');
+    layer.innerHTML=`<path d="M${px} ${top}V${base}" stroke="currentColor" opacity=".62" stroke-dasharray="2 3"/><circle cx="${px}" cy="${py}" r="6" fill="#fbf8f2" stroke="currentColor" stroke-width="2.6"/><circle cx="${px}" cy="${py}" r="2.2" fill="currentColor"/>`;
+   }
+ };
+ const draw=()=>{
+   const w=Math.round(plot.clientWidth),h=plot.clientHeight;
+   if(w<80||h<80)return;
+   const narrow=w<600,small=w<440;
+   const top=30,base=h-29,left=small?29:39,right=w-(small?14:23);
+   const x=i=>left+(right-left)*i/50, y=r=>base-(base-top)*(r.complaints/r.n)/.15;
+   layout={x,y,base,top,right,left};
+   const marks=points.map((i,k)=>{
+     const anchor=k===4?'end':k===0?'start':'middle', px=x(i);
+     const label=small ? fmt(i,true) : fmt(i);
+     const title=k>0&&k<4?(small?['',t('Beta 1','改译公测'),t('Beta 2','玩家公测'),t('Patch 4','上线')][k]:captions[k]):'';
+     return `<g><text x="${px}" y="${h-8}" text-anchor="${anchor}">${label}</text>${title?`<path d="M${px} 21V${base}" stroke="#887297" stroke-width=".95" stroke-dasharray="4 4"/><text class="event075" x="${px}" y="14" text-anchor="middle">${title}</text>`:''}</g>`;
+   }).join('');
+   const grid=[0,5,10,15].map(value=>{
+     const py=base-(base-top)*value/15;
+     return `<path d="M${left} ${py}H${right}" stroke="#cfc4d5" opacity=".83"/><text x="${left-6}" y="${py+4}" text-anchor="end">${value}%</text>`;
+   }).join('');
+   const path=rows.map((r,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(r).toFixed(2)).join(' ');
+   const circles=rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r)}" r="${small?1.35:2.1}"/>`).join('');
+   const pid='shade'+(host.id||'trend').replace(/[^a-z0-9]/gi,'');
+   const peakLabel=small?'':`<text class="peak075" x="${x(peak)+9}" y="${y(rows[peak])-6}">${pct(rows[peak])}</text>`;
+   plot.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">
+   <defs><linearGradient id="${pid}" x2="0" y2="1"><stop stop-color="#b21657" stop-opacity=".19"/><stop offset="1" stop-color="#b21657" stop-opacity=".015"/></linearGradient></defs>
+   <g font-size="${small?10:narrow?11:12}"><path d="M${x(15)} ${top}H${x(27)}V${base}H${x(15)}Z M${x(37)} ${top}H${right}V${base}H${x(37)}Z" fill="#7254a0" opacity=".055"/>
+   ${grid}${marks}<path d="${path}L${right} ${base}H${left}Z" fill="url(#${pid})"/>
+   <path data-daily-line d="${path}" stroke="currentColor" stroke-width="${small?1.85:2.4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   <g class="dots075" fill="currentColor">${circles}</g>${peakLabel}<g class="cursor075"></g></g></svg>`;
+   pick(selected);
+ };
+ function point(e){
+   if(!layout)return;
+   pick(Math.round((e.clientX-plot.getBoundingClientRect().left-layout.left)*50/(layout.right-layout.left)));
+ }
+ plot.addEventListener('pointermove',point);plot.addEventListener('pointerdown',point);
+ plot.addEventListener('keydown',e=>{
+   const k={ArrowRight:selected+1,ArrowLeft:selected-1,ArrowUp:selected+1,ArrowDown:selected-1,Home:0,End:50};
+   if(Object.hasOwn(k,e.key)){e.preventDefault();pick(k[e.key])}
+ });
+ draw();pick(peak);
+ const ro=new ResizeObserver(()=>{if(host.isConnected)draw();else ro.disconnect()});
+ ro.observe(plot);
+ return ()=>ro.disconnect();
+}
+
+/* One counted series, shared by the lead, chart, table and desk. */
+const {daily,phases,surge,total,official,briefs,labels}=study;
+const get=id=>document.getElementById(id), post=phases[3];
+const fmt=x=>x.toLocaleString('en-US'), pct=(r,key='complaints')=>(100*r[key]/r.n).toFixed(1)+'%';
+const topics=['2','3','1','5','4','6','7','G'];
+let en=location.hash!=='#zh',rate=false,dispose;
+const t=(a,b)=>en?a:b;
+const phasesText=()=>t(['Early October','First revision beta','Team Cart Fix beta','Patch 4'],['10 月上半月','首轮改译公测','玩家译本公测','正式上线']);
+const dates=()=>t(['1–15 Oct','16–27 Oct','28 Oct – 6 Nov','7–20 Nov'],['10.01–15','10.16–27','10.28–11.06','11.07–20']);
+function draw(){
+ if(dispose)dispose();
+ document.documentElement.lang=t('en','zh-CN');
+ document.title=t('PatchPulse · Silksong | Simplified Chinese localization','PatchPulse · 丝之歌 | 简体中文翻译');
+ get('mission').textContent=t('PatchPulse tracks what players say about game updates in Chinese Steam reviews.','PatchPulse 追踪 Steam 中文评测中的更新反馈。');
+ get('lang').textContent=t('中文版','English');
+ get('lang').lang=t('zh-CN','en');
+ get('leave').textContent=t('← Workspace','← 工作台');
+ get('desklink').textContent=t('Review desk ↗','打开工作台 ↗');
+ get('top').textContent=t('Back to top ↑','回到页首 ↑');
+ get('credit').textContent=t('By Atristraya · Independent project, unaffiliated with Team Cherry.','作者 Atristraya · 独立项目，与 Team Cherry 无隶属关系。');
+ const names=phasesText(), spans=dates(),ev=official.events;
+ const link=(url,txt)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${txt} ↗</a>`;
+ get('headline').innerHTML=`<div class="eyebrow">${t('Hollow Knight: Silksong　/　Simplified Chinese','空洞骑士：丝之歌　/　简体中文')}</div>
+ <h1>${t('Translation complaints fell to <b>'+pct(post)+'</b> after Patch 4','补丁上线后，<wbr>翻译投诉占比降至 <b>'+pct(post)+'</b>')}</h1>
+ <p class="deck">${t('Of '+post.complaints+' reviews criticizing the translation, <b>'+post.complaints_up+' still recommended the game.</b>','上线后有 '+post.complaints+' 条评测批评翻译，<b>其中 '+post.complaints_up+' 条仍推荐游戏。</b>')}</p>
+ <div class="stamp">${t('1 Oct – 20 Nov 2025','2025.10.01 – 11.20')}　·　${fmt(total.n)} ${t('reviews','条评测')}<span class="flag075">${t('Two AI readings · No human verification','两轮 AI 阅读 · 人工核验 0 条')}</span></div>`;
+ get('timeline').innerHTML=`<div id="daily075"></div><div class="periods075">${phases.map((r,i)=>`<div><div class="phase"><strong>${names[i]}</strong><span>${spans[i]}</span></div>
+ <div class="ratio075"><b>${pct(r)}</b> <span>${r.complaints} / ${fmt(r.n)}</span></div>
+ <div class="rec075">${t('Recommended','推荐率')} <b>${pct(r,'up')}</b></div></div>`).join('')}</div>
+ <p class="note">${t('Each percentage uses every review in that day or period. Phase rates use pooled counts. Reviews can criticize the translation and recommend the game at the same time.','投诉占比和推荐率都以当天或当期全部评测为分母。分期比例由当期总数计算，推荐和翻译批评可以同时出现。')}</p>`;
+ dispose=ppTrend075(get('daily075'),daily,en);
+ const peak=daily[15],late=daily.slice(37).reduce((a,b)=>a.complaints/a.n>b.complaints/b.n?a:b);
+ get('surge').innerHTML=`<div class="eyebrow">${t('The two revisions','两次换译')}</div>
+ <h2>${t('What happened on 16 October?','10 月 16 日的尖峰意味着什么？')}</h2>
+ <p>${t('Team Cherry announced a revised translation on the opt-in beta branch. Complaints peaked at <b>'+pct(peak)+'</b> that day. Of the '+surge.complaints+' critical reviews on 16–17 October, only <b>'+surge.explicit+'</b> explicitly mentioned a translation change or version in both readings. We cannot attribute the whole spike to the rewrite.','Team Cherry 当天宣布首轮改译进入可选公测分支，翻译投诉占比达到全期最高的 <b>'+pct(peak)+'</b>。16、17 日共有 '+surge.complaints+' 条批评，两轮阅读都确认明确提及换译或版本的只有 <b>'+surge.explicit+' 条</b>。不能把整个尖峰都归因于这次改译。')}</p>
+ <p>${t('On 28 October the beta switched to a translation by fan group Team Cart Fix. Complaints briefly rebounded on 30 October. The same translation reached the main PC release on 7 November with Patch 4 (1.0.29242). The highest daily share in the final window was <b>'+pct(late)+'</b> on 18 November.','10 月 28 日，公测分支换用玩家团队 Team Cart Fix 的译本。30 日投诉占比一度反弹。11 月 7 日，这版翻译随 Patch 4（1.0.29242）进入 PC 正式版。上线后观察期内，单日最高为 11 月 18 日的 <b>'+pct(late)+'</b>。')}</p>
+ <details id="sources"><summary>${t('Dates, versions and source posts','日期、版本与公告原帖')}</summary>
+ <p>${t('UTC posting dates group these reviews. The first public post was published at 03:45:56 UTC and edited at 03:48:11. The chart includes the whole day. An announcement time cannot establish when each player saw a build. The fan translation was also available as a mod.','按 UTC 发评日分组。首帖发布于 03:45:56，编辑于 03:48:11，图中纳入当天全部评测。公告时间不能确定每位玩家接触译文的时间，玩家译本此前也可通过模组使用。')}</p>
+ <p class="sources075">${link(ev[0].archive,t('16 Oct · Archived beta post','10.16 · 公测首帖存档'))}${link(ev[1].source,t('28 Oct · Beta post','10.28 · 公测公告'))}${link(ev[2].source,t('7 Nov · Release notes','11.07 · 正式版公告'))}${link(ev[2].corroboration,t('Team Cherry blog','Team Cherry 博客'))}</p></details>`;
+ const items=[[post.improved,t('reported an improvement','提到翻译改善')],[post.complaints,t('criticized the translation','批评翻译')],[post.bothSpecific,t('of those criticisms had a specific issue both readings identified','条批评的具体类别得到两轮共同确认')]];
+ get('readout').innerHTML=`<div class="eyebrow">${t('After Patch 4　/　'+post.screened+' reviews about translation','正式上线后　/　初筛出 '+post.screened+' 条相关评测')}</div>
+ <div class="counters">${items.map(([v,title])=>`<div><b>${v}</b><span>${title}</span></div>`).join('')}</div>
+ <p>${t('One looked back at the launch script’s tone. The other questioned changes to the story and suggested the revision might help. Neither establishes a defect in the current build.','一条回顾首发译文的文风，另一条质疑剧情被改写，同时认为换译后可能好转。两条都无法确认现行版本仍有问题。')}</p>
+ <span class="note">${t('The other '+post.remaining+' screened reviews had no agreement on either criticism or improvement.','其余 '+post.remaining+' 条未被两轮共同归入批评或改善。')}</span>`;
+ drawTable();
+ get('notes').innerHTML=`<div class="eyebrow">${t('For localization teams','给本地化团队')}</div><h2>${t('What to check in the script','回到游戏里，先查什么？')}</h2>
+ ${topics.slice(0,7).map(k=>`<details><summary>${t(briefs[k].title,labels[k])}</summary><p>${t(briefs[k].signal,briefs[k].zh)}</p><p><b>${t('Check','英文核查建议')}</b>　<span lang="en">${briefs[k].check}</span></p></details>`).join('')}
+ <details class="method"><summary>${t('How these 51 days were counted','这 51 天怎样统计')}</summary>
+ <p>${t('A Chinese localization filter selected '+total.screened+' of '+fmt(total.n)+' Simplified Chinese Steam reviews. Two AI readings agreed on '+total.complaints+' criticisms, including references to earlier versions. We used the same rule across every date. A review counts once per day and may have several topics. Reviews from 1–13 October were collected separately. Coverage may differ between collections. Edits are retained under the original posting date.','同一套中文翻译线索从 '+fmt(total.n)+' 条 Steam 简体中文评测中筛出 '+total.screened+' 条。两轮 AI 阅读都认定有批评的共 '+total.complaints+' 条，包含回顾旧版的意见。每条评测只计入发布日一次，可归入多个类别。10 月 1–13 日为另批补采，两批留存情况可能不同。保留后续编辑，按最初发评日统计。')}</p>
+ <p>${t('The filter may miss reviews and the two readings can make the same mistakes. No human labels were collected. These are associations in the observed reviews, with no control for who opted into the beta, later edits or other patch changes.','初筛可能漏掉反馈，两轮 AI 也可能犯同样的错。尚无人工核验。这里只呈现所收录评测的变化，无法排除自选公测、后续修改和其他更新内容的影响。')}</p></details>`;
+}
+function drawTable(){
+ const short=t(['Readability','Meaning','Voice','Names','Memes','Display','Other issues','General only'],['难懂或不顺','原意偏差','文风口吻','译名术语','网络梗','文字呈现','其他具体','笼统不满']);
+ const cols=t(['Early Oct','1st beta','Fan beta','Patch 4'],['10 月上半月','初次公测','玩家公测','正式上线']);
+ get('aspects').innerHTML=`<div class="eyebrow">${t('Complaint topics','投诉细分')}</div><h2>${t('What became less common?','哪些批评变少了？')}</h2>
+ <p>${t('Difficulty following the text came up '+phases[0].shared['2']+' times in early October. After Patch 4, no review drew this label from both readings. A zero here cannot prove a fix.','10 月上半月有 '+phases[0].shared['2']+' 条评测反映难懂或不顺。正式上线后，没有两轮共同标出的同类投诉。零条不能证明问题已修复。')}</p>
+ <div class="tools"><button id="counts" aria-pressed="${!rate}">${t('Reviews','评测条数')}</button><button id="rate" aria-pressed="${rate}">${t('Per 1,000 reviews','每千条评测')}</button></div>
+ <table><thead><tr><th>${t('Topic','类别')}</th>${cols.map((c,i)=>`<th>${c}<small>n=${fmt(phases[i].n)}</small></th>`).join('')}</tr></thead>
+ <tbody>${topics.map((k,i)=>`<tr><th scope="row">${short[i]}</th>${phases.map(r=>`<td>${rate?(1000*r.shared[k]/r.n).toFixed(2):r.shared[k]}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p class="note">${t('A topic counts when both readings picked it. Topics can overlap. For '+phases.map(r=>r.differentThemes).join(' / ')+' critical reviews respectively, the two readings shared no topic.','只计两轮共同标出的类别，同一条可以有多个具体问题。四期分别有 '+phases.map(r=>r.differentThemes).join(' / ')+' 条批评没有共同类别。')}</p>`;
+ for(const id of ['rate','counts'])get(id).onclick=()=>{rate=id==='rate';drawTable();get(id).focus({preventScroll:true})};
+}
+get('lang').onclick=()=>{en=!en;draw()};
+get('top').onclick=()=>{window.scrollTo(0,0);get('lang').focus({preventScroll:true})};
+if(window!==parent && window.name==='patchpulse073'){
+ get('leave').hidden=false;
+ get('desklink').hidden=true;
+ get('leave').onclick=()=>parent.caseReturn073();
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')get('leave').click()});
+}
+draw();
+
+</script>
+</body></html>
