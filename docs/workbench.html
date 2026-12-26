@@ -634,10 +634,16 @@ footer nav.links a{text-underline-offset:3px}
  .periods075{margin:8px 0 14px}.ratio075{margin-top:4px}
  .ratio075 b{font-size:32px}
 }
+#lablink{color:var(--paper);background:var(--ink);font:600 14px/1.32 &#x27;Segoe UI&#x27;,&#x27;Microsoft YaHei UI&#x27;,sans-serif;border:1px solid var(--ink);padding:9px 14px;text-decoration:none;white-space:nowrap}
+#lablink:hover{background:var(--wine);border-color:var(--wine)}
+#lablink:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+header .tools{flex-shrink:0}
+@media(max-width:700px){header .tools{align-self:center}#lablink,header .tools button{font-size:13px;padding:8px 10px}}
+@media(max-width:470px){header{grid-template-columns:1fr}#mission{grid-column:1;grid-row:auto}header .tools{margin:4px 0 0;justify-content:space-between}#lablink{padding-inline:16px}}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;header&gt;&lt;div&gt;&lt;div class=&quot;brand&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot;&gt;&lt;path d=&quot;M23 23C-4-19-3 36 23 23C-20 39 15 56 23 23C30-7 58-1 35 17C15 31 29 55 42 39C55 20 9 35 23 23Z&quot;/&gt;&lt;path d=&quot;M9 10L39 39M9 41L39 7&quot; stroke-width=&quot;1&quot;/&gt;&lt;/g&gt;&lt;path fill=&quot;#ae1444&quot; d=&quot;M24 13L27 21L34 24L27 26L24 35L21 26L14 24L21 21Z&quot;/&gt;&lt;/svg&gt;PatchPulse&lt;/div&gt;&lt;div id=&quot;mission&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;tools&quot;&gt;&lt;button id=&quot;leave&quot; hidden&gt;← Workspace&lt;/button&gt;&lt;button id=&quot;lang&quot; lang=&quot;zh-CN&quot;&gt;中文版&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;header&gt;&lt;div&gt;&lt;div class=&quot;brand&quot;&gt;&lt;svg viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;&lt;g fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot;&gt;&lt;path d=&quot;M23 23C-4-19-3 36 23 23C-20 39 15 56 23 23C30-7 58-1 35 17C15 31 29 55 42 39C55 20 9 35 23 23Z&quot;/&gt;&lt;path d=&quot;M9 10L39 39M9 41L39 7&quot; stroke-width=&quot;1&quot;/&gt;&lt;/g&gt;&lt;path fill=&quot;#ae1444&quot; d=&quot;M24 13L27 21L34 24L27 26L24 35L21 26L14 24L21 21Z&quot;/&gt;&lt;/svg&gt;PatchPulse&lt;/div&gt;&lt;div id=&quot;mission&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;tools&quot;&gt;&lt;a id=&quot;lablink&quot; href=&quot;lab.html&quot;&gt;Analyze reviews ↗&lt;/a&gt;&lt;button id=&quot;leave&quot; hidden&gt;← Workspace&lt;/button&gt;&lt;button id=&quot;lang&quot; lang=&quot;zh-CN&quot;&gt;中文版&lt;/button&gt;&lt;/div&gt;&lt;/header&gt;
 &lt;main&gt;
 &lt;div class=&quot;opening&quot;&gt;&lt;div id=&quot;headline&quot;&gt;&lt;/div&gt;&lt;div class=&quot;plate&quot;&gt;&lt;svg viewBox=&quot;0 0 520 350&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot; class=&quot;silkmoth&quot;&gt;
     &lt;defs&gt;
@@ -791,7 +797,9 @@ function draw(){
  get(&#x27;lang&#x27;).textContent=t(&#x27;中文版&#x27;,&#x27;English&#x27;);
  get(&#x27;lang&#x27;).lang=t(&#x27;zh-CN&#x27;,&#x27;en&#x27;);
  get(&#x27;leave&#x27;).textContent=t(&#x27;← Workspace&#x27;,&#x27;← 工作台&#x27;);
- get(&#x27;desklink&#x27;).textContent=t(&#x27;Review desk ↗&#x27;,&#x27;打开工作台 ↗&#x27;);
+ get(&#x27;lablink&#x27;).textContent=t(&#x27;Analyze reviews ↗&#x27;,&#x27;分析评测 ↗&#x27;);
+ get(&#x27;lablink&#x27;).href=t(&#x27;lab.html&#x27;,&#x27;lab.html#zh&#x27;);
+ get(&#x27;desklink&#x27;).textContent=t(&#x27;AI review desk ↗&#x27;,&#x27;AI 细读台 ↗&#x27;);
  get(&#x27;top&#x27;).textContent=t(&#x27;Back to top ↑&#x27;,&#x27;回到页首 ↑&#x27;);
  get(&#x27;credit&#x27;).textContent=t(&#x27;By Atristraya · Independent project, unaffiliated with Team Cherry.&#x27;,&#x27;作者 Atristraya · 独立项目，与 Team Cherry 无隶属关系。&#x27;);
  const names=phasesText(), spans=dates(),ev=official.events;
@@ -837,10 +845,12 @@ function drawTable(){
  for(const id of [&#x27;rate&#x27;,&#x27;counts&#x27;])get(id).onclick=()=&gt;{rate=id===&#x27;rate&#x27;;drawTable();get(id).focus({preventScroll:true})};
 }
 get(&#x27;lang&#x27;).onclick=()=&gt;{en=!en;draw()};
+window.addEventListener(&#x27;hashchange&#x27;,()=&gt;{en=location.hash!==&#x27;#zh&#x27;;draw()});
 get(&#x27;top&#x27;).onclick=()=&gt;{window.scrollTo(0,0);get(&#x27;lang&#x27;).focus({preventScroll:true})};
 if(window!==parent &amp;&amp; window.name===&#x27;patchpulse073&#x27;){
  get(&#x27;leave&#x27;).hidden=false;
  get(&#x27;desklink&#x27;).hidden=true;
+ get(&#x27;lablink&#x27;).hidden=true;
  get(&#x27;leave&#x27;).onclick=()=&gt;parent.caseReturn073();
  document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;)get(&#x27;leave&#x27;).click()});
 }

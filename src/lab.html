@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; worker-src blob:; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PatchPulse · 补丁复盘</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <b class="brand">@@MARK@@PatchPulse</b><span class="tag">0.8.2 / LOCAL</span>
+ <nav><a id="caseLink" href="index.html" data-en="Case study">丝之歌案例</a><a href="workbench.html" data-en="AI review desk">AI 细读台</a><button id="lang">English</button></nav>
+</div></header>
+<main class="wrap">
+ <section class="lead">
+  <div class="art">@@MOTH@@</div>
+  <div class="title"><div class="eyebrow"><span id="origin"></span> · <span data-en="PATCH REVIEW">补丁复盘</span></div>
+   <h1 id="game"></h1><p id="subtitle"></p>
+  </div>
+  <div class="actions"><button id="new" class="primary" data-en="＋ Import reviews">＋ 导入评测</button><button id="connect" data-en="Read Steam">读取 Steam</button><button id="export" data-en="Export ↓">导出 ↓</button></div>
+ </section>
+ <div class="controls">
+  <label><span data-en="First day after patch · UTC">补丁首日 · UTC</span><input id="day" type="date" min="1970-01-31" max="2105-12-01"></label>
+  <label><span data-en="Days on each side">前后各</span><select id="span"></select></label>
+  <label><span data-en="Playtime at review">发评时长</span><select id="hours"></select></label>
+  <label id="editFilter"><input id="unedited" type="checkbox"><span data-en="Exclude edited">排除改过的评测</span></label>
+  <button id="reset" class="text" data-en="Reset filters">恢复范围</button>
+ </div>
+ <section class="check">
+  <article class="focus">
+   <div class="over">
+    <h2 data-en="What are players mentioning more?">补丁后，玩家更常提到什么？</h2>
+    <button id="suggest" class="primary" aria-busy="false" aria-controls="terms" data-en="Find rising phrases">找补丁后增多的词</button>
+   </div>
+   <p class="hint" id="phraseHint"></p>
+   <div class="termForm"><input type="search" id="term" placeholder="查游戏专用词，如 车站广播" maxlength="70" aria-label="Keyword / 游戏专用词"><button id="findTerm" data-en="Compare mentions">对比提及率</button></div>
+  </article>
+  <article class="reading">
+   <h2 data-en="Check for missed issues">补查可能遗漏的评测</h2>
+   <p id="rankNote"></p>
+   <div class="actions"><select id="strategy" aria-label="排序方法 / Reading order"></select><button id="rank" data-en="Read up to 25">开始补查</button></div>
+  </article>
+  <div id="findings"><div id="terms" role="status"></div><div id="wordstat" aria-live="polite"></div></div>
+ </section>
+ <div class="over heading"><h2 data-en="Rule-based flags and local edits">规则初筛与本地修订</h2><button id="tryFix" class="text" data-en="Check a false positive ↗" hidden>试着纠正一处误报 ↗</button></div>
+ <div id="notice"><div id="quality" role="status"></div></div>
+ <section class="dashboard">
+  <article class="plot">
+   <div class="over"><h2 id="chartTitle"></h2><button class="text" id="clearTopic" data-en="All topics ↗">全部主题 ↗</button></div>
+   <div id="kpi"></div>
+   <div id="chart"></div>
+   <div id="readout" aria-live="polite"></div>
+  </article>
+  <article class="matrix">
+   <h2 data-en="Flags by topic">各主题标记数</h2>
+   <p class="hint" data-en="Select a topic to filter the chart and evidence.">点主题查看趋势和原文。</p>
+   <div id="topics"></div>
+  </article>
+ </section>
+ <div id="signals"></div>
+ <details class="scope"><summary id="basis"></summary><p id="method"></p><p id="dataNotes"></p></details>
+ <section id="evidence">
+  <div class="over"><h2><span data-en="Review evidence">核对原文</span> <small id="count"></small></h2>
+    <div><button id="undo" data-en="Undo last edit" hidden>撤销上次修改</button> <button class="text" id="clear" data-en="Clear evidence filters">清除核对筛选</button></div>
+  </div>
+  <div class="filter"><select id="period" aria-label="Period / 日期"></select><select id="status" aria-label="Status / 状态"></select>
+  <select id="mode" aria-label="Order / 顺序"></select><input id="q" type="search" maxlength="160" placeholder="查找原文…" aria-label="Search / 原文搜索"></div>
+  <p id="listNote" class="hint"></p>
+  <div id="list"></div><div class="paging"><button id="prev" data-en="← Previous">← 上一页</button><span id="page"></span><button id="next" data-en="Next →">下一页 →</button></div>
+ </section>
+ <footer><span>PatchPulse · Atristraya · 0.8.2</span><button id="demo" class="text" data-en="Reload fictional example">重新载入虚构示例</button></footer>
+</main>
+<dialog id="importBox" aria-labelledby="iTitle">
+ <div class="over"><h2 id="iTitle" data-en="Analyze your game">分析你的游戏</h2><button class="close" aria-label="Close / 关闭">×</button></div>
+ <div class="tabs"><button id="csvTab" data-en="File or text">文件或粘贴</button><button id="steamTab">Steam AppID</button></div>
+ <p class="hint" id="replaceHint"></p>
+ <div class="inputs">
+  <label><span data-en="Game / build">游戏或版本</span><input id="name" maxlength="90" autocomplete="off"></label>
+  <label><span data-en="Patch day · UTC">补丁首日 · UTC</span><input id="cut" type="date" min="1970-01-31" max="2105-12-01"></label>
+  <label><span data-en="Days per side">前后各</span><select id="size"></select></label>
+ </div>
+ <div id="localPanel">
+  <p data-en="UTF-8 CSV or TXT. Up to 10,000 rows, 8 MiB. Add dates to compare periods. Without dates you can still review the text.">UTF-8 CSV 或 TXT，最多 10,000 行、8 MiB。有日期可看补丁前后，没日期也能逐条查原文。</p>
+  <input type="file" id="file" accept=".csv,.txt">
+  <div class="over"><select id="format" aria-label="Format / 格式"><option value="csv">CSV</option><option value="txt">TXT</option></select><button id="template" class="text" data-en="Download example CSV">下载示例 CSV ↓</button></div>
+  <textarea id="paste" rows="4" placeholder="review,date,voted_up,hours" aria-label="Paste / 粘贴"></textarea>
+  <p class="hint" data-en="CSV needs review or text. Optional columns include date (YYYY-MM-DD), voted_up, hours. TXT is one review per line. Review text stays in this tab.">CSV 必填 review 或 text，可加 date（年-月-日）、voted_up、hours。TXT 每行一条。正文仅在本页处理。</p>
+ </div>
+ <div id="steamPanel" hidden>
+  <p id="service"></p>
+  <div class="inputs"><label>Steam AppID<input id="appid" inputmode="numeric" maxlength="10" placeholder="413150"></label>
+   <label><span data-en="Max reviews">最多读取</span><select id="limit"><option>1000</option><option>3000</option><option>10000</option></select></label></div>
+  <p id="window"></p>
+  <p class="hint" data-en="On request, the local helper sends the AppID and date range to Steam for public Simplified Chinese reviews. No Steam login. Edited reviews use current text. Large windows can take several minutes.">点读取后，本机程序按 AppID 和日期向 Steam 请求公开简中评测。无需账号，改过的评测取当前正文。大批量可能需几分钟。</p>
+ </div>
+ <p id="message" role="status"></p><div class="end"><button id="stop" data-en="Cancel">取消</button><button id="go" class="primary"></button></div>
+</dialog>
+<dialog id="output" aria-labelledby="outTitle">
+ <div class="over"><h2 id="outTitle" data-en="Export & resume">导出与接续</h2><button class="close" aria-label="Close / 关闭">×</button></div>
+ <p id="exportInfo"></p>
+ <div class="downloads"><button id="daily" data-en="Daily counts · CSV">按日数据 · CSV</button><button id="brief" class="primary" data-en="English handoff · Markdown">英文复盘与已确认工单 · Markdown</button></div>
+ <hr><p data-en="Save edits for the same reviews in the same order. No original text is copied automatically. Your edited English fields are included. Importing replaces all current edits.">核对记录只适用于同一批、同一顺序的评测，不自动附原文，会包含你写的英文。载入将替换全部本页修改。</p>
+ <div class="downloads"><button id="save" data-en="Save edits · JSON">保存核对记录 · JSON</button><button id="resume" data-en="Load edits">载入核对记录</button><input id="changes" type="file" accept=".json" hidden></div>
+ <p id="outMsg" role="status"></p>
+</dialog>
+<noscript>需要在浏览器中启用 JavaScript。 Please enable JavaScript.</noscript>
+<script id="vocabulary">@@PHRASES@@</script>
+<script>@@JS@@</script>
+</body></html>

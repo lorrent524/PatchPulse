@@ -1,6 +1,23 @@
-# PatchPulse
+# PatchPulse 0.8.2
 
-[Open the bilingual case study](https://lorrent524.github.io/PatchPulse/) · [Try the review desk](https://lorrent524.github.io/PatchPulse/workbench.html) · [中文](README.zh-CN.md)
+[Silksong case study](https://lorrent524.github.io/PatchPulse/) · [Analyze reviews](https://lorrent524.github.io/PatchPulse/lab.html) · [中文](README.zh-CN.md) · [Evaluation](EVALUATION.md) · [Frozen case data](METHODS.md)
+
+**What did players still report after your patch?** Compare Chinese Steam reviews on either side of a date, check the exact sentences, and send only issues you confirm to an English Markdown handoff. No account or API key. This is an experimental reading tool. Automated flags miss many issues.
+
+1. Open the [review lab](https://lorrent524.github.io/PatchPulse/lab.html) or open `docs/lab.html` locally. The lab starts with 42 fictional reviews. It defaults to Chinese for Chinese-language browsers and English otherwise. Use `#zh` for a Chinese link. Choose **Import reviews** for a UTF-8 CSV or text file. Analysis stays in the browser.
+2. To read directly from Steam, [download and extract the project](https://github.com/lorrent524/PatchPulse/archive/refs/heads/main.zip). Run `python steam_local.py` with Python 3.11+ or double-click `Start-PatchPulse.cmd` on Windows. The helper opens a browser and listens only on 127.0.0.1. Enter a Steam AppID, patch day and window. Requests use the [Steamworks review interface](https://partner.steamgames.com/doc/webapi/IUserReviewsService). Stop the helper with Ctrl+C. GitHub Pages supports file imports. Direct Steam requests require the local helper.
+
+   A complete scan must cover a stable API total with distinct valid review IDs. The page shows scanned, usable and skipped counts separately. An unusable review with a valid ID is excluded from analysis. Missing pages, duplicates and truncated windows still disable automatic discovery.
+
+3. Click **Find rising phrases** and inspect a phrase's source reviews. In the example, 车站广播 appears in 0 of 21 reviews before and 4 of 21 after. Reactions are mixed. A rise in mentions says nothing about sentiment. You can also search for an exact phrase from your game.
+4. Choose **Longest first** and click **Read N reviews**. The button shows how many reviews without open flags you can inspect, up to 25. Negative-first and newest-first orders are available. The chart below is a secondary view of rule-based flags and local edits. It can miss or misread many problems.
+5. Check the original, edit or remove a suggestion, or add a missed item. Save local edits to JSON. Reload them against the exact same batch in the same order. No automatic persistence. Re-fetching Steam can change the batch.
+
+Rising phrases require at least two rows per period, two distinct supporting texts after the patch and a complete Steam window. Ranking compares document shares by a two-by-two log-likelihood ratio on deduplicated texts. Only rising phrases with G² ≥ 1 appear, up to eight, with no minimum list size. Counts retain all matching reviews. Even an unchanged population can produce apparent rises by chance. Read the underlying reviews. This cutoff does not establish significance. A local worker processes batches in the background. Changing the date or playtime filter cancels stale scans.
+
+CSV requires `review` or `text`. Optional fields include `date` (YYYY-MM-DD), `voted_up`, `hours` in hours or `playtime_at_review` in minutes. Use UTF-8. Input limits are 8 MiB, 10,000 rows and 20,000 Unicode code points per review. TXT uses one review per line and has no dates. Missing days stay blank. Percentages describe the flags in your sample, not the underlying complaint rate. A window that did not finish loading is marked incomplete.
+
+## Historical study · 0.7.5
 
 **What can a Steam recommendation hide?** In the two weeks after *Hollow Knight: Silksong* Patch 4, 18 Simplified Chinese reviews were flagged for translation criticism. **17 of those 18 still recommended the game.**
 
@@ -10,9 +27,9 @@
 
 ## Explore the case
 
-Download the repository, extract it and open `docs/index.html` in a browser. The page works offline, including the English and Chinese views. Use the arrow keys on the chart to inspect a day, then switch the topic table between counts and reports per 1,000 reviews.
+The [homepage](https://lorrent524.github.io/PatchPulse/) opens the English case. [中文案例](https://lorrent524.github.io/PatchPulse/#zh) opens the Chinese version. Offline, use `docs/index.html`. The previous `docs/case.html` path also works. The page works offline, including the English and Chinese views. Use the arrow keys on the chart to inspect a day, then switch the topic table between counts and reports per 1,000 reviews.
 
-**Try your own reviews.** Open `docs/workbench.html` locally. Start with the built-in examples or import a UTF-8 CSV. The [review desk guide](demo/README.md) walks through inspecting evidence and exporting English investigation notes. The demo uses local rules and can import structured AI readings prepared separately.
+**Review structured AI readings.** The [older review desk](https://lorrent524.github.io/PatchPulse/workbench.html) remains available at `docs/workbench.html`. The [review desk guide](demo/README.md) walks through inspecting evidence and exporting English investigation notes. The demo uses local rules and can import structured AI readings prepared separately.
 
 ## What changed?
 
@@ -40,9 +57,9 @@ python -m unittest -v
 
 The first command reconstructs the chart and daily table in memory and checks them against the committed files. It also checks the four time windows, 32 topic-period rows, eight English notes and the archived announcement time. The tests include invalid vote counts, missing dates and conflicting topic labels.
 
-To regenerate the standalone page, its embedded copy and the [daily CSV](results/daily.csv) from the aggregate inputs, run `python build.py --write`. For an optional live comparison with the archived first beta announcement, run `python src/check_dates.py --fetch`. Only that optional command requires a network connection.
+To regenerate the standalone page, its embedded copy and the [daily CSV](results/daily.csv) from the aggregate inputs, run `python build.py --write`. For an optional live comparison with the archived first beta announcement, run `python src/check_dates.py --fetch`. The case build itself is offline.
 
-## What this release covers
+## What the historical case covers
 
 - **Research scope.** A fixed case study of one game, with Python analysis and a browser visualization in plain JavaScript, CSS and SVG.
 - **Evidence.** A translation screen selected 837 reviews. The remaining 9,831 may include missed complaints. Two AI readings agreed on 583 criticisms. No human validation was performed. Shared errors and missed reviews remain possible.
@@ -53,6 +70,9 @@ To regenerate the standalone page, its embedded copy and the [daily CSV](results
 
 | File | Purpose |
 |---|---|
+| [steam_local.py](steam_local.py) | Read date-bounded public Simplified Chinese reviews through a local helper |
+| [src/phrases08.js](src/phrases08.js) | Count phrase mentions and rank increases by log-likelihood ratio |
+| [src/app08.js](src/app08.js) | Connect the review lab, original evidence and exports |
 | [src/analysis.py](src/analysis.py) | Pool daily observations, reconcile paired labels and count overlapping complaint topics |
 | [src/trend.js](src/trend.js) | Draw all 51 observations and handle keyboard and pointer input |
 | [src/case.js](src/case.js) | Render English and Chinese findings from one dataset |
@@ -64,12 +84,12 @@ Original project code is provided under the [MIT License](LICENSE), copyright 20
 
 By Atristraya. Developed with Codex, with feedback from Claude. Independent project, unaffiliated with Team Cherry, Team Cart Fix or Valve.
 
-## Next research question
+## Validation still needed
 
-Can a Chinese review triage system find more distinct, actionable issues within a 50-review reading budget, while avoiding false tickets for problems players say were fixed? The next experiment will compare screening rules with a lightweight text classifier on a separate time window.
+A blind human review is still needed. Compare a fixed reading budget against simple sorting by date, length and vote. Measure unique issues, missed positives and incorrect reopening of fixes. See [evaluation](EVALUATION.md) for what has actually been tested.
 
 ---
 
 [Demo and third-party notices](demo/README.md)
 
-PatchPulse 0.7.5 · AI-assisted analysis · No human verification.
+Review lab 0.8.2 · Case 0.7.5 · AI-assisted analysis · No human verification.

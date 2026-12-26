@@ -1,0 +1,1515 @@
+{
+  "fixture": {
+    "sha256": "acca5b60ed79de43d28132733ab81ccb9aad0937b573b58c4037729962bdda76",
+    "kind": "synthetic Chinese challenge, not a population sample",
+    "reviews": 80,
+    "games": 6,
+    "events": 80,
+    "noEvent": 12,
+    "multiEvent": 10,
+    "byTopic": {
+      "localization": 11,
+      "controller": 9,
+      "stability": 9,
+      "performance": 7,
+      "save": 9,
+      "network": 9,
+      "balance": 6,
+      "ui": 9,
+      "content": 7,
+      "other": 4
+    },
+    "byStatus": {
+      "current": 23,
+      "recurring": 12,
+      "resolved": 18,
+      "reported": 11,
+      "unclear": 4,
+      "request": 12
+    }
+  },
+  "engineSha256": "e3dec7eb6abbd5f055c0c92937047edd5c7249d3533f73372e799b5a96ced6b0",
+  "notes": [
+    "Review-local, one-to-one topic/status matches. Fractions use the range 0 to 1. Null means zero denominator.",
+    "Anchored scores require a nonempty verbatim quote at the exact Unicode code-point offsets [start,end).",
+    "Current/recurring detection merges these statuses by topic only. Requests do not count as open faults.",
+    "False opens divide affected reference events or reviews by all eligible events or reviews. Inspect recall alongside.",
+    "Field and quote checks do not verify whether an issue or trigger is semantically supported.",
+    "Engine errors count as missed labels. A failed call cannot earn an exact-review match."
+  ],
+  "topicStatus": {
+    "tp": 46,
+    "fp": 26,
+    "fn": 34,
+    "expected": 80,
+    "predicted": 72,
+    "precision": 0.638889,
+    "recall": 0.575,
+    "f1": 0.605263
+  },
+  "anchoredTopicStatus": {
+    "tp": 46,
+    "fp": 26,
+    "fn": 34,
+    "expected": 80,
+    "predicted": 72,
+    "precision": 0.638889,
+    "recall": 0.575,
+    "f1": 0.605263
+  },
+  "currentOrRecurringByTopic": {
+    "tp": 25,
+    "fp": 14,
+    "fn": 10,
+    "expected": 35,
+    "predicted": 39,
+    "precision": 0.641026,
+    "recall": 0.714286,
+    "f1": 0.675676
+  },
+  "byStatus": {
+    "current": {
+      "tp": 15,
+      "fp": 14,
+      "fn": 8,
+      "expected": 23,
+      "predicted": 29,
+      "precision": 0.517241,
+      "recall": 0.652174,
+      "f1": 0.576923
+    },
+    "recurring": {
+      "tp": 8,
+      "fp": 2,
+      "fn": 4,
+      "expected": 12,
+      "predicted": 10,
+      "precision": 0.8,
+      "recall": 0.666667,
+      "f1": 0.727273
+    },
+    "resolved": {
+      "tp": 8,
+      "fp": 4,
+      "fn": 10,
+      "expected": 18,
+      "predicted": 12,
+      "precision": 0.666667,
+      "recall": 0.444444,
+      "f1": 0.533333
+    },
+    "reported": {
+      "tp": 7,
+      "fp": 2,
+      "fn": 4,
+      "expected": 11,
+      "predicted": 9,
+      "precision": 0.777778,
+      "recall": 0.636364,
+      "f1": 0.7
+    },
+    "unclear": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 3,
+      "expected": 4,
+      "predicted": 4,
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25
+    },
+    "request": {
+      "tp": 7,
+      "fp": 1,
+      "fn": 5,
+      "expected": 12,
+      "predicted": 8,
+      "precision": 0.875,
+      "recall": 0.583333,
+      "f1": 0.7
+    }
+  },
+  "byTopic": {
+    "localization": {
+      "tp": 6,
+      "fp": 3,
+      "fn": 5,
+      "expected": 11,
+      "predicted": 9,
+      "precision": 0.666667,
+      "recall": 0.545455,
+      "f1": 0.6
+    },
+    "controller": {
+      "tp": 3,
+      "fp": 5,
+      "fn": 6,
+      "expected": 9,
+      "predicted": 8,
+      "precision": 0.375,
+      "recall": 0.333333,
+      "f1": 0.352941
+    },
+    "stability": {
+      "tp": 8,
+      "fp": 3,
+      "fn": 1,
+      "expected": 9,
+      "predicted": 11,
+      "precision": 0.727273,
+      "recall": 0.888889,
+      "f1": 0.8
+    },
+    "performance": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "expected": 7,
+      "predicted": 6,
+      "precision": 1,
+      "recall": 0.857143,
+      "f1": 0.923077
+    },
+    "save": {
+      "tp": 5,
+      "fp": 6,
+      "fn": 4,
+      "expected": 9,
+      "predicted": 11,
+      "precision": 0.454545,
+      "recall": 0.555556,
+      "f1": 0.5
+    },
+    "network": {
+      "tp": 7,
+      "fp": 3,
+      "fn": 2,
+      "expected": 9,
+      "predicted": 10,
+      "precision": 0.7,
+      "recall": 0.777778,
+      "f1": 0.736842
+    },
+    "balance": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 2,
+      "expected": 6,
+      "predicted": 7,
+      "precision": 0.571429,
+      "recall": 0.666667,
+      "f1": 0.615385
+    },
+    "ui": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 5,
+      "expected": 9,
+      "predicted": 6,
+      "precision": 0.666667,
+      "recall": 0.444444,
+      "f1": 0.533333
+    },
+    "content": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 6,
+      "expected": 7,
+      "predicted": 2,
+      "precision": 0.5,
+      "recall": 0.142857,
+      "f1": 0.222222
+    },
+    "other": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "expected": 4,
+      "predicted": 2,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.666667
+    }
+  },
+  "exactReview": {
+    "count": 39,
+    "total": 80,
+    "rate": 0.4875
+  },
+  "anchoredExactReview": {
+    "count": 39,
+    "total": 80,
+    "rate": 0.4875
+  },
+  "falseOpen": {
+    "resolvedSameTopic": {
+      "count": 3,
+      "total": 18,
+      "rate": 0.166667
+    },
+    "resolvedOnlyReviewsAnyTopic": {
+      "count": 2,
+      "total": 12,
+      "rate": 0.166667
+    },
+    "reportedSameTopic": {
+      "count": 2,
+      "total": 11,
+      "rate": 0.181818
+    },
+    "neutralReviews": {
+      "count": 3,
+      "total": 12,
+      "rate": 0.25
+    }
+  },
+  "neutralReviewsWithAnyPrediction": {
+    "count": 3,
+    "total": 12,
+    "rate": 0.25
+  },
+  "contract": {
+    "failedCalls": 0,
+    "reviewsWithViolations": 0,
+    "wellFormedEvents": {
+      "count": 72,
+      "total": 72,
+      "rate": 1
+    },
+    "exactSourceSpans": {
+      "count": 72,
+      "total": 72,
+      "rate": 1
+    }
+  },
+  "errors": [
+    {
+      "id": "S01",
+      "game": "钟楼手记",
+      "text": "结案动画播完就闪退的毛病总算消失了，我连看三个结局都正常。",
+      "expected": [
+        {
+          "topic": "stability",
+          "status": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "stability",
+          "status": "resolved",
+          "start": 0,
+          "end": 17,
+          "quote": "结案动画播完就闪退的毛病总算消失了",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "content",
+          "status": "resolved",
+          "start": 18,
+          "end": 28,
+          "quote": "我连看三个结局都正常",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "content/resolved"
+      ],
+      "anchoredMisses": []
+    },
+    {
+      "id": "S02",
+      "game": "长夜守塔",
+      "text": "队友觉得火塔伤害过高，破坏了平衡。我没用过这座塔。",
+      "expected": [
+        {
+          "topic": "balance",
+          "status": "reported"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "balance",
+          "status": "current",
+          "start": 0,
+          "end": 16,
+          "quote": "队友觉得火塔伤害过高，破坏了平衡",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "balance/reported"
+      ],
+      "extra": [
+        "balance/current"
+      ],
+      "anchoredMisses": [
+        "balance/reported"
+      ]
+    },
+    {
+      "id": "S05",
+      "game": "极光雪道",
+      "text": "先说我自己的体验。开夜赛时帧率一度掉得厉害，热修后稳定了几天，今天更新完又开始掉帧。队友还说他的存档消失了，我没碰上丢档。",
+      "expected": [
+        {
+          "topic": "performance",
+          "status": "recurring"
+        },
+        {
+          "topic": "save",
+          "status": "reported"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "performance",
+          "status": "recurring",
+          "start": 9,
+          "end": 41,
+          "quote": "开夜赛时帧率一度掉得厉害，热修后稳定了几天，今天更新完又开始掉帧",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "save",
+          "status": "current",
+          "start": 42,
+          "end": 60,
+          "quote": "队友还说他的存档消失了，我没碰上丢档",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "save/reported"
+      ],
+      "extra": [
+        "save/current"
+      ],
+      "anchoredMisses": [
+        "save/reported"
+      ]
+    },
+    {
+      "id": "S06",
+      "game": "星港合奏",
+      "text": "能单独发售原声带吗？想买一份放车里听。",
+      "expected": [
+        {
+          "topic": "other",
+          "status": "request"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "other/request"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "other/request"
+      ]
+    },
+    {
+      "id": "S11",
+      "game": "钟楼手记",
+      "text": "笔记页面原来字小得要拿放大镜，现在把字号调大了，总算看得清。",
+      "expected": [
+        {
+          "topic": "ui",
+          "status": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "ui",
+          "status": "unclear",
+          "start": 0,
+          "end": 14,
+          "quote": "笔记页面原来字小得要拿放大镜",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "ui/resolved"
+      ],
+      "extra": [
+        "ui/unclear"
+      ],
+      "anchoredMisses": [
+        "ui/resolved"
+      ]
+    },
+    {
+      "id": "S12",
+      "game": "潮汐商船",
+      "text": "把鱼竿放回舱里就能看到船长那句“我太难了”，这个梗我笑了一晚上。",
+      "expected": [],
+      "actual": [
+        {
+          "topic": "balance",
+          "status": "current",
+          "start": 0,
+          "end": 21,
+          "quote": "把鱼竿放回舱里就能看到船长那句“我太难了”",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "balance/current"
+      ],
+      "anchoredMisses": []
+    },
+    {
+      "id": "S14",
+      "game": "潮汐商船",
+      "text": "“汉化已经修好了”是商店公告里的原话。可我刚到第三座岛，中文对话里的东和西依然翻反了。",
+      "expected": [
+        {
+          "topic": "localization",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "localization",
+          "status": "recurring",
+          "start": 0,
+          "end": 42,
+          "quote": "“汉化已经修好了”是商店公告里的原话。可我刚到第三座岛，中文对话里的东和西依然翻反了",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "localization/current"
+      ],
+      "extra": [
+        "localization/recurring"
+      ],
+      "anchoredMisses": [
+        "localization/current"
+      ]
+    },
+    {
+      "id": "S17",
+      "game": "长夜守塔",
+      "text": "论坛有人嫌普通难度太高。我觉得难度刚好，倒是希望增加一张沙漠地图。",
+      "expected": [
+        {
+          "topic": "balance",
+          "status": "reported"
+        },
+        {
+          "topic": "content",
+          "status": "request"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "balance",
+          "status": "reported",
+          "start": 0,
+          "end": 11,
+          "quote": "论坛有人嫌普通难度太高",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "ui",
+          "status": "request",
+          "start": 20,
+          "end": 32,
+          "quote": "倒是希望增加一张沙漠地图",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "content/request"
+      ],
+      "extra": [
+        "ui/request"
+      ],
+      "anchoredMisses": [
+        "content/request"
+      ]
+    },
+    {
+      "id": "S18",
+      "game": "极光雪道",
+      "text": "手柄左摇杆好像有点漂移，也可能是我的硬件坏了，还没来得及换一只确认。",
+      "expected": [
+        {
+          "topic": "controller",
+          "status": "unclear"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "controller",
+          "status": "current",
+          "start": 0,
+          "end": 22,
+          "quote": "手柄左摇杆好像有点漂移，也可能是我的硬件坏了",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "controller/unclear"
+      ],
+      "extra": [
+        "controller/current"
+      ],
+      "anchoredMisses": [
+        "controller/unclear"
+      ]
+    },
+    {
+      "id": "S21",
+      "game": "芽谷牧场",
+      "text": "牧场电脑里有个叫“回档”的小游戏，倒放一天的录像找脚印。",
+      "expected": [],
+      "actual": [
+        {
+          "topic": "save",
+          "status": "current",
+          "start": 0,
+          "end": 16,
+          "quote": "牧场电脑里有个叫“回档”的小游戏",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "save/current"
+      ],
+      "anchoredMisses": []
+    },
+    {
+      "id": "S22",
+      "game": "极光雪道",
+      "text": "手柄震动前天修好了。今晚补丁一打，过弯的时候又完全不震了。",
+      "expected": [
+        {
+          "topic": "controller",
+          "status": "recurring"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "controller",
+          "status": "resolved",
+          "start": 0,
+          "end": 9,
+          "quote": "手柄震动前天修好了",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "controller/recurring"
+      ],
+      "extra": [
+        "controller/resolved"
+      ],
+      "anchoredMisses": [
+        "controller/recurring"
+      ]
+    },
+    {
+      "id": "S23",
+      "game": "芽谷牧场",
+      "text": "原来的委托翻来覆去就那两种，这版补了十几条新支线，内容丰富多了。",
+      "expected": [
+        {
+          "topic": "content",
+          "status": "resolved"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "content/resolved"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "content/resolved"
+      ]
+    },
+    {
+      "id": "S24",
+      "game": "极光雪道",
+      "text": "更新前手柄右摇杆老是自己乱转，更新后整整跑了两小时，一次漂移都没有。",
+      "expected": [
+        {
+          "topic": "controller",
+          "status": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "controller",
+          "status": "current",
+          "start": 15,
+          "end": 33,
+          "quote": "更新后整整跑了两小时，一次漂移都没有",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "controller/resolved"
+      ],
+      "extra": [
+        "controller/current"
+      ],
+      "anchoredMisses": [
+        "controller/resolved"
+      ]
+    },
+    {
+      "id": "S26",
+      "game": "长夜守塔",
+      "text": "满屏特效时以前只有十五帧，优化后现在稳定六十帧，真舒服。",
+      "expected": [
+        {
+          "topic": "performance",
+          "status": "resolved"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "performance/resolved"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "performance/resolved"
+      ]
+    },
+    {
+      "id": "S28",
+      "game": "芽谷牧场",
+      "text": "昨晚手动存了三次，今天读档还是第一年春天。辛苦种下的果树全没了。",
+      "expected": [
+        {
+          "topic": "save",
+          "status": "current"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "save/current"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "save/current"
+      ]
+    },
+    {
+      "id": "S31",
+      "game": "星港合奏",
+      "text": "曲名叫《网络连接中断》，中间那两秒静音也是谱子的一部分。",
+      "expected": [],
+      "actual": [
+        {
+          "topic": "network",
+          "status": "current",
+          "start": 0,
+          "end": 11,
+          "quote": "曲名叫《网络连接中断》",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "network/current"
+      ],
+      "anchoredMisses": []
+    },
+    {
+      "id": "S32",
+      "game": "芽谷牧场",
+      "text": "🌱 谢谢制作组送的时光机，睡前种满三块地，重新读档又回到播种前，存档回滚害我白忙一晚。",
+      "expected": [
+        {
+          "topic": "save",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "save",
+          "status": "recurring",
+          "start": 21,
+          "end": 42,
+          "quote": "重新读档又回到播种前，存档回滚害我白忙一晚",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "save/current"
+      ],
+      "extra": [
+        "save/recurring"
+      ],
+      "anchoredMisses": [
+        "save/current"
+      ]
+    },
+    {
+      "id": "S35",
+      "game": "星港合奏",
+      "text": "我买了两包月晶，钱都扣了，到现在一颗也没到账。",
+      "expected": [
+        {
+          "topic": "other",
+          "status": "current"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "other/current"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "other/current"
+      ]
+    },
+    {
+      "id": "S37",
+      "game": "钟楼手记",
+      "text": "推理盘黑屏那一刻我正好按了关机键，实在说不准游戏有没有崩溃。",
+      "expected": [
+        {
+          "topic": "stability",
+          "status": "unclear"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "stability",
+          "status": "current",
+          "start": 0,
+          "end": 16,
+          "quote": "推理盘黑屏那一刻我正好按了关机键",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "stability",
+          "status": "unclear",
+          "start": 17,
+          "end": 29,
+          "quote": "实在说不准游戏有没有崩溃",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "stability/current"
+      ],
+      "anchoredMisses": []
+    },
+    {
+      "id": "S38",
+      "game": "钟楼手记",
+      "text": "我用的是宽屏，同事说他在小屏幕上看不全按钮，转述给制作组。",
+      "expected": [
+        {
+          "topic": "ui",
+          "status": "reported"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "ui/reported"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "ui/reported"
+      ]
+    },
+    {
+      "id": "S39",
+      "game": "长夜守塔",
+      "text": "开局那只精英怪之前一击秒塔，削弱后难度终于合理了。",
+      "expected": [
+        {
+          "topic": "balance",
+          "status": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "balance",
+          "status": "unclear",
+          "start": 0,
+          "end": 13,
+          "quote": "开局那只精英怪之前一击秒塔",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "balance/resolved"
+      ],
+      "extra": [
+        "balance/unclear"
+      ],
+      "anchoredMisses": [
+        "balance/resolved"
+      ]
+    },
+    {
+      "id": "S40",
+      "game": "芽谷牧场",
+      "text": "一开始我以为只是存档回滚，后来发现是自己读错了档。真正烦人的是开温室就严重掉帧。",
+      "expected": [
+        {
+          "topic": "performance",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "save",
+          "status": "current",
+          "start": 6,
+          "end": 12,
+          "quote": "只是存档回滚",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "performance",
+          "status": "current",
+          "start": 25,
+          "end": 39,
+          "quote": "真正烦人的是开温室就严重掉帧",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "save/current"
+      ],
+      "anchoredMisses": []
+    },
+    {
+      "id": "S41",
+      "game": "星港合奏",
+      "text": "想和两位朋友一起合奏，求加三人联机模式。",
+      "expected": [
+        {
+          "topic": "network",
+          "status": "request"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "network",
+          "status": "reported",
+          "start": 0,
+          "end": 19,
+          "quote": "想和两位朋友一起合奏，求加三人联机模式",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "network/request"
+      ],
+      "extra": [
+        "network/reported"
+      ],
+      "anchoredMisses": [
+        "network/request"
+      ]
+    },
+    {
+      "id": "S45",
+      "game": "极光雪道",
+      "text": "手柄按键延迟修好后跑了好几晚，今晚又按下去半天才响应。赛后成绩界面的排版倒是修好了，名次不再挤成一团。",
+      "expected": [
+        {
+          "topic": "controller",
+          "status": "recurring"
+        },
+        {
+          "topic": "ui",
+          "status": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "controller",
+          "status": "resolved",
+          "start": 0,
+          "end": 14,
+          "quote": "手柄按键延迟修好后跑了好几晚",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "ui",
+          "status": "resolved",
+          "start": 27,
+          "end": 50,
+          "quote": "赛后成绩界面的排版倒是修好了，名次不再挤成一团",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "controller/recurring"
+      ],
+      "extra": [
+        "controller/resolved"
+      ],
+      "anchoredMisses": [
+        "controller/recurring"
+      ]
+    },
+    {
+      "id": "S49",
+      "game": "极光雪道",
+      "text": "朋友那边手柄一直连不上。我用键盘没遇到这个问题，不过我自己一进回放就闪退。",
+      "expected": [
+        {
+          "topic": "controller",
+          "status": "reported"
+        },
+        {
+          "topic": "stability",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "network",
+          "status": "reported",
+          "start": 0,
+          "end": 11,
+          "quote": "朋友那边手柄一直连不上",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "stability",
+          "status": "current",
+          "start": 26,
+          "end": 36,
+          "quote": "我自己一进回放就闪退",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "controller/reported"
+      ],
+      "extra": [
+        "network/reported"
+      ],
+      "anchoredMisses": [
+        "controller/reported"
+      ]
+    },
+    {
+      "id": "S50",
+      "game": "钟楼手记",
+      "text": "如果要出扩展包，能给钟表匠单独写一章支线剧情吗？",
+      "expected": [
+        {
+          "topic": "content",
+          "status": "request"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "content/request"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "content/request"
+      ]
+    },
+    {
+      "id": "S51",
+      "game": "星港合奏",
+      "text": "双人联机这周很稳定，上个版本动不动就断线，现在已经修好了。我以为终于可以安心和搭档刷分了。没想到只要打完最后一首，游戏就闪退。前几首结算时，界面的分数也被头像挡住了。",
+      "expected": [
+        {
+          "topic": "network",
+          "status": "resolved"
+        },
+        {
+          "topic": "stability",
+          "status": "current"
+        },
+        {
+          "topic": "ui",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "network",
+          "status": "resolved",
+          "start": 0,
+          "end": 28,
+          "quote": "双人联机这周很稳定，上个版本动不动就断线，现在已经修好了",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "stability",
+          "status": "current",
+          "start": 57,
+          "end": 62,
+          "quote": "游戏就闪退",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "ui/current"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "ui/current"
+      ]
+    },
+    {
+      "id": "S52",
+      "game": "极光雪道",
+      "text": "尾灯一亮手柄就断连？这是旧版的事了。我现在开完全程都没再断过。",
+      "expected": [
+        {
+          "topic": "controller",
+          "status": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "controller",
+          "status": "unclear",
+          "start": 0,
+          "end": 9,
+          "quote": "尾灯一亮手柄就断连",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "controller/resolved"
+      ],
+      "extra": [
+        "controller/unclear"
+      ],
+      "anchoredMisses": [
+        "controller/resolved"
+      ]
+    },
+    {
+      "id": "S53",
+      "game": "潮汐商船",
+      "text": "地图画得真美，可支线内容太重复，七座岛全都让我送同一种包裹。",
+      "expected": [
+        {
+          "topic": "content",
+          "status": "current"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "content/current"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "content/current"
+      ]
+    },
+    {
+      "id": "S60",
+      "game": "潮汐商船",
+      "text": "港口名字的汉化我没把握，可能是错译，也可能是当地的旧称，得查原文。",
+      "expected": [
+        {
+          "topic": "localization",
+          "status": "unclear"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "localization",
+          "status": "current",
+          "start": 12,
+          "end": 17,
+          "quote": "可能是错译",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "localization/unclear"
+      ],
+      "extra": [
+        "localization/current"
+      ],
+      "anchoredMisses": [
+        "localization/unclear"
+      ]
+    },
+    {
+      "id": "S62",
+      "game": "星港合奏",
+      "text": "联机房间现在终于能进了。顺便许个愿，能再加两首快歌吗？",
+      "expected": [
+        {
+          "topic": "network",
+          "status": "resolved"
+        },
+        {
+          "topic": "content",
+          "status": "request"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "network/resolved",
+        "content/request"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "network/resolved",
+        "content/request"
+      ]
+    },
+    {
+      "id": "S64",
+      "game": "潮汐商船",
+      "text": "货单的滚动条本来已经能拖动了，这次热更新后又拖不动了。",
+      "expected": [
+        {
+          "topic": "ui",
+          "status": "recurring"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "ui/recurring"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "ui/recurring"
+      ]
+    },
+    {
+      "id": "S65",
+      "game": "芽谷牧场",
+      "text": "昨晚的存档似乎不见了，我记不清当时到底按没按保存，暂时无法确认。",
+      "expected": [
+        {
+          "topic": "save",
+          "status": "unclear"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "save",
+          "status": "current",
+          "start": 0,
+          "end": 10,
+          "quote": "昨晚的存档似乎不见了",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "save/unclear"
+      ],
+      "extra": [
+        "save/current"
+      ],
+      "anchoredMisses": [
+        "save/unclear"
+      ]
+    },
+    {
+      "id": "S67",
+      "game": "潮汐商船",
+      "text": "本来准备长文吐槽简中对白生硬的，重开一看，新译文读着顺多了。",
+      "expected": [
+        {
+          "topic": "localization",
+          "status": "resolved"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "localization",
+          "status": "current",
+          "start": 0,
+          "end": 15,
+          "quote": "本来准备长文吐槽简中对白生硬的",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "localization/resolved"
+      ],
+      "extra": [
+        "localization/current"
+      ],
+      "anchoredMisses": [
+        "localization/resolved"
+      ]
+    },
+    {
+      "id": "S68",
+      "game": "潮汐商船",
+      "text": "译名这次总算统一了，看海图很舒服。可货单界面的数量栏还是遮住了总价。",
+      "expected": [
+        {
+          "topic": "localization",
+          "status": "resolved"
+        },
+        {
+          "topic": "ui",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "ui",
+          "status": "current",
+          "start": 17,
+          "end": 33,
+          "quote": "可货单界面的数量栏还是遮住了总价",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "localization/resolved"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "localization/resolved"
+      ]
+    },
+    {
+      "id": "S70",
+      "game": "芽谷牧场",
+      "text": "之前节日活动全在重复钓鱼，上个月终于有了不同的玩法。这次又变回清一色的钓鱼比赛，内容实在太单调。",
+      "expected": [
+        {
+          "topic": "content",
+          "status": "recurring"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "content/recurring"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "content/recurring"
+      ]
+    },
+    {
+      "id": "S74",
+      "game": "潮汐商船",
+      "text": "新支线的反转很精彩，不过简中漏掉了一整句线索。还有，交任务之后游戏会直接崩溃。",
+      "expected": [
+        {
+          "topic": "localization",
+          "status": "current"
+        },
+        {
+          "topic": "stability",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "stability",
+          "status": "current",
+          "start": 26,
+          "end": 38,
+          "quote": "交任务之后游戏会直接崩溃",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "localization/current"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "localization/current"
+      ]
+    },
+    {
+      "id": "S75",
+      "game": "钟楼手记",
+      "text": "试玩的时候我点开笔记就闪退，正式版这毛病没了。昨天重看旧案，发现法医报告还有错译。希望以后能把侦探年轻时的故事也做成支线。",
+      "expected": [
+        {
+          "topic": "stability",
+          "status": "resolved"
+        },
+        {
+          "topic": "localization",
+          "status": "current"
+        },
+        {
+          "topic": "content",
+          "status": "request"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "stability",
+          "status": "current",
+          "start": 0,
+          "end": 13,
+          "quote": "试玩的时候我点开笔记就闪退",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "localization",
+          "status": "current",
+          "start": 30,
+          "end": 40,
+          "quote": "发现法医报告还有错译",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "content",
+          "status": "request",
+          "start": 41,
+          "end": 60,
+          "quote": "希望以后能把侦探年轻时的故事也做成支线",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [
+        "stability/resolved"
+      ],
+      "extra": [
+        "stability/current"
+      ],
+      "anchoredMisses": [
+        "stability/resolved"
+      ]
+    },
+    {
+      "id": "S78",
+      "game": "钟楼手记",
+      "text": "不是说存档丢了，档都好好的。我想要的是给存档起名字的功能。",
+      "expected": [
+        {
+          "topic": "save",
+          "status": "request"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "save",
+          "status": "resolved",
+          "start": 0,
+          "end": 7,
+          "quote": "不是说存档丢了",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "save",
+          "status": "request",
+          "start": 14,
+          "end": 28,
+          "quote": "我想要的是给存档起名字的功能",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "save/resolved"
+      ],
+      "anchoredMisses": []
+    },
+    {
+      "id": "S79",
+      "game": "钟楼手记",
+      "text": "我说的不是翻译差，简中一直挺好。问题是对话框太窄，最后一行文字被裁掉了。",
+      "expected": [
+        {
+          "topic": "ui",
+          "status": "current"
+        }
+      ],
+      "actual": [],
+      "missed": [
+        "ui/current"
+      ],
+      "extra": [],
+      "anchoredMisses": [
+        "ui/current"
+      ]
+    },
+    {
+      "id": "S80",
+      "game": "星港合奏",
+      "text": "单人谱面很好玩，双人联机却一直提示连接超时，进不了搭档的房间。",
+      "expected": [
+        {
+          "topic": "network",
+          "status": "current"
+        }
+      ],
+      "actual": [
+        {
+          "topic": "network",
+          "status": "current",
+          "start": 12,
+          "end": 21,
+          "quote": "却一直提示连接超时",
+          "anchored": true,
+          "faults": []
+        },
+        {
+          "topic": "stability",
+          "status": "current",
+          "start": 22,
+          "end": 30,
+          "quote": "进不了搭档的房间",
+          "anchored": true,
+          "faults": []
+        }
+      ],
+      "missed": [],
+      "extra": [
+        "stability/current"
+      ],
+      "anchoredMisses": []
+    }
+  ]
+}

@@ -15,7 +15,9 @@ function draw(){
  get('lang').textContent=t('中文版','English');
  get('lang').lang=t('zh-CN','en');
  get('leave').textContent=t('← Workspace','← 工作台');
- get('desklink').textContent=t('Review desk ↗','打开工作台 ↗');
+ get('lablink').textContent=t('Analyze reviews ↗','分析评测 ↗');
+ get('lablink').href=t('lab.html','lab.html#zh');
+ get('desklink').textContent=t('AI review desk ↗','AI 细读台 ↗');
  get('top').textContent=t('Back to top ↑','回到页首 ↑');
  get('credit').textContent=t('By Atristraya · Independent project, unaffiliated with Team Cherry.','作者 Atristraya · 独立项目，与 Team Cherry 无隶属关系。');
  const names=phasesText(), spans=dates(),ev=official.events;
@@ -61,10 +63,12 @@ function drawTable(){
  for(const id of ['rate','counts'])get(id).onclick=()=>{rate=id==='rate';drawTable();get(id).focus({preventScroll:true})};
 }
 get('lang').onclick=()=>{en=!en;draw()};
+window.addEventListener('hashchange',()=>{en=location.hash!=='#zh';draw()});
 get('top').onclick=()=>{window.scrollTo(0,0);get('lang').focus({preventScroll:true})};
 if(window!==parent && window.name==='patchpulse073'){
  get('leave').hidden=false;
  get('desklink').hidden=true;
+ get('lablink').hidden=true;
  get('leave').onclick=()=>parent.caseReturn073();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')get('leave').click()});
 }

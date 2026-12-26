@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; worker-src blob:; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PatchPulse · 补丁复盘</title>
+<style>:root{--ink:#221c3e;--muted:#655f78;--line:#d5cfe0;--paper:#f6f4f0;--iris:#4937ae;--berry:#ab2858;--lilac:#ebe7fc;--white:#fffefb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 "Segoe UI","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}p,h1,h2{margin:0}p,.title,.review,button,summary{overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:7px;background:var(--white);padding:7px 12px}button,a,summary,select{cursor:pointer}button,a{font-weight:600}button:hover,select:hover{border-color:var(--iris);color:var(--iris)}button:disabled{opacity:.52;cursor:default}input[type=checkbox]{accent-color:var(--iris);width:16px;height:16px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #ac63af;outline-offset:2px}
+.primary{color:white;background:var(--iris);border-color:var(--iris)}.primary:hover{color:white;background:#2c2179}.text{background:none;border:none;color:var(--iris);padding:3px;font-size:14px}.text:hover{text-decoration:underline}[hidden]{display:none!important}.wrap{width:min(1190px,93%);margin:auto}
+header{background:var(--ink);color:#fffefd}.bar,.brand,nav,.lead,.actions,.controls,.over,.end,.paging,.filter,.downloads,footer,.tabs,.inputs,.editor{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{min-height:62px;padding:9px 0}.brand{font:bold 24px/1 Georgia;gap:9px;letter-spacing:-.8px}.brand svg{width:37px;color:#edb3cb}.tag,.eyebrow,small{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.2px}.tag{color:#d5c9fb}nav{margin-left:auto;font-size:14px;gap:24px}nav button{background:transparent;color:inherit;border-color:#706986;padding:4px 10px}nav button:hover{border-color:white;color:white}
+.lead{position:relative;isolation:isolate;overflow:hidden;padding:22px 0 20px;justify-content:space-between}.art{position:absolute;width:285px;left:48%;top:-20px;transform:translateX(-36%) rotate(-12deg);opacity:.16;z-index:-1;pointer-events:none}.silkmoth{width:100%}.title{max-width:62%}.eyebrow{color:var(--iris);letter-spacing:1.6px}.title p,.hint,.scope,.reviewMeta,footer,.editor label,#readout{color:var(--muted);font-size:14px}h1{font-size:clamp(28px,3vw,40px);line-height:1.25;letter-spacing:-1px;margin:3px 0 6px}h2{font-size:19px;letter-spacing:-.35px;line-height:1.4}.actions button{padding:10px 17px}
+.controls{padding:13px 0;gap:10px 22px;border-top:1px solid var(--line);font-size:14px}.controls label{display:flex;align-items:center;gap:9px}.controls input,.controls select{padding:5px 8px}#reset{margin-left:auto}#notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;background:#eee9f8;font-size:14px;padding:9px 16px;margin-bottom:12px;border-left:3px solid var(--iris);overflow-wrap:anywhere}#notice.warn{border-color:var(--berry);background:#f9e6ed;color:#802146}
+.dashboard{display:grid;grid-template-columns:1.65fr 1fr;gap:15px}
+article,#evidence{background:var(--white);border:1px solid var(--line);border-radius:13px;min-width:0;padding:20px 24px}.over,footer{justify-content:space-between}.plot{display:flex;flex-direction:column}.plot .over{margin-bottom:6px}
+#kpi{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}#kpi b{font:600 16px/1.45 'Segoe UI',sans-serif;color:var(--ink)}#kpi .after b{color:var(--ink)}#kpi span{font-size:13px;color:var(--muted)}#kpi em{color:var(--muted);font:normal 16px Georgia}.metric{border:0;background:none;text-align:left;padding:6px 0}.metric small{display:block;color:var(--muted);letter-spacing:0;font:normal 13px/1.6 "Segoe UI","Microsoft Yahei",sans-serif}.metric:hover small{color:var(--iris);text-decoration:underline}
+#chart{margin:auto 0 0}#chart svg{display:block;width:100%;overflow:visible}#chart text{fill:var(--muted);font:12px "Segoe UI",sans-serif}#chart .cell{cursor:pointer}#chart .cell rect{fill:transparent}#chart .cell:hover rect,#chart .cell:focus rect{fill:#8272ed20}.matrix{padding:20px}.matrix p{margin:4px 0 10px}.tr{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.1fr;width:100%;text-align:right;background:none;font-size:14px;align-items:center;padding:6px;border:none;border-bottom:1px solid #ece8ef;border-radius:0;font-weight:500;gap:3px}.tr span:first-child{text-align:left}.th{font-size:12px;color:var(--muted)}.tr.selected,.tr:hover:not(.th){background:var(--lilac);color:var(--iris);border-radius:5px;font-weight:700}.rise{color:var(--berry);font-weight:bold}.fall{color:var(--iris)}#topics{max-height:335px;overflow:auto;scrollbar-width:thin}
+#signals{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 10px;gap:1px;border-radius:10px;overflow:hidden;background:#4d446d}#signals button{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;color:#eee9fb;background:var(--ink);border:none;border-radius:0;padding:16px;font-weight:400;font-size:14px}#signals b{color:#fac7df;font:26px Georgia;white-space:nowrap}#signals button:hover{background:#3a2f6d}.scope{padding:6px 2px 15px}.scope p{max-width:94ch;margin:10px 0}
+#evidence{scroll-margin:10px}.filter{margin:14px 0 6px}.filter input{flex:1;min-width:130px}#count{color:var(--iris)}#listNote{margin:10px 0}.review{border-top:1px solid var(--line);padding:15px 0}.reviewMeta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}.reviewMeta b{color:var(--iris)}.review p.body{line-height:1.8;white-space:pre-wrap;max-height:205px;overflow:auto;margin:8px 0}.body mark{background:#efe8ff;color:var(--ink);border-bottom:1px solid #a68fcf}.body mark.hot{background:#fcdfea;border-color:#cf7da0}.event{padding:3px 0}.event summary{font-size:14px}.pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:5px;background:var(--lilac);color:#42319a;margin:0 6px 3px 0}.pill.hot{color:#91204e;background:#fbe2ec}.editor{background:var(--paper);padding:12px;border-radius:7px;margin:7px 0;align-items:end}.editor p{width:100%;font-size:13px;max-height:120px;overflow:auto;white-space:pre-wrap}.editor label,.inputs label{display:grid;gap:4px;flex:1 0 auto;max-width:100%;font-size:14px}.editor label.wide{flex:2 1 210px}.editor input,.editor select{width:100%}.editor button{font-size:14px}.paging{justify-content:center;padding-top:12px}.empty{padding:25px 0;color:var(--muted)}footer{padding:20px 0 36px}
+dialog{background:var(--white);border:none;color:var(--ink);border-radius:16px;box-shadow:0 20px 90px #22143f45;padding:25px;width:min(630px,95vw);max-height:95dvh}dialog::backdrop{background:#1b143676;backdrop-filter:blur(4px)}.close{font:24px/1.1 Arial;border:0;padding:4px 10px}dialog p,.inputs,.tabs,.downloads{margin:15px 0}dialog hr{border:0;border-top:1px solid var(--line);margin:20px 0}.tabs button{flex:1}.tabs .on{background:var(--lilac);color:var(--iris);border-color:var(--iris)}.inputs label{flex:1 1 130px}textarea,#file{width:100%;resize:vertical;font:14px/1.7 Consolas,monospace}#file{margin-bottom:10px}textarea{margin-top:7px}.end{justify-content:flex-end}#message,#outMsg{color:var(--berry)}#readout{min-height:22px}
+@media(max-width:980px){.dashboard{grid-template-columns:1.4fr 1fr}.wrap{width:95%}article,.matrix,#evidence{padding:16px}.actions{gap:7px}.actions button{padding:9px 11px}.title{max-width:55%}.art{left:54%;opacity:.11}#signals button{padding:13px 10px;flex-wrap:wrap}#chart{margin:auto 0}.controls{gap:9px 14px}}
+@media(max-width:780px){.dashboard{grid-template-columns:1fr}.wrap{width:92%}.lead{padding:18px 0 14px}.title{max-width:100%}.art{left:auto;right:-110px;transform:rotate(-15deg);opacity:.14}.bar{gap:7px}.tag{display:none}nav{gap:12px;font-size:13px}.brand{font-size:21px}.brand svg{width:27px}.controls label{flex-direction:column;align-items:start;gap:4px;flex:1}.controls label#editFilter{flex-direction:row;align-items:center;flex-basis:auto}.controls select,.controls input[type=date]{width:100%}.controls{font-size:13px}#signals{grid-template-columns:1fr 1fr}.filter{display:grid;grid-template-columns:1fr 1fr;gap:6px}.filter input,.filter select{width:100%;min-width:0;font-size:14px;padding:8px 4px}#topics{max-height:none}.matrix p{margin:4px 0}.actions button{font-size:14px}.reviewMeta{gap:6px 10px}.editor label{flex:1 1 100px}.editor label.wide{flex-basis:100%}}
+@media(max-width:500px){nav{width:100%;justify-content:space-between}.tag{display:inline;margin-left:auto}#reset{margin-left:0}.controls label{flex-basis:32%}.controls label#editFilter{flex-basis:40%}dialog{padding:15px}.actions{width:100%}.actions button{flex:auto;padding:9px 6px}#kpi{gap:2px 8px}#kpi span{width:100%}#notice{font-size:13px;padding:8px 10px}article,.matrix,#evidence{padding:13px}h2{font-size:17px}.title p{font-size:13px}#signals button{gap:5px;padding:11px 9px}#signals b{font-size:22px}.tr{font-size:13px}.th{font-size:12px}.over{gap:5px}.metric small{font-size:12px}.text{font-size:13px}.inputs label{flex-basis:43%}.inputs label:first-child{flex-basis:100%}.lead .title{min-height:85px}#kpi em{font-size:17px}.review .body{font-size:15px}}
+
+.check{display:grid;grid-template-columns:1.55fr 1fr;gap:0 15px;margin:6px 0 0}
+.focus,.reading{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:20px 22px}
+.focus{border-color:#b9b0dc}.reading{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.reading p{color:#e0dbef;font-size:14px}.reading button{background:#ffdae7;border-color:#ffdae7;color:var(--ink)}
+.reading button:hover{background:#ffc1d8}.reading select{color:var(--ink)}
+.termForm,.reading .actions,#terms{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.termForm input,.reading select{flex:1;min-width:100px}
+#findTerm,#suggest,#strategy,#rank,.termForm input{font-size:14px;padding:9px 14px}
+#suggest[aria-busy=true]{background:var(--lilac);color:var(--iris);opacity:1}
+#findings{grid-column:1/-1;color:var(--muted);font-size:14px}
+#wordstat:not(:empty),#terms:not(:empty){padding:12px 0 0}
+#terms button{background:#ece8fd;border-color:#dad3f2;color:#36247f;display:flex;align-items:baseline;gap:10px;font-size:15px}
+#terms button:hover{border-color:var(--iris)}#terms button span{font-size:13px;font-weight:400}
+#wordstat button{margin-left:10px}
+.heading{padding:18px 0 9px}.heading h2{font-size:17px}
+.dashboard h2{font-size:16px}#signals b{font:600 17px 'Segoe UI',sans-serif}
+#signals button{padding:12px 16px}
+@media(max-width:980px){.check{grid-template-columns:1.4fr 1fr;gap:0 10px}.focus,.reading{padding:15px}}
+@media(max-width:780px){
+ .check{grid-template-columns:1fr;row-gap:10px}.check article{gap:7px}.check .over{gap:9px}#findings{grid-row:2}
+ #findings:has(#terms:empty):has(#wordstat:empty){display:none}
+ #wordstat:not(:empty),#terms:not(:empty){padding-top:0}
+ #signals button{display:grid;align-content:space-between}#signals b{display:block}
+ #findTerm,#suggest,#strategy,#rank,.termForm input{padding:8px 10px}
+}
+@media(max-width:500px){
+ .check article{padding:13px}.focus .over{display:grid;grid-template-columns:1fr}.focus h2,.reading h2{font-size:17px}
+ .termForm,.reading .actions{gap:6px}.termForm input{width:0}.reading .actions button{flex:0 1 auto}
+ .heading{gap:6px;align-items:start}.heading h2{font-size:15px}.heading .text{font-size:12px}
+ #terms button{font-size:14px;gap:6px;padding:6px 8px}#terms{gap:5px}
+}
+.explain{width:100%;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <b class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M23 23C-4-19-3 36 23 23C-20 39 15 56 23 23C30-7 58-1 35 17C15 31 29 55 42 39C55 20 9 35 23 23Z"/><path d="M9 10L39 39M9 41L39 7" stroke-width="1"/></g><path fill="#ae1444" d="M24 13L27 21L34 24L27 26L24 35L21 26L14 24L21 21Z"/></svg>PatchPulse</b><span class="tag">0.8.2 / LOCAL</span>
+ <nav><a id="caseLink" href="index.html" data-en="Case study">丝之歌案例</a><a href="workbench.html" data-en="AI review desk">AI 细读台</a><button id="lang">English</button></nav>
+</div></header>
+<main class="wrap">
+ <section class="lead">
+  <div class="art"><svg viewBox="0 0 520 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silkmoth">
+    <defs>
+      <linearGradient id="wash" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#161735"/><stop offset=".48" stop-color="#34316c"/><stop offset=".85" stop-color="#6961a2"/><stop offset="1" stop-color="#ede3f3"/></linearGradient>
+      <radialGradient id="lunar"><stop stop-color="#f8f2f7"/><stop offset=".84" stop-color="#f2e7ed"/><stop offset="1" stop-color="#f5dce2"/></radialGradient>
+      <linearGradient id="dust" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fbf8f0"/><stop offset=".6" stop-color="#c1bde4"/><stop offset="1" stop-color="#645b9a"/></linearGradient>
+      <pattern id="scrim" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)"><path d="M0 0V3" stroke="#262344" stroke-opacity=".46" stroke-width=".66"/></pattern>
+      <pattern id="minidot" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" fill="#655c91"/></pattern>
+    </defs>
+    <g transform="translate(257 170)" fill="none" stroke="#6b628d" stroke-width=".65">
+     <circle r="126" stroke="none" fill="url(#lunar)"/><circle r="130"/><circle r="136" stroke-dasharray=".8 3.2"/>
+     <path d="M0-158V166M-230 0H232" stroke-dasharray="2 5"/>
+     <ellipse rx="227" ry="78" transform="rotate(-23)" stroke-opacity=".65"/>
+     <ellipse rx="213" ry="76" transform="rotate(18)" stroke-dasharray="1 3" stroke-opacity=".6"/>
+    </g><g color="#423568"><path transform="translate(254 24) scale(8)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(488 122) scale(8)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(431 269) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(100 80) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(67 225) scale(9)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(129 265) scale(3)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(392 50) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(315 313) scale(10)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(314 49) scale(4)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(30 125) scale(5)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/><path transform="translate(182 299) scale(7)" d="M0 -1Q.08 -.08 .72 0Q.08 .08 0 1Q-.08 .08 -.72 0Q-.08 -.08 0 -1" fill="currentColor"/></g><g stroke="#b72454" fill="none" stroke-width="1.5">
+    <path d="M-12 267C65 273 132 210 103 181C81 159 56 198 114 222C181 249 304 177 388 138C465 103 452 13 387 40C349 58 372 122 434 160S482 207 530 188"/>
+    </g><g transform="translate(257 152) rotate(-12) scale(.96)" stroke="#242143" stroke-linejoin="round">
+    <g id="wing">
+    <path d="M-6 10C-81 4-143 22-155 63Q-155 69-147 71Q-151 84-139 81Q-144 98-130 93Q-128 113-113 103Q-103 119-86 104C-70 109-80 148-114 164C-75 158-59 125-50 96Q-36 100-31 86Q-24 88-19 71Q-8 71-6 10Z" fill="url(#wash)" stroke-width="1.5"/>
+    <path d="M-9 10Q-146-2-152 65Q-137 63-143 76Q-128 68-134 85Q-120 78-123 96Q-114 86-108 101Q-95 87-84 98C-72 104-70 132-97 154C-59 131-74 98-50 84Q-43 92-36 76Q-27 79-23 64Q-19 67-8 34Z" fill="url(#dust)"/>
+    <path d="M-10 15C-92-2-144 42-144 58Q-132 53-132 66Q-116 60-119 76Q-106 69-105 85Q-92 75-81 88Q-75 81-66 89Q-58 73-47 79Q-43 66-34 67Q-24 62-10 15Z" fill="url(#scrim)"/>
+    <path d="M-8 20C-82 14-137 35-130 56C-114 50-115 67-108 62Q-97 59-94 72Q-81 65-77 79Q-71 65-61 72Q-57 61-48 61Q-33 62-8 20Z" fill="url(#wash)"/>
+    <path d="M-9 18Q-67.0 12.0 -143.0 54.0" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-65.9 13.1 -139.5 58.5" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-64.7 14.3 -135.9 62.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-63.6 15.4 -132.4 67.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-62.5 16.5 -128.8 71.5" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-61.4 17.6 -125.3 75.5" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-60.2 18.8 -121.7 79.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-59.1 19.9 -118.2 82.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-58.0 21.0 -114.6 86.2" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-56.8 22.2 -111.1 89.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-55.7 23.3 -107.5 91.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-54.6 24.4 -104.0 94.0" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-53.5 25.5 -100.4 95.9" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-52.3 26.7 -96.9 97.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-51.2 27.8 -93.3 98.3" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-50.1 28.9 -89.8 98.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-48.9 30.1 -86.2 99.0" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-47.8 31.2 -82.7 98.7" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-46.7 32.3 -79.1 97.9" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-45.5 33.5 -75.6 96.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-44.4 34.6 -72.0 95.2" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-43.3 35.7 -68.5 93.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-42.2 36.8 -64.9 90.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-41.0 38.0 -61.4 88.1" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-39.9 39.1 -57.8 85.1" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-38.8 40.2 -54.3 81.8" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-37.6 41.4 -50.7 78.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-36.5 42.5 -47.2 74.4" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-35.4 43.6 -43.6 70.5" fill="none" stroke="#f8f1e7" stroke-width="0.98" opacity=".72"/><path d="M-9 18Q-34.3 44.7 -40.1 66.4" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-33.1 45.9 -36.5 62.2" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><path d="M-9 18Q-32.0 47.0 -33.0 58.0" fill="none" stroke="#f8f1e7" stroke-width="0.44" opacity=".72"/><g transform="translate(-84 53) rotate(33)">
+    <path fill="#f3ece7" d="M-27 0Q-10-19 12-10Q24-6 30 0Q5 21-27 0Z"/><ellipse rx="14" ry="11" fill="#28254e"/>
+    <ellipse rx="9" ry="7" stroke="#fff9ee" fill="none"/><circle r="4" fill="#bd264f"/><circle r="2" cx="-4" cy="-2" fill="#fffbed" stroke="none"/>
+    </g>
+    <path d="M-4 0C-51-49-150-81-221-83C-211-65-205-38-197-27Q-201-16-190-10Q-193 3-181 6Q-182 22-170 24Q-164 44-152 37Q-143 53-125 44Q-112 57-94 46Q-75 54-66 42Q-35 45-4 17Z" fill="url(#wash)" stroke-width="1.6"/>
+    <path d="M-9-1C-70-53-170-76-215-80C-203-64-206-43-185-26Q-187-19-178-14Q-179-3-171-1Q-168 11-159 12Q-153 25-145 22Q-133 37-123 29Q-106 41-96 32Q-75 42-66 32Q-46 36-9 13Z" fill="url(#dust)"/>
+    <path d="M-15 3C-101-58-166-55-206-73Q-181-33-167-28C-159-5-130-7-119 10Q-86 31-15 11Z" fill="url(#wash)"/>
+    <path d="M-16 0C-94-48-164-59-196-69C-155-27-102-13-16 9Z" fill="#eee7ec"/>
+    <path d="M-8 0C-90-45-148-69-214-79Q-188-49-180-29Q-179-15-163-14Q-160 0-151-3Q-145 10-133 9Q-117 21-104 18Q-80 34-51 26L-8 9Z" fill="url(#scrim)" stroke-width=".75"/>
+    <g fill="none" stroke="#29234f" stroke-width=".9">
+     <path d="M-8 0C-120-71-173-48-219-81M-9 5Q-71-30-137-33L-188-10M-10 8L-112-15L-179 5M-10 12Q-64 4-107-6L-169 22M-107-6L-152 35M-137-33L-112-15L-107-6L-87 5L-126 43M-87 5L-94 46M-60 12L-66 40"/>
+    </g><path d="M-9 9Q-75.0 -16.0 -194.0 -31.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-73.9 -15.1 -190.8 -28.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-72.9 -14.3 -187.6 -25.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-71.8 -13.4 -184.4 -22.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-70.7 -12.6 -181.2 -20.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-69.6 -11.7 -178.0 -17.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-68.6 -10.9 -174.8 -15.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-67.5 -10.0 -171.6 -12.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-66.4 -9.2 -168.4 -10.4" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-65.3 -8.3 -165.2 -8.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-64.3 -7.5 -162.0 -5.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-63.2 -6.6 -158.9 -3.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-62.1 -5.8 -155.7 -1.4" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-61.0 -4.9 -152.5 0.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-60.0 -4.0 -149.3 2.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-58.9 -3.2 -146.1 4.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-57.8 -2.3 -142.9 6.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-56.8 -1.5 -139.7 8.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-55.7 -0.6 -136.5 10.4" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-54.6 0.2 -133.3 12.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-53.5 1.1 -130.1 13.9" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-52.5 1.9 -126.9 15.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-51.4 2.8 -123.7 17.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-50.3 3.6 -120.5 18.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-49.2 4.5 -117.3 20.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-48.2 5.3 -114.1 21.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-47.1 6.2 -110.9 23.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-46.0 7.0 -107.7 24.3" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-45.0 7.9 -104.5 25.6" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-43.9 8.8 -101.3 26.8" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-42.8 9.6 -98.1 28.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-41.7 10.5 -95.0 29.1" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-40.7 11.3 -91.8 30.1" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-39.6 12.2 -88.6 31.1" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-38.5 13.0 -85.4 32.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-37.4 13.9 -82.2 32.9" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-36.4 14.7 -79.0 33.7" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-35.3 15.6 -75.8 34.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-34.2 16.4 -72.6 35.2" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-33.1 17.3 -69.4 35.9" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-32.1 18.1 -66.2 36.5" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><path d="M-9 9Q-31.0 19.0 -63.0 37.0" fill="none" stroke="#2c275b" stroke-width=".5" opacity=".8"/><g transform="translate(-127 -20) rotate(16)">
+    <path d="M-38-1Q-7-31 34 1Q-6 26-38-1Z" fill="#2b274f" stroke="#f9f5ee" stroke-width="1.3"/>
+    <path d="M-31-1Q-4-23 27 0Q-3 19-31-1Z" fill="#fcf6ed"/>
+    <ellipse cx="-3" rx="13" ry="10" fill="#252047"/>
+    <ellipse cx="-3" rx="8" ry="6" fill="#a82652" stroke="#ece0df" stroke-width=".8"/>
+    <path d="M-3 -7L0 0L-3 7L-6 0Z" fill="#f7f0e2" stroke="none"/>
+    </g>
+    <path d="M-200-43Q-155 55-68 38M-212-65Q-180 27-85 25" stroke="#f9f4f3" fill="none" stroke-dasharray="1.4 3.1" stroke-width="2"/>
+    <path d="M-202-58C-186-20-156 28-86 30" stroke="#b72653" fill="none" stroke-width="1.4"/>
+    <ellipse cx="-190" cy="-26" rx="2" ry="1.36" fill="#f9f6ec" stroke="none" transform="rotate(26 -190 -26)"/><ellipse cx="-183" cy="-9" rx="2.4" ry="1.6320000000000001" fill="#f9f6ec" stroke="none" transform="rotate(26 -183 -9)"/><ellipse cx="-175" cy="4" rx="3" ry="2.04" fill="#f9f6ec" stroke="none" transform="rotate(26 -175 4)"/><ellipse cx="-163" cy="19" rx="3.8" ry="2.584" fill="#f9f6ec" stroke="none" transform="rotate(26 -163 19)"/><ellipse cx="-151" cy="31" rx="4" ry="2.72" fill="#f9f6ec" stroke="none" transform="rotate(26 -151 31)"/><ellipse cx="-127" cy="38" rx="5" ry="3.4000000000000004" fill="#f9f6ec" stroke="none" transform="rotate(26 -127 38)"/><ellipse cx="-98" cy="41" rx="4" ry="2.72" fill="#f9f6ec" stroke="none" transform="rotate(26 -98 41)"/><ellipse cx="-75" cy="40" rx="2.4" ry="1.6320000000000001" fill="#f9f6ec" stroke="none" transform="rotate(26 -75 40)"/><ellipse cx="-142" cy="67" rx="2" ry="1.36" fill="#f9f6ec" stroke="none" transform="rotate(26 -142 67)"/><ellipse cx="-131" cy="78" rx="2" ry="1.36" fill="#f9f6ec" stroke="none" transform="rotate(26 -131 78)"/><ellipse cx="-120" cy="88" rx="2.6" ry="1.7680000000000002" fill="#f9f6ec" stroke="none" transform="rotate(26 -120 88)"/><ellipse cx="-106" cy="96" rx="3" ry="2.04" fill="#f9f6ec" stroke="none" transform="rotate(26 -106 96)"/><ellipse cx="-91" cy="98" rx="2.6" ry="1.7680000000000002" fill="#f9f6ec" stroke="none" transform="rotate(26 -91 98)"/><path d="M-5-13 Q-20-54-56-63 Q-78-66-72-54" fill="none" stroke-width="1.3"/><circle cx="-72" cy="-54" r="2" fill="#312752"/>
+    <path d="M-5.0 -13.0l-4.0 -1m4.0 1l2 -0.0" fill="none" stroke-width=".65"/><path d="M-6.2 -16.2l-4.9 -1m4.9 1l2 -0.6" fill="none" stroke-width=".65"/><path d="M-7.5 -19.4l-5.7 -1m5.7 1l2 -1.2" fill="none" stroke-width=".65"/><path d="M-8.9 -22.4l-6.6 -1m6.6 1l2 -1.8" fill="none" stroke-width=".65"/><path d="M-10.3 -25.3l-7.4 -1m7.4 1l2 -2.4" fill="none" stroke-width=".65"/><path d="M-11.8 -28.1l-8.1 -1m8.1 1l2 -2.9" fill="none" stroke-width=".65"/><path d="M-13.4 -30.8l-8.8 -1m8.8 1l2 -3.4" fill="none" stroke-width=".65"/><path d="M-15.0 -33.5l-9.4 -1m9.4 1l2 -3.9" fill="none" stroke-width=".65"/><path d="M-16.8 -36.0l-9.9 -1m9.9 1l2 -4.2" fill="none" stroke-width=".65"/><path d="M-18.5 -38.4l-10.3 -1m10.3 1l2 -4.5" fill="none" stroke-width=".65"/><path d="M-20.4 -40.7l-10.7 -1m10.7 1l2 -4.8" fill="none" stroke-width=".65"/><path d="M-22.3 -42.9l-10.9 -1m10.9 1l2 -4.9" fill="none" stroke-width=".65"/><path d="M-24.2 -45.0l-11.0 -1m11.0 1l2 -5.0" fill="none" stroke-width=".65"/><path d="M-26.3 -47.0l-11.0 -1m11.0 1l2 -5.0" fill="none" stroke-width=".65"/><path d="M-28.4 -48.9l-10.9 -1m10.9 1l2 -4.9" fill="none" stroke-width=".65"/><path d="M-30.6 -50.7l-10.7 -1m10.7 1l2 -4.8" fill="none" stroke-width=".65"/><path d="M-32.8 -52.4l-10.3 -1m10.3 1l2 -4.5" fill="none" stroke-width=".65"/><path d="M-35.1 -54.0l-9.9 -1m9.9 1l2 -4.2" fill="none" stroke-width=".65"/><path d="M-37.5 -55.5l-9.4 -1m9.4 1l2 -3.9" fill="none" stroke-width=".65"/><path d="M-39.9 -56.8l-8.8 -1m8.8 1l2 -3.4" fill="none" stroke-width=".65"/><path d="M-42.4 -58.1l-8.1 -1m8.1 1l2 -2.9" fill="none" stroke-width=".65"/><path d="M-45.0 -59.3l-7.4 -1m7.4 1l2 -2.4" fill="none" stroke-width=".65"/><path d="M-47.7 -60.4l-6.6 -1m6.6 1l2 -1.8" fill="none" stroke-width=".65"/><path d="M-50.4 -61.4l-5.7 -1m5.7 1l2 -1.2" fill="none" stroke-width=".65"/></g><use href="#wing" transform="scale(-1 1)"/>
+     <path d="M0-18C-17-10-13 18-6 40L0 65L7 39C15 9 15-11 0-18Z" fill="#27244f" stroke-width="1.4"/>
+     <path d="M-3-11Q-6 16 0 57L3 5Z" fill="url(#dust)"/>
+     <circle cy="-12" r="8" fill="#241f3f"/><path d="M-3-16L0-10L3-16" stroke="#eee6e0" fill="none"/>
+     <path d="M-11 12Q0 21 11 12M-10 21Q0 29 10 21M-8 29Q0 37 8 29M-6 37Q0 44 6 37M-4 46Q0 50 4 46" stroke="#e0cfd2" fill="none"/>
+     <circle cy="1" r="6" fill="#b12254" stroke="#eee5e6" stroke-width="1.3"/>
+    </g>
+    <g fill="none" stroke="#bd1d57" stroke-width="1.6"><path d="M-15 269C71 275 130 210 103 181M212 246C322 280 340 177 400 189C444 200 431 234 386 223C317 206 309 243 267 249Q234 254 212 246" /></g>
+    <g transform="translate(348 236) rotate(-19)"><path d="M-83 0L73-2Q86 1 73 2Z" fill="#342558"/><ellipse cx="70" rx="6" ry="1" fill="#fff7e2"/></g>
+    </svg></div>
+  <div class="title"><div class="eyebrow"><span id="origin"></span> · <span data-en="PATCH REVIEW">补丁复盘</span></div>
+   <h1 id="game"></h1><p id="subtitle"></p>
+  </div>
+  <div class="actions"><button id="new" class="primary" data-en="＋ Import reviews">＋ 导入评测</button><button id="connect" data-en="Read Steam">读取 Steam</button><button id="export" data-en="Export ↓">导出 ↓</button></div>
+ </section>
+ <div class="controls">
+  <label><span data-en="First day after patch · UTC">补丁首日 · UTC</span><input id="day" type="date" min="1970-01-31" max="2105-12-01"></label>
+  <label><span data-en="Days on each side">前后各</span><select id="span"></select></label>
+  <label><span data-en="Playtime at review">发评时长</span><select id="hours"></select></label>
+  <label id="editFilter"><input id="unedited" type="checkbox"><span data-en="Exclude edited">排除改过的评测</span></label>
+  <button id="reset" class="text" data-en="Reset filters">恢复范围</button>
+ </div>
+ <section class="check">
+  <article class="focus">
+   <div class="over">
+    <h2 data-en="What are players mentioning more?">补丁后，玩家更常提到什么？</h2>
+    <button id="suggest" class="primary" aria-busy="false" aria-controls="terms" data-en="Find rising phrases">找补丁后增多的词</button>
+   </div>
+   <p class="hint" id="phraseHint"></p>
+   <div class="termForm"><input type="search" id="term" placeholder="查游戏专用词，如 车站广播" maxlength="70" aria-label="Keyword / 游戏专用词"><button id="findTerm" data-en="Compare mentions">对比提及率</button></div>
+  </article>
+  <article class="reading">
+   <h2 data-en="Check for missed issues">补查可能遗漏的评测</h2>
+   <p id="rankNote"></p>
+   <div class="actions"><select id="strategy" aria-label="排序方法 / Reading order"></select><button id="rank" data-en="Read up to 25">开始补查</button></div>
+  </article>
+  <div id="findings"><div id="terms" role="status"></div><div id="wordstat" aria-live="polite"></div></div>
+ </section>
+ <div class="over heading"><h2 data-en="Rule-based flags and local edits">规则初筛与本地修订</h2><button id="tryFix" class="text" data-en="Check a false positive ↗" hidden>试着纠正一处误报 ↗</button></div>
+ <div id="notice"><div id="quality" role="status"></div></div>
+ <section class="dashboard">
+  <article class="plot">
+   <div class="over"><h2 id="chartTitle"></h2><button class="text" id="clearTopic" data-en="All topics ↗">全部主题 ↗</button></div>
+   <div id="kpi"></div>
+   <div id="chart"></div>
+   <div id="readout" aria-live="polite"></div>
+  </article>
+  <article class="matrix">
+   <h2 data-en="Flags by topic">各主题标记数</h2>
+   <p class="hint" data-en="Select a topic to filter the chart and evidence.">点主题查看趋势和原文。</p>
+   <div id="topics"></div>
+  </article>
+ </section>
+ <div id="signals"></div>
+ <details class="scope"><summary id="basis"></summary><p id="method"></p><p id="dataNotes"></p></details>
+ <section id="evidence">
+  <div class="over"><h2><span data-en="Review evidence">核对原文</span> <small id="count"></small></h2>
+    <div><button id="undo" data-en="Undo last edit" hidden>撤销上次修改</button> <button class="text" id="clear" data-en="Clear evidence filters">清除核对筛选</button></div>
+  </div>
+  <div class="filter"><select id="period" aria-label="Period / 日期"></select><select id="status" aria-label="Status / 状态"></select>
+  <select id="mode" aria-label="Order / 顺序"></select><input id="q" type="search" maxlength="160" placeholder="查找原文…" aria-label="Search / 原文搜索"></div>
+  <p id="listNote" class="hint"></p>
+  <div id="list"></div><div class="paging"><button id="prev" data-en="← Previous">← 上一页</button><span id="page"></span><button id="next" data-en="Next →">下一页 →</button></div>
+ </section>
+ <footer><span>PatchPulse · Atristraya · 0.8.2</span><button id="demo" class="text" data-en="Reload fictional example">重新载入虚构示例</button></footer>
+</main>
+<dialog id="importBox" aria-labelledby="iTitle">
+ <div class="over"><h2 id="iTitle" data-en="Analyze your game">分析你的游戏</h2><button class="close" aria-label="Close / 关闭">×</button></div>
+ <div class="tabs"><button id="csvTab" data-en="File or text">文件或粘贴</button><button id="steamTab">Steam AppID</button></div>
+ <p class="hint" id="replaceHint"></p>
+ <div class="inputs">
+  <label><span data-en="Game / build">游戏或版本</span><input id="name" maxlength="90" autocomplete="off"></label>
+  <label><span data-en="Patch day · UTC">补丁首日 · UTC</span><input id="cut" type="date" min="1970-01-31" max="2105-12-01"></label>
+  <label><span data-en="Days per side">前后各</span><select id="size"></select></label>
+ </div>
+ <div id="localPanel">
+  <p data-en="UTF-8 CSV or TXT. Up to 10,000 rows, 8 MiB. Add dates to compare periods. Without dates you can still review the text.">UTF-8 CSV 或 TXT，最多 10,000 行、8 MiB。有日期可看补丁前后，没日期也能逐条查原文。</p>
+  <input type="file" id="file" accept=".csv,.txt">
+  <div class="over"><select id="format" aria-label="Format / 格式"><option value="csv">CSV</option><option value="txt">TXT</option></select><button id="template" class="text" data-en="Download example CSV">下载示例 CSV ↓</button></div>
+  <textarea id="paste" rows="4" placeholder="review,date,voted_up,hours" aria-label="Paste / 粘贴"></textarea>
+  <p class="hint" data-en="CSV needs review or text. Optional columns include date (YYYY-MM-DD), voted_up, hours. TXT is one review per line. Review text stays in this tab.">CSV 必填 review 或 text，可加 date（年-月-日）、voted_up、hours。TXT 每行一条。正文仅在本页处理。</p>
+ </div>
+ <div id="steamPanel" hidden>
+  <p id="service"></p>
+  <div class="inputs"><label>Steam AppID<input id="appid" inputmode="numeric" maxlength="10" placeholder="413150"></label>
+   <label><span data-en="Max reviews">最多读取</span><select id="limit"><option>1000</option><option>3000</option><option>10000</option></select></label></div>
+  <p id="window"></p>
+  <p class="hint" data-en="On request, the local helper sends the AppID and date range to Steam for public Simplified Chinese reviews. No Steam login. Edited reviews use current text. Large windows can take several minutes.">点读取后，本机程序按 AppID 和日期向 Steam 请求公开简中评测。无需账号，改过的评测取当前正文。大批量可能需几分钟。</p>
+ </div>
+ <p id="message" role="status"></p><div class="end"><button id="stop" data-en="Cancel">取消</button><button id="go" class="primary"></button></div>
+</dialog>
+<dialog id="output" aria-labelledby="outTitle">
+ <div class="over"><h2 id="outTitle" data-en="Export & resume">导出与接续</h2><button class="close" aria-label="Close / 关闭">×</button></div>
+ <p id="exportInfo"></p>
+ <div class="downloads"><button id="daily" data-en="Daily counts · CSV">按日数据 · CSV</button><button id="brief" class="primary" data-en="English handoff · Markdown">英文复盘与已确认工单 · Markdown</button></div>
+ <hr><p data-en="Save edits for the same reviews in the same order. No original text is copied automatically. Your edited English fields are included. Importing replaces all current edits.">核对记录只适用于同一批、同一顺序的评测，不自动附原文，会包含你写的英文。载入将替换全部本页修改。</p>
+ <div class="downloads"><button id="save" data-en="Save edits · JSON">保存核对记录 · JSON</button><button id="resume" data-en="Load edits">载入核对记录</button><input id="changes" type="file" accept=".json" hidden></div>
+ <p id="outMsg" role="status"></p>
+</dialog>
+<noscript>需要在浏览器中启用 JavaScript。 Please enable JavaScript.</noscript>
+<script id="vocabulary">/* Local vocabulary discovery. A rise in document frequency says nothing about sentiment.
+ * Candidate generation ignores punctuation, numbers and case when comparing independent
+ * bodies. Final counts use the same literal lower-case search as the review queue. */
+(function attach(api) {
+  'use strict';
+  if (typeof window !== 'undefined') window.PPPhrases08 = api;
+  if (typeof self !== 'undefined' && typeof window === 'undefined') self.PPPhrases08 = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})((() => {
+  'use strict';
+  const empty = limited => ({ items: [], limited });
+  const MAX_ROWS = 10000;
+  const MAX_UNITS = 8 * 1024 * 1024, MAX_ROW_UNITS = 40000;
+  const scripts = String.raw`\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}ー`;
+  const compact = new RegExp('^[' + scripts + ']', 'u');
+  const chunks = new RegExp('[' + scripts + ']+|(?:(?![' + scripts + '])[\\p{L}\\p{M}\\p{Nd}])+', 'gu');
+  const filler = /这款游戏|这个游戏|游戏性|游戏体验|游戏|玩了|感觉|更新|补丁|版本|这次|之后|以后|还是|真的|非常|好评|差评|推荐|不错|好玩|垃圾|谢谢|终于|遊戲|這次|補丁|謝謝|推薦|ゲーム|アプデ|アップデート|パッチ|게임|패치|업데이트/gu;
+  const edge = new Set(Array.from('的了我和是也就都在有个你还很这那被把吗啊吧呀呢但才又上下后前与对从到着地得过将们要再会出可真太能跟给多好而并没么なをにはがでとのもからですた'));
+  const stop = new Set((
+    'the and for you are was were has have had not this that but they can all its his her our their ' +
+    'there what with than then any more from into your how really very out about when been just before after ' +
+    'please thanks still now new game games play playing played good bad great best love nice much too work works ' +
+    'patch patches update updated updates version steam recommended recommend review reviews ' +
+    'pero para que por los las una con del muy juego esta este bien gracias actualización parche ' +
+    'les des une est dans que pour pas sur avec jeu après mise jour merci très bon ' +
+    'und das der die ein eine auf den von für mit ist nach nicht spiel danke sehr gut ' +
+    'игра игры игре после очень это что как для или обновления патча спасибо ' +
+    'com uma para jogo muito não depois atualização obrigado ótimo ' +
+    'bir oyun çok sonra için yeni güncelleme güzel çok teşekkür'
+  ).split(/\s+/));
+  const shortWord = new Set(['ui', 'vr', 'xp', 'hd', 'ai', 'pc', 'dl', 'ps', 'fps']);
+  const unicodeLetter = /\p{L}/u;
+  const uniform = /^(.)\1+$/u;
+
+// 2 × 2 log-likelihood ratio. The direction is tested separately by integer
+  // cross-products. Zero observations contribute zero, even for an empty column.
+  function g2(a, n, b, m) {
+    if (!n || !m) return null;
+    if (a * m === b * n) return 0;
+    const total = n + m, hits = a + b;
+    function cell(x, row, col) {
+      return x ? x * Math.log((x * total) / (row * col)) : 0;
+    }
+    return Math.max(0, 2 * (cell(a, n, hits) + cell(n - a, n, total - hits) +
+      cell(b, m, hits) + cell(m - b, m, total - hits)));
+  }
+
+  // Retain every literal variant and multiplicity for the evidence view. Collapse
+  // near-copies independently in each period only for screening and G² ranking.
+  function signature(text) {
+    return text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}]+|\p{Variation_Selector}/gu, '');
+  }
+  function* groupRows(rows) {
+    const groups = new Map();
+    let size = 0, index = 0;
+    for (const {text} of rows) {
+      const lower = text.toLowerCase(), id = signature(lower);
+      let group = groups.get(id);
+      if (!group) groups.set(id, group = new Map());
+      if (!group.has(lower)) size += lower.length;
+      group.set(lower, (group.get(lower) || 0) + 1);
+      if (++index % 32 === 0 || lower.length > 2000) yield;
+    }
+    return { groups, size };
+  }
+
+  // A term can only qualify if generated in two different post-patch bodies.
+  // Partition by length on unusually large batches to discard singletons early.
+  function* extract(groups, low, high, includeWords) {
+    const seen = new Map();
+    let group = 0, work = 0;
+    function observe(term) {
+      if (uniform.test(term)) return;
+      const seenAt = seen.get(term);
+      if (seenAt === undefined) seen.set(term, group);
+      else if (typeof seenAt === 'number') {
+        if (seenAt !== group) seen.set(term, { support: 2, group });
+      } else if (seenAt.group !== group) {
+        seenAt.group = group;
+        seenAt.support++;
+      }
+    }
+    for (const [id, variants] of groups) {
+      if (!id) continue;
+      group++;
+      for (const original of variants.keys()) {
+        const text = original.replace(filler, '|');
+        let previousWord = '', lastEnd = -1;
+        for (const hit of text.matchAll(chunks)) {
+          const token = hit[0];
+          if (compact.test(token)) {
+            const chars = Array.from(token);
+            for (let i = 0; i + low <= chars.length; i++) {
+              if (++work % 512 === 0) yield;
+              if (edge.has(chars[i])) continue;
+              const end = Math.min(chars.length, i + high);
+              for (let j = i + low - 1; j < end; j++) {
+                if (!edge.has(chars[j])) observe(chars.slice(i, j + 1).join(''));
+              }
+            }
+          } else if (includeWords && token.length <= 30 && (token.length >= 3 || shortWord.has(token)) &&
+              unicodeLetter.test(token) && !stop.has(token) && !uniform.test(token)) {
+            observe(token);
+            if (previousWord && hit.index === lastEnd + 1 && /[ -]/.test(text[lastEnd])) {
+              observe(previousWord + text[lastEnd] + token);
+            }
+            previousWord = token;
+            lastEnd = hit.index + token.length;
+            continue;
+          }
+          previousWord = '';
+        }
+        if (group % 32 === 0 || text.length > 2000) yield;
+      }
+    }
+    return seen;
+  }
+
+  // Match all supported terms together, including literal matches inside a longer
+  // word. Tries are bounded batches. Unlike candidate × corpus rescans, each pass
+  // only walks prefixes that actually occur. Edges are UTF-16 as in includes().
+  function* countBatch(candidates, previous, recent) {
+    const root = new Map();
+    let work = 0;
+    for (const item of candidates) {
+      let node = root;
+      for (let i = 0; i < item.term.length; i++) {
+        const key = item.term.charCodeAt(i);
+        if (!node.has(key)) node.set(key, new Map());
+        node = node.get(key);
+      }
+      node.item = item;
+      if (++work % 256 === 0) yield;
+    }
+    let body = 0, doc = 0;
+    for (const [groups, raw, unique] of [[previous, 'a', 'u'], [recent, 'b', 'v']]) {
+      for (const variants of groups.values()) {
+        body++;
+        for (const [text, copies] of variants) {
+          doc++;
+          for (let i = 0; i < text.length; i++) {
+            let node = root;
+            for (let j = i; j < text.length; j++) {
+              node = node.get(text.charCodeAt(j));
+              if (!node) break;
+              const item = node.item;
+              if (!item || item.doc === doc) continue;
+              item.doc = doc;
+              item[raw] += copies;
+              if (item.body !== body) {
+                item.body = body;
+                item[unique]++;
+              }
+            }
+            if (++work % 4096 === 0) yield;
+          }
+        }
+      }
+    }
+  }
+
+  function* scan(before, after, {ranking} = {}) {
+    if (!Array.isArray(before) || !Array.isArray(after)) return empty(true);
+    const n = before.length, m = after.length;
+    if (n < 2 || m < 2) return empty(false);
+    if (n + m > MAX_ROWS) return empty(true);
+    let total = 0;
+    for (const list of [before, after]) for (const row of list) {
+      if (typeof row?.text !== 'string' || row.text.length > MAX_ROW_UNITS ||
+          (row.text.length > 20000 && Array.from(row.text).length > 20000)) return empty(true);
+      total += row.text.length;
+      if (total > MAX_UNITS) return empty(true);
+    }
+    const {groups: recent, size} = yield* groupRows(after);
+    if (recent.size < 2) return empty(false);
+    const {groups: previous} = yield* groupRows(before);
+    const candidates = [];
+    function* score(batch) {
+      if (!batch.length) return;
+      yield* countBatch(batch, previous, recent);
+      for (const {term, support, a, b, u, v} of batch) {
+        const difference = b * n - a * m;
+        if (difference <= 0) continue;
+        const delta = 100 * difference / (n * m);
+        const legacy = ranking === 'legacy';
+        if (!legacy && v * previous.size <= u * recent.size) continue;
+        const score = legacy ? delta * (support / b) : g2(u, previous.size, v, recent.size);
+        // An exploratory display floor, not a significance threshold.
+        // Leave the archived percentage-based comparator unchanged.
+        if (!legacy && score < 1) continue;
+        candidates.push({term, before: a, after: b, delta, score, support});
+      }
+      batch.length = 0;
+      yield;
+    }
+    const stride = Math.max(1, Math.min(7, Math.floor(1300000 / Math.max(1, size))));
+    for (let low = 2; low <= 8; low += stride) {
+      const seen = yield* extract(recent, low, Math.min(8, low + stride - 1), low === 2);
+      const batch = [];
+      let work = 0;
+      for (const [term, evidence] of seen) {
+        if (++work % 4096 === 0) yield;
+        if (typeof evidence === 'number') continue;
+        batch.push({term, support:evidence.support, a:0, b:0, u:0, v:0, doc:0, body:0});
+        if (batch.length >= 64000) yield* score(batch);
+      }
+      seen.clear();
+      yield* score(batch);
+    }
+    candidates.sort((a, b) => b.score - a.score || b.support - a.support ||
+      b.term.length - a.term.length || (a.term < b.term ? -1 : a.term > b.term ? 1 : 0));
+    const items = [];
+    for (const { term, before: a, after: b, delta } of candidates) {
+      if (items.some(item => overlaps(item.term, term))) continue;
+      const letters = Array.from(term);
+      if (letters.length === 2 && compact.test(term) &&
+          items.some(x => x.term.endsWith(letters[0])) && items.some(x => x.term.startsWith(letters[1]))) continue;
+      items.push({ term, before: a, after: b, delta });
+      if (items.length === 8) break;
+    }
+    return { items, limited: false };
+  }
+  function discover(before, after, options) {
+    const it = scan(before, after, options);
+    let part;
+    do { part = it.next(); } while (!part.done);
+    return part.value;
+  }
+  async function sliced(before, after, signal) {
+    const it = scan(before, after);
+    for (;;) {
+      if (signal?.aborted) throw signal.reason;
+      const until = performance.now() + 8;
+      do {
+        const part = it.next();
+        if (part.done) return part.value;
+      } while (performance.now() < until);
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+  }
+
+  function overlaps(a, b) {
+    if (a.includes(b) || b.includes(a)) return true;
+    if (!compact.test(a) || !compact.test(b)) return false;
+    const left = Array.from(a), right = Array.from(b);
+    const shorter = Math.min(left.length, right.length);
+    for (let n = Math.max(2, Math.ceil(shorter * 0.6)); n < shorter; n++) {
+      if (b.startsWith(left.slice(-n).join('')) || a.startsWith(right.slice(-n).join(''))) return true;
+    }
+    return false;
+  }
+  return { discover, sliced, g2 };
+})());
+</script>
+<script>/* PatchPulse 0.7. Synchronous, local only. Inputs are already decoded UTF-8.
+ * Preserve body line endings so evidence offsets refer to the displayed text.
+ * Do not keep discarded columns, including source identifiers.
+ */
+function ppParse(input, format) {
+    'use strict';
+    if (typeof input !== 'string' || (format !== 'csv' && format !== 'txt')) {
+        throw new Error('请选择 UTF-8 编码的 CSV 或 TXT 文件。');
+    }
+    const source = input.startsWith('\uFEFF') ? input.slice(1) : input;
+    const records = [];
+    function add(text, vote = null, hours = null, date = '') {
+        const n = records.length + 1;
+        if (n > 10000) throw new Error('一次最多导入 10,000 条，请拆分文件。');
+        // UTF-16 length is an upper bound on the number of code points.
+        if (text.length > 20000) {
+            let count = 0;
+            for (const point of text) {
+                if (++count > 20000) throw new Error('第 ' + n + ' 条正文超过 20,000 个字符。');
+            }
+        }
+        records.push({n, text, vote, hours, date});
+    }
+
+    if (format === 'txt') {
+        const eol = /\r\n|\r|\n/g;
+        let start = 0, m;
+        while ((m = eol.exec(source))) {
+            add(source.slice(start, m.index));
+            start = eol.lastIndex;
+        }
+        if (start < source.length) add(source.slice(start));
+        return records;
+    }
+
+    const names = new Map();
+    function define(key, unit, list) {
+        for (const name of list) names.set(name, {key, unit});
+    }
+    define('text', '', ['review','text','评论','评测','评论内容','评测正文','内容']);
+    define('vote', '', ['voted_up','recommended','recommend','vote','推荐','是否推荐','推荐票']);
+    define('hours', 'minutes', ['playtime_at_review','minutes','分钟','发评时长（分钟）','发评时长(分钟)']);
+    define('hours', 'hours', ['hours','小时','发评时长（小时）','发评时长(小时)']);
+    define('date', 'unix', ['timestamp_created','创建时间戳']);
+    define('date', 'iso', ['date','日期','创建日期','发布日期','创建时间','日期 utc']);
+    const labels = {text:'正文', vote:'推荐票', hours:'发评时长', date:'日期'};
+    const columns = new Map(), seen = new Set();
+
+    function utcDate(value, unit) {
+        // Steam's timestamp_created is Unix seconds, never milliseconds.
+        if (unit === 'unix' && /^\d{1,10}$/.test(value)) {
+            return new Date(Number(value) * 1000).toISOString().slice(0, 10);
+        }
+        const m = /^(\d{4}-\d\d-\d\d)(?:[ T](\d\d):(\d\d)(?::(\d\d)(?:\.(\d{1,9}))?)?(Z|[+-]\d\d:?\d\d)?)?$/i.exec(value);
+        if (!m || m[1].startsWith('0000')) return null;
+        const midnight = new Date(m[1] + 'T00:00:00Z');
+        if (!Number.isFinite(+midnight) || midnight.toISOString().slice(0, 10) !== m[1]) return null;
+        if (m[2] == null) return m[1];
+        if (+m[2] > 23 || +m[3] > 59 || +m[4] > 59) return null;
+        const zone = m[6] || 'Z';
+        let minutes = 0;
+        if (zone.length > 1) {
+            const h = +zone.slice(1, 3), mm = +zone.slice(-2);
+            if (h > 14 || mm > 59 || (h === 14 && mm !== 0)) return null;
+            minutes = (zone[0] === '+' ? 1 : -1) * (h * 60 + mm);
+        }
+        const date = new Date(+midnight + ((+m[2] * 60 + +m[3] - minutes) * 60 + Number(m[4] || 0)) * 1000);
+        return date.getUTCFullYear() >= 1 && date.getUTCFullYear() <= 9999 ? date.toISOString().slice(0, 10) : null;
+    }
+
+    const positive = new Set(['true','1','yes','y','positive','recommended','推荐','好评','是']);
+    const negative = new Set(['false','0','no','n','negative','not recommended','不推荐','差评','否']);
+    let line = 1, startLine = 1, column = 1, width = 0, header = true;
+    function fail(msg) {
+        const location = header ? 'CSV 表头' : '第 ' + (records.length + 1) + ' 条';
+        throw new Error(location + '（起始行 ' + startLine + '，第 ' + column + ' 列）' + msg);
+    }
+
+    function accept(value, row) {
+        if (header) {
+            const field = names.get(value.trim().toLowerCase());
+            if (!field) return;
+            if (seen.has(field.key)) fail(labels[field.key] + '列重复，请只保留一列。');
+            seen.add(field.key);
+            columns.set(column, field);
+            return;
+        }
+        const field = columns.get(column);
+        if (!field) return;
+        if (field.key === 'text') {
+            row.text = value;
+            return;
+        }
+        const v = value.trim();
+        if (!v) return;
+        if (field.key === 'vote') {
+            if (positive.has(v.toLowerCase())) row.vote = true;
+            else if (negative.has(v.toLowerCase())) row.vote = false;
+            else fail('推荐票无法识别，请填 true、false、1、0、推荐或不推荐。');
+        } else if (field.key === 'hours') {
+            if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(v) || !Number.isFinite(Number(v))) {
+                fail('发评时长应为非负数，单位按表头填写。');
+            }
+            row.hours = Number(v) / (field.unit === 'minutes' ? 60 : 1);
+        } else {
+            row.date = utcDate(v, field.unit);
+            if (!row.date) fail('日期无效。日期用 YYYY-MM-DD，timestamp_created 用 Unix 秒。');
+        }
+    }
+
+    // Scan one field at a time. A quoted empty field is distinct from a blank record.
+    let pos = 0;
+    const delimiter = /[,"\r\n]/g;
+    function atBreak() {
+        return source[pos] === '\r' || source[pos] === '\n';
+    }
+    function consumeBreak() {
+        if (source[pos] === '\r' && source[pos + 1] === '\n') pos++;
+        pos++;
+        line++;
+    }
+    while (pos < source.length) {
+        startLine = line;
+        column = 1;
+        if (!header && atBreak()) {
+            add('');
+            consumeBreak();
+            continue;
+        }
+        const row = {};
+        for (;;) {
+            if (!header && column > width) fail('列数超过表头，请检查逗号和双引号。');
+            let value;
+            if (source[pos] === '"') {
+                const start = ++pos;
+                for (;;) {
+                    const quote = source.indexOf('"', pos);
+                    if (quote === -1) fail('双引号没有闭合。');
+                    pos = quote + 1;
+                    if (source[pos] !== '"') break;
+                    pos++;
+                }
+                const body = source.slice(start, pos - 1);
+                const breaks = body.match(/\r\n|\r|\n/g);
+                if (breaks) line += breaks.length;
+                if (pos < source.length && !atBreak() && source[pos] !== ',') {
+                    fail('闭合双引号后应为逗号或换行。');
+                }
+                value = body.replace(/""/g, '"');
+            } else {
+                const start = pos;
+                delimiter.lastIndex = pos;
+                const end = delimiter.exec(source);
+                pos = end ? end.index : source.length;
+                if (source[pos] === '"') fail('字段中的双引号需要按 CSV 格式转义。');
+                value = source.slice(start, pos);
+            }
+            accept(value, row);
+            if (source[pos] !== ',') break;
+            pos++;
+            column++;
+        }
+        if (header) {
+            width = column;
+            if (!seen.has('text')) fail('缺少正文列，请使用 review、text、评论或评测。');
+            header = false;
+        } else {
+            if (column !== width) fail('列数少于表头，请补齐空列。');
+            add(row.text, row.vote, row.hours, row.date);
+        }
+        if (pos < source.length) consumeBreak();
+    }
+    if (header) throw new Error('CSV 为空，请提供表头和正文列。');
+    return records;
+}
+
+/* Return CSV without BOM. Quote every field, including the header. */
+function ppCsv(rows) {
+    'use strict';
+    function encode(value) {
+        let v = value == null ? '' : String(value);
+        // Keep spreadsheet formula triggers inert even behind spaces or invisible controls.
+        if (/^[\s\p{Cc}\p{Cf}]*[=+\-@＝＋－＠]/u.test(v) || /^[\t\r\n]/.test(v)) v = "'" + v;
+        return '"' + v.replace(/"/g, '""') + '"';
+    }
+    return rows.map(row => Array.from(row, encode).join(',')).join('\r\n');
+}
+if(typeof module==="object") module.exports={ppParse,ppCsv};
+
+;
+/* PatchPulse 0.8 — offline candidate events for Simplified Chinese.
+ * The review is the evidence. The English fields only use the controlled phrases
+ * below. No arbitrary excerpt, account name or guessed reproduction step is copied.
+ * All public offsets index Array.from(original), never UTF-16 or normalized text.
+ */
+(function install(factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.PPEvents08 = api;
+})(function makeAnalyzer() {
+  'use strict';
+
+  // Topic nouns are context, not a complaint. Independent symptoms are listed
+  // separately so an action ("open the map") never implies a defect in the map.
+  const subjects = {
+    localization: /翻译|译文|译名|译本|汉化|机翻|简中|繁中|简体中文|繁体中文|中文|官中|中翻|本地化|字幕|翻错|翻对|错译|漏译|误译|乱码|译错/,
+    controller: /手柄|摇杆|摇棍|扳机键|陀螺仪|十字键|键鼠|键盘|鼠标|按键|改键|键位|输入法|控制器|震动|xbox|dualsense|joy-?con|gamepad/,
+    stability: /闪退|崩溃|崩了|黑屏|白屏|卡死|死机|报错|启动|进不去|无响应|crash/,
+    performance: /帧|优化|卡顿|性能|流畅度|流畅性|卡成|fps|掉速|内存|显存/,
+    save: /存档(?!点|站|处)|存盘|存读档|存檔|读档|坏档|丢档|掉档|云存|进度|档位/,
+    network: /联网|联机|匹配|服务器|网络|断网|连接|离线|掉线|延迟|联不上|联不进|掉房|房主|房间|wifi|wi-fi|ping/,
+    balance: /伤害|数值|惩罚|难度|平衡|小怪|攻击力|血量|掉落|判定|削弱|加强|战斗|跑图|跑尸|无敌帧|体力消耗/,
+    ui: /菜单|界面|地图|背包|面板|字[号体]|按钮|图标|分辨率|提示框|ui|hud|小字|设置|对话框|进度条/,
+    content: /过场|剧情|动画|教程|内容|主线|支线|任务|关卡|dlc|引导|对白|台词|角色|关底|结局|对话|存档点|复活点/,
+    other: /游戏|程序|客户端|问题|故障|bug|毛病|商店|音效|音量|音乐/
+  };
+  const labels = {
+    localization: 'Chinese localization quality', controller: 'Controller operation',
+    stability: 'Game stability', performance: 'Game performance', save: 'Save integrity',
+    network: 'Network connectivity', balance: 'Gameplay balance', ui: 'Interface behavior',
+    content: 'Game content', other: 'Unspecified game issue'
+  };
+  // Stronger, more descriptive senses come first within a family.
+  // Pairs of synonymous symptoms share the same family key.
+  const symptoms = [
+    ['stability', 'crash', /退回桌面|弹回桌面|跳回?桌面|回到桌面|跳出到桌面/, 'Crash to desktop'],
+    ['stability', 'crash', /闪退|崩溃|崩了|崩掉|(?<=就|老|总|又|会|频繁)崩(?:$|[啊吧呀])|crash|程序.{0,3}异常退出|游戏.{0,5}(?:自动退出|直接退了)/, 'Game crash'],
+    ['stability', 'black', /黑屏|屏幕.{0,5}全?黑了|画面.{0,4}(?:黑了|一片黑)/, 'Black screen'],
+    ['stability', 'white', /白屏|花屏|画面撕裂|画面花了/, 'Visual display corruption'],
+    ['stability', 'freeze', /卡死|死机|卡住不动|画面.{0,4}(?:定格|冻住|卡住)|未响应|无响应|没响应|挂起不动/, 'Game freeze'],
+    ['stability', 'loading', /无限(?:加载|读条|转圈)|加载.{0,5}(?:卡住|卡在|转圈|不动|进不去|没完)|卡在.{0,5}(?:加载|读条|进度条)|读条.{0,4}(?:卡住|卡死|不动|没完)/, 'Loading does not complete'],
+    ['stability', 'launch', /(?:进|登|上)不去|进不来|进不了|打?不开(?:游戏|客户端)|(?:无法|没法|不能)(?:再)?(?:启动|开游戏|打开游戏|进入游戏|进游戏)|启动(?:不了|失败|不起来)|开不了游戏|游戏.{0,4}(?:打不开|开不起来|起不来)/, 'Cannot enter the game'],
+    ['stability', 'error', /报错|错误代码|弹出错误|报了个错|报致命错误/, 'Game error message'],
+
+    ['save', 'loss', /吞档|丢档|删档|掉档|清档|没档了|档没了|档丢了|档(?:给|被)?吞了|把.{0,6}档.{0,4}(?:吞|抹|删)|丢(?:了|失)?(?:我的?)?存档|(?:存档(?!点)|存盘|进度(?!条)|云档|老档|旧档|记录).{0,9}(?:被吞|吞了|人间蒸发|没了|不见|消失|丢|清空|归零|删了|删掉|抹掉|没掉|清零|没保存|白打)/, 'Save data or progress lost'],
+    ['save', 'rollback', /回档|回滚|(?:进度|存档).{0,8}(?:倒退|退回|回到|回退)/, 'Saved progress rolled back'],
+    ['save', 'corrupt', /坏档|炸档|存档.{0,7}(?:坏了|损坏|损毁|坏掉|破损|损毁)|档坏了/, 'Corrupted save data'],
+    ['save', 'sync', /(?:云存档|云同步|存档同步).{0,6}(?:冲突|失败|覆盖|同步不了|不同步|同步不上)/, 'Cloud save synchronization failure'],
+    ['save', 'read', /读档.{0,4}(?:失败|报错|读不出)|(?:读不出|载入不了|无法读取|不能读|无法载入|读不了).{0,6}(?:档|进度)|存档.{0,5}(?:读不出|读不了|加载不了)/, 'Cannot load a save'],
+    ['save', 'write', /存不[了上进]|(?:没法|无法|不能)(?:保存(?:进度)?|存档)|存档失败|没(?:有)?自动存|不自动存|自动存档.{0,6}(?:失效|没用|不工作|失败)/, 'Cannot save progress'],
+
+    ['performance', 'frames', /一秒[一二三四五六七八九1-9]帧|掉帧|降帧|丢帧|跌帧|爆帧|帧数?.{0,4}(?:掉|低|跌|降|跳水|腰斩|暴跌|砍半|不稳|掉到)|低帧|fps.{0,7}(?:掉|低|不稳|跌|降)|帧率.{0,5}(?:波动|不稳定)/, 'Frame rate drops'],
+    ['performance', 'stutter', /卡顿|一卡一卡|卡得|卡的要命|卡到|卡成|很卡|太卡|好卡|真卡|就卡(?:了|$)|不流畅|卡一下|卡几秒|卡半天|一顿一顿|掉成ppt|像幻灯片/, 'Stuttering or choppy gameplay'],
+    ['performance', 'memory', /(?:显存|内存).{0,5}(?:泄漏|漏了|爆了|爆满|占满|越.{0,3}越高)|爆显存|爆内存/, 'Excessive memory use'],
+    ['performance', 'delay', /(?:读条|加载|读图).{0,4}(?:太慢|很慢|太久|半天|好久|很久|等很久)/, 'Long loading times'],
+
+    ['controller', 'drift', /漂移|飘移|摇杆.{0,4}(?:自己动|乱动|偏移|回不了中)/, 'Analog stick drift'],
+    ['controller', 'binding', /(?:无法|没法|不能|不让|不支持)(?:自定义)?(?:改键|改按键|改键位|重绑|改绑)|改不了键|改键.{0,5}(?:失效|没用)|键位冲突|按键冲突/, 'Control remapping or binding conflict'],
+    ['controller', 'bindReset', /(?:键位|改键|按键|键位设置).{0,10}(?:重置|还原|回默认|变回默认|不保存|没保存)|(?:回|变回|恢复)(?:了)?默认(?:按键|键位)/, 'Custom bindings revert to defaults'],
+    ['controller', 'input', /吞(?:了)?(?:键|输入|指令|按键)|按不出|搓不出|(?:输入|按键|操作|指令).{0,7}(?:被吃|吃了|丢失|没反应|无效|延迟|失灵|不灵|失效|不响应|不听使唤)|方向.{0,4}(?:误判|乱跳|不对)|(?:跳跃|冲刺|交互|攻击).{0,5}(?:按不出来|没反应|按不出|失灵)/, 'Input not registered correctly'],
+    ['controller', 'detect', /识别不了|识别不到|不识别|检测不到|(?:没法|无法)识别|不认手柄|认不出手柄|连不上手柄/, 'Controller not detected', /手柄|摇杆|键盘|鼠标|控制器|xbox|gamepad/],
+    ['controller', 'rumble', /(?:震动|振动).{0,4}(?:没了|失效|不停|异常|没有|不对)|不震动|没有震动/, 'Controller vibration issue'],
+
+    ['network', 'match', /匹配.{0,6}(?:不到|不上|太慢|失败|超时|没[有人]|半天|太久)|排不到人|匹配不进/, 'Matchmaking failure or delay'],
+    ['network', 'lag', /高延迟|丢包|延迟.{0,5}(?:高|爆|飙|大|严重)|ping.{0,4}(?:高|飙|爆|跳)|网络波动/, 'Network latency or packet loss'],
+    ['network', 'connect', /连接失败|连接超时|(?:连|登|联)不上|登录失败|服务器.{0,5}(?:炸|崩|挂|瘫|满了)|无法联机|不能联机|连不了机/, 'Connection failure'],
+
+    ['ui', 'size', /(?:字(?!幕)|字号|字体|文字|ui|图标).{0,6}(?:太小|小得|看不清|好小|很小|小到|糊了)|(?:看不清|读不清).{0,5}(?:字|ui|字幕)/, 'Interface text or icons are hard to read'],
+    ['ui', 'layout', /(?:文本|字[体幕]?|按钮|对话框|ui|贴图|图标|菜单|界面|提示框).{0,6}(?:溢出|超出|挤在|出框|缺失|重叠|遮住|挡住|被挡|错位|截断|截掉|变形|消失|不显示)/, 'Interface text or elements are clipped or misplaced'],
+    ['ui', 'interaction', /点不了|点不动|按钮没反应|关不掉|打不开|关不上|无法打开|无法关闭/, 'Interface control does not work', /背包|菜单|面板|按钮|地图|界面|设置|窗口|ui/],
+    ['content', 'skip', /(?:跳不过|不能跳|不能快进|跳不了|没法跳|无法跳|不让跳|不可跳|不支持跳)/, 'Cutscene or dialogue cannot be skipped', /对白|过场|剧情|对话|台词|演出|动画|片头|片尾|教程|cg/],
+    ['content', 'progress', /卡关|软锁|卡任务|坏档点|(?:任务|主线|剧情|流程).{0,8}(?:卡住|触发不了|不触发|卡了|无法继续|完不成|交不了|没法继续)|(?:无法|没法|不能)推进|无法通关/, 'Progression blocked'],
+    ['content', 'length', /内容.{0,5}(?:太少|太短|不足|很少|贫乏)|流程.{0,4}(?:短|太长)|重复度.{0,4}高/, 'Content length or repetition'],
+    ['balance', 'retry', /跑图.{0,6}(?:远|久|太累|折磨)|跑尸.{0,6}(?:远|久|折磨|分钟)|(?:复活|长椅|存档点|复活点).{0,10}(?:太远|太少|太稀|太长|跑半天)|回去.{0,4}太远/, 'Long return route after a failed attempt'],
+    ['balance', 'damage', /伤害.{0,6}(?:过高|太高|太离谱|太低|高得|爆炸)|一[击刀下]秒|一[刀下]两血|两血伤害|血太厚|刮痧/, 'Combat damage or enemy durability'],
+    ['balance', 'difficulty', /为难而难|为了难而难|太难了|难度.{0,5}(?:不合理|太高|太低|过高|过低|陡|离谱|失衡)|数值.{0,4}(?:不合理|失衡|崩了|超模)|判定.{0,6}(?:不对|有问题|离谱|不合理|太大|奇怪)|平衡性.{0,3}(?:差|烂)/, 'Difficulty or combat balance'],
+    ['other', 'payment', /重复扣款|扣了两次|扣了两遍|扣钱.{0,5}没到|付了钱.{0,5}没/, 'Purchase or billing problem'],
+    ['other', 'audio', /没声音|没有声音|声音.{0,4}(?:丢了|没了|断了|消失|忽大忽小)|爆音|破音|音画不同步|音效丢失/, 'Audio playback problem']
+  ];
+
+  const language = [
+    ['encoding', /乱码|全是方块|一堆方块|变成方块|一排问号|口口口/, 'Garbled Chinese text'],
+    ['meaning', /左右.{0,5}(?:反|倒)|左(?:转|边|侧|方)?.{0,6}右(?:转|边|侧|方)?.{0,5}(?:反|翻对|译对)|(?:左|右)转?.{0,6}(?:写成|译成|翻成|变成|说成)(?:了)?[左右]/, 'Left and right reversed in Chinese directions'],
+    ['meaning', /(?:出发地|起点|始发站).{0,4}(?:目的地|终点|终点站).{0,8}(?:反|颠倒)|(?:目的地|终点).{0,4}(?:出发地|起点).{0,6}反/, 'Origin and destination reversed in the text'],
+    ['meaning', /错译|误译|翻错|译错|弄反|写反|意思.{0,5}(?:反|不对|变了|错)|翻反|译反|把.{1,14}(?:翻成|译成|写成|翻译成)|乱加戏|擅自加戏|过度翻译|(?:翻译|译文|字幕|中文).{0,6}(?:搞反|错了|错误|有误|不准|对不上原文)/, 'Incorrect Chinese translation'],
+    ['name', /译名.{0,5}(?:乱|怪|不一|不同|不对|难听|错|改来改去)|(?:人名|术语|叫法|地名|名字).{0,6}(?:不一致|不统一|译错|翻错|乱翻|前后不一)/, 'Incorrect or inconsistent translated terms'],
+    ['missing', /漏译|漏翻|未翻译|没翻译|没有翻译|没翻[啊了过]?|翻漏|没汉化|(?:没有|没|无|不支持|缺少)(?:简体)?(?:中文|简中|字幕|汉化)|(?:简中|中文|字幕|汉化).{0,5}(?:没了|缺失|丢了|没有(?!问题|毛病|错)|不见了)|(?:切成|切回|变成|跳成|冒出|全是|还是|夹着|又是)英文/, 'Missing Chinese localization or untranslated text'],
+    ['tone', /(?:人设|角色|口吻|语气|文风).{0,8}(?:不符|不对|不搭|出戏|崩了|突兀|奇怪|怪)|玩梗过度|滥用梗|乱玩梗|夹带私货/, 'Chinese dialogue tone or characterization'],
+    ['read', /生硬|拗口|不通顺|不自然|语序.{0,5}(?:乱|怪)|机翻|机器翻译|不知所云|看不懂|读不懂|难懂|读不通|看得难受|看不明白|不知.{0,3}在说什么|翻译腔|看不下去|晦涩/, 'Unnatural or hard-to-follow Chinese wording']
+  ];
+
+  // A location, patch date, object or platform alone is not a trigger.
+  const actions = [
+    [/拉(?:响|动|一下|了)?(?:火车)?汽笛|鸣笛/, 'Pulling the whistle'],
+    [/上(?:了)?(?:列|火)?车|登(?:上)?列车/, 'Boarding the train'],
+    [/进(?:入)?(?:车)?站|到站|进站台/, 'Entering the station'],
+    [/出站|离开车站/, 'Leaving the station'],
+    [/(?:打开|点开|开启|切到|按出|调出|开)(?:了下?|小)?地图.{0,6}(?:返回|退[出回]|关闭)/, 'Returning from the map'],
+    [/(?:打开|点开|开启|切到|按出|调出|开)(?:了下?|小)?地图/, 'Opening the map'],
+    [/(?:关掉|退出|关闭|关)(?:小)?地图/, 'Closing the map'],
+    [/(?:打开|点开|进入|按下|开)(?:了)?(?:背包|物品栏|道具栏)/, 'Opening the inventory'],
+    [/(?:打开|点开|进入|开)(?:了)?(?:菜单|设置)/, 'Opening the menu or settings'],
+    [/(?:打开|点开|进入|开)(?:了)?(?:图鉴|日志|任务栏)/, 'Opening the journal'],
+    [/开(?:宝)?箱|打开(?:宝)?箱/, 'Opening a chest'],
+    [/alt\+?tab|切出(?:去)?再切回|切回游戏|切屏|切换窗口/, 'Switching applications'],
+    [/(?:进入|切换到|切成|切到|开)(?:了)?全屏/, 'Switching to full screen'],
+    [/(?:加入|进|进了|进入)(?:朋友的?|好友的?|队友的?|新)?房间/, 'Entering a room'],
+    [/进(?:了|入)?(?:主)?城|回城/, 'Entering town'],
+    [/传送|快速旅行/, 'Fast travel'],
+    [/过图|切(?:换)?(?:地图|场景)|换图/, 'Changing areas'],
+    [/(?:进入|进去|进了|进到|刚进|一进)(?:第[一二三四五六七八九十\d]+[关章]|关卡)|第[一二三四五六七八九十\d]+[关章].{0,3}进去/, 'Entering a level'],
+    [/打[完死](?:了)?(?:boss|首领)|击败(?:了)?(?:boss|首领)/, 'Defeating a boss'],
+    [/开打|进入战斗|打(?:boss|首领)/, 'Entering combat'],
+    [/跳过.{0,4}(?:过场|剧情|动画)|跳剧情/, 'Skipping a cutscene'],
+    [/读(?:取)?(?:旧|老|存)?档|载入(?:存档|进度)|加载存档/, 'Loading a save'],
+    [/自动存档|自动保存/, 'Autosaving'],
+    [/(?:手动|点|按|选择)(?:保存|存档)|存档(?:时|后|就)/, 'Saving progress'],
+    [/重启|重开游戏|重新(?:启动|开游戏|进游戏|打开游戏|进入游戏)|再进游戏|下次打开/, 'Restarting the game'],
+    [/(?:点|按)(?:了|下)?(?:开始游戏|启动|游玩)|(?:进|打开|启动|开)游戏(?:后|时|就)|一(?:进|打开|启动)游戏|游戏一启动/, 'Launching the game'],
+    [/(?:断开|关掉|关闭|拔掉)(?:wifi|网络|网线)|断网|离线(?:时|后|玩|启动|模式下)/, 'Playing offline'],
+    [/(?:拔掉|拔出)(?:手柄|控制器)|拔插手柄/, 'Unplugging the controller'],
+    [/(?:插上|插入|接上|连上|接入)(?:了)?(?:手柄|控制器)/, 'Connecting a controller'],
+    [/复活|重生/, 'Respawning'],
+    [/(?:按(?:下|了)?|点|使用|一)冲刺|冲刺(?:时|后|就)/, 'Dashing'],
+    [/二段跳|连跳/, 'Double jumping'],
+    [/(?:按(?:下|了)?|点|一)跳(?:跃)?|跳跃(?:时|后|就)/, 'Jumping'],
+    [/下劈|下砸/, 'Performing a downward attack'],
+    [/蓄力/, 'Charging an attack'],
+    [/(?:按(?:下|了)?|点|一)攻击|攻击(?:时|后|就|的时)/, 'Attacking'],
+    [/(?:点|按|选择)(?:下|了)?继续(?:游戏)?/, 'Selecting Continue'],
+    [/(?:进入|进|播放|看)过场(?:动画)?/, 'Playing a cutscene'],
+    [/(?:跳过|跳完|结束)教程/, 'Finishing or skipping the tutorial']
+  ];
+
+  const requested = [
+    ['content', /跳过|跳剧情|跳动画|快进/, 'Option to skip cutscenes or dialogue'],
+    ['content', /再战|重打|重玩|挑战打过的/, 'Option to replay completed encounters'],
+    ['controller', /改键|重绑|改绑|自定义按键/, 'Custom control bindings'],
+    ['controller', /手柄|控制器/, 'Controller support'],
+    ['ui', /排序|整理背包/, 'Inventory sorting controls'],
+    ['ui', /字号|调大字|字体/, 'Adjustable text size'],
+    ['balance', /长椅|复活点|存档点/, 'Additional checkpoints'],
+    ['network', /离线|单机模式/, 'Offline play'],
+    ['save', /自动存档|自动保存/, 'Automatic saving'],
+    ['localization', /重翻|重译|重做翻译|重新翻译/, 'Revision of the Chinese translation'],
+    ['localization', /中文|简中|汉化/, 'Chinese language support'],
+    ['ui', /按钮|屏蔽|开关/, 'Additional interface control']
+  ];
+
+  // The cue types are intentionally independent. A report, a denial and a
+  // completed repair can all be present for one symptom in different clauses.
+  const aspect = {
+    denial: /从(?:来|始至终)?(?:都|就|也)?(?:没有?|未|不曾)|从没|从未|^(?:并)?不是(?!没|不|未|因为|说没)|压根(?:儿)?(?:就)?没|没(?:有)?(?:遇到|碰到|经历|见|感觉到|发现|出现|发生)(?:过)?|不存在|并(?:无|没有?|不)|没有(?:任何)?(?:问题|毛病)|没(?:问题|毛病|事)(?!了)|毫无问题|没这(?:个)?(?:问题|毛病)|未(?:遇到|出现|发生)|不觉得|没(?:有)?觉得|并不认为/,
+    repair: /(?:修|改|搞|调|弄|补|做|治|翻|译)(?:得|的)?(?:好(?!评|像|看|听|棒|用|玩|顺|难|差|怪|烂)|完(?!美)|对|正常|妥)|修复|修掉|已经修了|修正|解决|根治|治愈|恢复(?:了正常|正常|了)|搞定|改善|好转|消失了|不见了|顺畅(?:多)?了|流畅(?:多)?了|不如以前.{0,4}(?:卡|差)|没(?:有)?以前那么|(?:问题|毛病|故障)(?:是|已经)?好了|(?:也|倒|都|全|终于|已经)好了|(?:这次|现在|已经|终于)正常|通顺(?:多)?了|好多了|正常了|能(?:够)?(?:看懂|读懂|用|玩|进去)了|没事了|没问题了|(?:终于|总算|现在|已经|这次|这版|目前|如今|后来|上周|昨天|这回|全都|都|全|完全|彻底)(?:也|都|又|才|是|还)?(?:好(?:了|多了)|正常|能看懂|看懂了?|很顺|很流畅|没问题)|^(?:好了|正常了|没事了|问题没了)$/,
+    unrepaired: /(?:没有?|并未|未|不能|不算|哪有|哪里|谈不上|压根不|根本不|还不|不是|没法|无法)(?:真(?:的|正)?|能|把它|被|完全|彻底|给|得到|有|算|怎么|解决掉|能把|好好|成功|实质性){0,4}(?:修|改|翻对|译对|治|解决|好转|改善|恢复|好(?:了|起来)|搞定|正常)|(?:修|改|治|解决)(?:了个寂寞|不(?:了|好|掉|完)|个屁|了也没用)|(?:修复|修好|解决).{0,3}(?:失败|无效)|没(?:有)?(?:被)?(?:彻底)?根治|没救|毫无改善|一点(?:也|都)?没变|没(?:有)?任何改善/,
+    reappeared: /复发|重现|卷土重来|死灰复燃|回来了|又来了|老毛病又|老问题又|(?:再次|重新|又一次|再一次|又开始|又在|又给我|又突然|又莫名|又莫名其妙)|又(?!(?:好|快|能|可以|正常|修|稳|变好|流畅|不|没))(?=.{0,8}(?:了|断|掉|崩|卡|闪退|没了|黑屏|出错|丢|出问题|出现|挂|坏|失灵|炸))/,
+    ongoing: /依然|仍然?|照样|还是|一直|照旧|照常|经常|老是|总是|还(?:在|会|有|没|不|是|得|要)|天天|每次|频繁|时不时|动不动|依旧|照掉|照崩|照卡|照断|一如既往/,
+    past: /曾(?:经)?|当初|当时|以前|之前|先前|起初|起先|最初|原先|早先|一开始|原来|(?:首发|旧|老|上(?:一|个)?)(?:版本?|补丁)|更新前|前几版|上周|去年|前阵子|过去(?:的|会)|那时/,
+    now: /现在|如今|目前|这(?:一|个)?(?:版本?|次|回)|最新(?:版|补丁)|今天|刚才|刚刚|至今|到现在|更新(?:以|之)?后|补丁(?:以|之)?后|改完后|后来|结果|实际(?:上)?|实测/,
+    vague: /出(?:了)?问题|有(?:些|点)?问题|有毛病|有bug|不对劲|有点怪|奇怪|怪怪的|太差|很差|差劲|稀烂|很烂|烂透|真烂|糟糕|离谱|垃圾|一塌糊涂|拉胯|不行|不太行|不好|难受|太糟|不喜欢|差评|恶心|没反应|没响应|有异常|失灵|失效|坏了|不能用|用不了|没法用|不好用|不工作|难用|不正常|有点问题/,
+    speaker: /听说|据说|据称|传闻|传言|听人说|有人|别人|人家|大伙都说|听朋友|评论区|评论里|热评|群里|网上说|(?:官方|开发者|开发组|厂商|作者|客服|补丁说明|补丁日志|公告|更新日志|日志|新闻|帖子|攻略|帖子里|论坛).{0,6}(?:说|写|称|报|提到|显示|承诺|提及|反馈|表示|修复了)|(?:我(?:的)?|有个|一个)?(?:网友|同学|同事|主播|队友|室友|朋友|好友|舍友|群友|群主|我哥|我弟|他|她|他们|别的玩家)(?:手柄|那|有|的|在|也|那边|的|用|说|称|都|反馈|表示|遇到|反映|告诉|抱怨|玩|会|一|总|讲|更新|进)/,
+    self: /我(?:这(?:里|边|台|儿|次)|试|看|这|自己|本人|却|反而|倒|实际|现在|还是|也|就|没|遇到|碰到|用|刚|一|的(?:游戏|手柄|电脑|存档|客户端))|本人|亲测|实测|自己试/,
+    conditional: /如果|假如|假设|要是|要不是|倘若|万一|假使|以为|还以为|本以为|是不是|有没有|会不会|好(?:了)?没$|是否|不确定|不知道|不知道是不|没试过|可能会|据我猜|也许|貌似|听起来|担心|害怕|怕它|怕又|说不准|没准|暂时没/,
+    ask: /希望|建议|拜托|请求|求(?:你|个|救|修|改|加|重|出|给|优化|汉化|求)|能否|可否|能不能|可不可以|能不[能]?给|请(?:给|加|补|修|改|把|优化|支持|增加)|想要|最好(?:加|能|把)|什么时候(?:能|才|可以)|麻烦(?:你|修|改|看)|想让|期待(?:加入|支持|增加)|能加|加个|给个|得修|快修|赶紧修/,
+    irony: /才(?:有)?怪|个鬼|个锤子|个屁|个寂寞|个毛|个头|就怪了|信你个|骗谁|才不信|并没有[啊吧]?$|呵呵.{0,3}才/,
+    contrast: /^(?:可是|不过|但是|但|然而|可我|反而|却|实际|其实|结果|偏偏|而是|倒是|只是)/
+  };
+
+  function splitReview(chars) {
+    const pieces = [];
+    let left = 0, quoteDepth = 0, sinceQuote = false, before = '';
+    function cut(right, delimiter) {
+      let a = left, b = right;
+      while (a < b && /\s/u.test(chars[a])) a++;
+      while (a < b && /\s/u.test(chars[b - 1])) b--;
+      if (a < b) {
+        const raw = chars.slice(a, b).join('');
+        const value = raw.normalize('NFKC').toLowerCase().replace(/[\s\u200b-\u200f\ufeff]+/gu, '');
+        if (value) pieces.push({start: a, end: b, value, before, after: delimiter,
+                                quoted: sinceQuote || /^[“「『"]/.test(value)});
+        before = delimiter;
+      } else if (delimiter && !/[,，、]/.test(delimiter)) before = delimiter;
+      sinceQuote = quoteDepth > 0;
+      left = right;
+    }
+    const join = /(?:但(?:是)?|不过|然而|反而|而是|结果|可是|却|只是|因为|现在|如今|今天|后来|而且|并且|同时|另外|接着|实际上|事实上|至今|更新(?:之|以)?后|补丁(?:之|以)?后|这(?:一|个)?版本?|这次|上周|昨天|(?:我这边|我这里|我自己|亲测|实测))/y;
+    const raw = chars.join('');
+    for (let i = 0, pos = 0; i < chars.length; pos += chars[i++].length) {
+      const c = chars[i];
+      if (/[。！？!?；;，,、：:\n\r…]/.test(c) || (c === '.' && !/\d/.test(chars[i+1] || ''))) {
+        cut(i, c);
+        left = i + 1;
+        continue;
+      }
+      if (!quoteDepth && i > left) {
+        join.lastIndex = pos;
+        if ((join.test(raw) && chars[i - 1] !== '不' && chars[i - 1] !== '虽' &&
+             !(c === '但' && chars[i-1] === '非') && !/[在到]/.test(chars[i-1])) ||
+            i - left >= 240) cut(i, '');
+      }
+      if (/[“「『]/.test(c)) quoteDepth++;
+      else if (/[”」』]/.test(c)) quoteDepth = Math.max(0, quoteDepth - 1);
+      else if (c === '"') quoteDepth = quoteDepth ? 0 : 1;
+    }
+    cut(chars.length, '');
+    return pieces;
+  }
+
+  function findTopic(s, fallback) {
+    // When several objects occur, the affected one generally follows the action.
+    let index = -1, topic = fallback;
+    for (const [t, pattern] of Object.entries(subjects)) {
+      if (t === 'other') continue;
+      const at = s.search(pattern);
+      if (at > index) { index = at; topic = t; }
+    }
+    return topic || (subjects.other.test(s) ? 'other' : '');
+  }
+
+  function action(s) {
+    const pair = actions.find(([pattern]) => pattern.test(s));
+    return pair ? pair[1] : '';
+  }
+
+  function detect(s, topic, context, previous) {
+    const results = [];
+    function add(t, key, match, issue, generic = false) {
+      if (results.some(x => x.topic === t && x.key === key)) return;
+      results.push({topic: t, key, at: match ? match.index : 0, word: match ? match[0] : '', issue, generic});
+    }
+    const localized = subjects.localization.test(s) || (context === 'localization' && !/剧情|攻略|说明书|评价/.test(s)) ||
+      /把.{1,14}(?:翻成|译成|翻译成)|译.{0,3}不通|写反|出发地.{0,6}目的地|左转.{0,8}右转/.test(s);
+    if (localized && !/(?:的是|的只是|的其实是)(?:攻略|帖子|评论|社区|玩家|我自己)/.test(s)) {
+      for (const [key, pattern, title] of language) {
+        const match = pattern.exec(s);
+        if (!match) continue;
+        if (key === 'missing' && /没有(?:中文|简中|翻译|字幕)(?:问题|错误)|没有翻译(?:错|问题|出错)|没翻错|没有(?:以前|那么|之前|再|旧版|太大|明显|任何)/.test(s)) continue;
+        let issue = title;
+        if (key === 'encoding' && /字幕/.test(s)) issue = 'Garbled Chinese subtitles';
+        if (key === 'read' && /对白|对话|台词/.test(s)) issue = 'Chinese dialogue is hard to follow';
+        add('localization', key, match, issue);
+      }
+    }
+    const disconnect = /掉线|断线|断连|断联|断开连接|连接中断|断掉|失去连接|断了|掉了线|掉连接|(?:老是?|还在|总是?|经常|时不时|还是|就|天天|动不动|又|再也没|不再)断(?:$|啊|呀|过)/g;
+    for (const disconnected of s.matchAll(disconnect)) {
+          if (/声音断了|折断了|中断了|断了腿|打断了/.test(s)) continue;
+      const owner = s.slice(0, disconnected.index).split(/和|跟|以及|同时|还有/).at(-1);
+      const t = subjects.controller.test(owner) || (context === 'controller' && !/网|服务器|匹配|联机/.test(owner))
+        ? 'controller' : 'network';
+      if (/掉线|断线|断连|断联|断开连接|连接中断|掉了线/.test(disconnected[0]) || ['controller','network'].includes(context) || subjects.controller.test(s) || subjects.network.test(s)) {
+        add(t, 'link', disconnected, t === 'controller' ? 'Controller disconnects' : 'Network disconnection');
+      }
+    }
+    for (const [t, key, pattern, title, requires] of symptoms) {
+      const match = pattern.exec(s);
+      if (!match || (requires && !requires.test(s) && t !== context)) continue;
+      // "I had a meltdown", "the economy collapsed" and game terms aren't crashes.
+      if (key === 'crash' && /心态|心情|精神|笑|服务器|人设|数值|剧情|经济|我(?:人|都)?崩/.test(s) && !/闪退|游戏崩|程序崩|crash/.test(s)) continue;
+      if (key === 'launch' && /进不去(?:房间|背包|菜单|地图|副本)|(?:站|门|房间|地图|菜单|背包|服务器)进不去/.test(s)) continue;
+      if (key === 'delay' && /延迟/.test(s) && t === 'network' && subjects.controller.test(s)) continue;
+      if (key === 'freeze' && /(?:按键|手柄|按钮|输入|鼠标|键盘).{0,6}(?:没|无)响应/.test(s)) continue;
+      if (key === 'interaction' && /游戏打不开|打不开游戏/.test(s)) continue;
+      if (key === 'connect' && results.some(x => x.key === 'detect')) continue;
+      if (key === 'write' && /无法保存(?:设置|键位)|不能保存(?:设置|键位)/.test(s)) continue;
+      if (key === 'loss' && /进度条|剧情|回忆/.test(match[0])) continue;
+      if (key === 'error' && results.some(x => x.key === 'read')) continue;
+      if (key === 'skip' && /跳不过(?:去|平台|坑|障碍)/.test(s)) continue;
+      let issue = title;
+      if (key === 'launch' && /离线|断网/.test(s)) issue = 'Cannot launch the game offline';
+      if (key === 'frames' && /帧数低|帧率低|低帧|一秒/.test(s)) issue = 'Low frame rate';
+      if (key === 'loss' && /存档|丢档|档没|档丢/.test(s)) issue = 'Save file lost';
+      add(t, key, match, issue);
+    }
+    if (!results.length && previous && /(?:回|变回|恢复)(?:了)?默认/.test(s) && previous.topic === 'controller') {
+      add('controller','bindReset',null,'Custom bindings revert to defaults');
+    }
+    if (!results.length && topic === 'controller' && /没(?:有)?反应|失灵|不灵|按不动|没响应|无响应|没用|不响应/.test(s)) {
+      add(topic, 'input', null, 'Controller input not registered');
+    }
+    if (!results.length && aspect.ask.test(s)) {
+      const request = requested.find(([,pattern]) => pattern.test(s));
+      if (request) add(request[0], 'feature', null, request[2]);
+    }
+    if (!results.length && localized && /说好的.{0,6}(?:中文|汉化|简中|翻译)呢$/.test(s)) {
+      add('localization', 'missing', null, 'Availability of promised Chinese localization');
+    }
+    // A generic target is allowed only with an explicit negative or repair cue.
+    // Avoid inventing an issue for praise, bare product names or unrelated words.
+    if (!results.length && topic &&
+        (aspect.vague.test(s) || aspect.unrepaired.test(s) || aspect.reappeared.test(s) ||
+         aspect.ask.test(s) || aspect.repair.test(s) || /才怪|才有怪|个鬼|^并没有$|修好了吗|修复了吗|好了没有|还在|照旧|没再|没变|还是会|还是有|依然会|仍然会|没(?:有)?遇到|没(?:有)?碰到|又犯了|不再|再也没/.test(s))) {
+      add(topic, 'general', null, labels[topic], true);
+    }
+    return results.sort((a,b) => a.at - b.at);
+  }
+
+  // Distinguish "didn't crash" from "didn't fix the crash". A bare denial
+  // has no implied previous defect. Past experience alone is not current.
+  function classify(s, hit, frame) {
+    const {prior, reported, hypothetical, question, asking} = frame;
+    const prefix = s.slice(0, hit.at);
+    const denied = /(?:没(?:有)?|不(?:会)?|无|未(?:曾)?|不曾|避免|别|禁止)(?:再|出现过?|遇[到见]过?|发生过?|碰到过?|什么|明显|过|任何|怎么|过一次|过类似|严重的)?$/.test(prefix) ||
+      aspect.denial.test(s) || /(?:手柄|按键|网络|游戏)(?:都)?(?:没|无)(?:有)?(?:任何)?(?:问题|异常)/.test(s);
+    const notFixed = aspect.unrepaired.test(s);
+    const fixed = (aspect.repair.test(s) ||
+      (/问题|毛病|闪退|卡顿|断连|掉线|掉帧|黑屏/.test(s) && /(?:终于|已经|总算|问题|毛病)没(?:有)?了|(?:闪退|掉帧|黑屏|断连)没了/.test(s)) ||
+      (hit.topic === 'save' && /回来了|找回来|恢复了/.test(s))) && !/如果|想要|希望/.test(s) && !/(?:存档|档|进度|图标|文字|声音|字幕|按钮|记录|道具|按键).{0,4}(?:消失了|不见了)/.test(s);
+    const stopped = /(?:不会|不再|再也不|没再)(?:掉|丢|断|卡|崩|闪|黑|进不去)|不再|再也没|再也不|再没|没再|未再|没有再|不会再|不复存在/.test(s) ||
+      (denied && (prior || aspect.now.test(s) || /终于|总算|了$/.test(s)) && !/从来|从没|从未/.test(s)) ||
+      (prior && /现在没|现在不|这次没|暂时没|没遇|没再|没事了|正常了|很顺|很流畅|看懂了/.test(s));
+    const repeated = (aspect.reappeared.test(s) || /又没了|又不见了/.test(s)) && !/又.{0,5}又|又不(?:是|会)/.test(s);
+    const current = aspect.ongoing.test(s) || /这次|刚|现在|今天|亲测|实测/.test(s);
+    function state(status, reason) { return {status, reason}; }
+    if (/不用担心|不必担心|无需担心|别怕|不怕|不用怕|没必要担心/.test(s) ||
+        /^(?:没说|我没说|不要说|别说是|不代表|不等于)/.test(s)) return null;
+    if (/没(?:有)?人说|并非|没说过/.test(s)) return null;
+    if (prior && prior.status === 'reported' && denied && !notFixed) return null;
+    if (reported) return state('reported', '复述他人或公告，未确认本人遭遇');
+    if (aspect.irony.test(s) && (fixed || stopped || prior || hit.generic)) {
+      return state('current', '反讽否定了修复或好转');
+    }
+    if (asking && !notFixed && (!aspect.ongoing.test(s) || hit.key === 'feature')) {
+      return state('request', '表达希望、建议或功能诉求');
+    }
+    if (question && !/^(?:为什么|为啥|怎么又|怎么还|咋又|凭什么)/.test(s) && !notFixed) {
+      return state('unclear', '询问状态，不能视为故障已发生或已修复');
+    }
+    if (hypothetical && !(prior && stopped && /暂时没/.test(s))) {
+      return state('unclear', '假设、担忧或不确定的描述');
+    }
+    if (notFixed) return state('current', '明确否定修复或改善');
+    if ((stopped || fixed) && !/(?:修复|修好|解决)(?:了)?(?:以后|之后|后).{0,6}(?:依然|仍然|还是|又)/.test(s)) {
+      return state('resolved', stopped ? '明确表示不再出现或目前未再遇到' : '明确表示修复、恢复或好转');
+    }
+    if (denied || /(?:一点|并|完全|根本|也|倒是)?没(?:有)?(?:出现|碰到|遇到|发生|问题|事|毛病)|从不|不曾/.test(s)) return null;
+    if (aspect.past.test(s) && !aspect.now.test(s) && !/一直.{0,8}到现在/.test(s)) {
+      return state('unclear', '仅说明过去遇到，当前状态未知');
+    }
+    if (repeated || (prior && prior.status === 'resolved' && current && !hit.generic)) {
+      return state('recurring', '出现再次发生的线索');
+    }
+    if (hit.generic && !aspect.vague.test(s) && !aspect.ongoing.test(s)) return null;
+    return state('current', hit.generic ? '明确负面评价，细节仍需核对' : '直接描述问题，未见否定或修复');
+  }
+
+  function analyze(text) {
+    if (typeof text !== 'string' || !text.trim()) return [];
+    const chars = Array.from(text);
+    const pieces = splitReview(chars);
+    const events = [], latest = new Map();
+    let previous = null;
+    for (let i = 0; i < pieces.length; i++) {
+      const row = pieces[i], s = row.value;
+      const hard = /[。.!！?？;；\n\r]/.test(row.before);
+      const reset = /[\n\r]/.test(row.before) || /^(?:因为|所以|我看|反正我|事实上)/.test(s) || aspect.contrast.test(s) || aspect.self.test(s);
+      const last = previous && previous.events.at(-1);
+      const own = findTopic(s, '');
+      const adjacent = previous && row.start - previous.end < 8;
+      const inherits = adjacent && (!hard || aspect.irony.test(s) || aspect.now.test(s) || aspect.reappeared.test(s) ||
+        aspect.repair.test(s) || aspect.unrepaired.test(s) || aspect.ongoing.test(s) ||
+        /^(?:修|好|这|那|已经|再|没|不|暂时|终于|总算|其实|又|刚|但|然而)/.test(s));
+      const context = inherits ? previous.topic : '';
+      const intent = aspect.ask.test(s) || (inherits && !hard && !reset && previous.asking && !last && !/(?:就|每次|经常|老是|一直|动不动)/.test(s));
+      const reported = aspect.speaker.test(s) || (row.quoted && !/[”」』"].{2,}/.test(s)) ||
+        (inherits && !hard && !reset && previous.reported && !/倒是|我试/.test(s));
+      const hypothetical = aspect.conditional.test(s) || (inherits && !hard && !reset && previous.hypothetical && !last && !aspect.now.test(s));
+      const question = /[?？]/.test(row.after) || /[吗嘛]$|好了没$/.test(s);
+      const concrete = action(s);
+      let topic = own || context;
+      if (context === 'localization' && /看懂|读懂|通顺/.test(s)) topic = context;
+      if (!own && !context && adjacent && previous.topic && /^(?:仍然会|还是会|还是有)/.test(s)) topic = previous.topic;
+      if (topic === 'other' && context && /问题|毛病|bug|故障/.test(s)) topic = context;
+      if (!topic && /(?:老毛病|老问题|游戏坏了)/.test(s)) topic = 'other';
+      const hits = detect(s, topic, context, last);
+      const unit = {value: s, end: row.end, start: row.start, topic, events: [], reported, asking: intent,
+                    hypothetical, action: concrete};
+      // A detached follow-up ("opening the map is when it happens") can
+      // clarify the trigger. Do not copy a trigger from an unrelated sentence.
+      if (!hits.length && adjacent && last && concrete && !last.trigger && !reported && !hypothetical &&
+          /最明显|的?时候|就(?:会|这样)|才(?:会|出现)|必现|可复现|就能复现/.test(s)) {
+        last.trigger = concrete;
+        last.end = row.end;
+        unit.events.push(last);
+        unit.topic = last.topic;
+      }
+      const refer = inherits && !hard && !reset && !last && !/没(?:有)?人说/.test(previous.value) &&
+        (previous.action || previous.reported || previous.asking || previous.hypothetical ||
+         (previous.topic && previous.topic !== 'other' && !own));
+      // For adjacent symptoms, isolate local negation and share only explicit
+      // plural aspect, e.g. "both crashes and stalls have been fixed".
+      const coordinated = hits.length > 1 && /(?:和|跟|以及|还有|也没|或)/.test(s);
+      const all = (coordinated && (aspect.denial.test(s) || /^(?:没|无)|不再|没有再|再也没|没再|再也不|没.{0,6}也没/.test(s))) ||
+        /(?:全都|都|一起|全部|一并|统统|均).{0,6}(?:修|好|解决|消失|正常|没|不再|还有|还在|复发)/.test(s);
+      if (all && inherits && !own && last && hits.length <= 1 && (!hits.length || hits[0].generic)) {
+        hits.length = 0;
+        for (const e of previous.events) hits.push({topic: e.topic, key: e.key, issue: e.issue, at: 0, word: '', generic: true});
+      }
+      for (let j = 0; j < hits.length; j++) {
+        const hit = hits[j];
+        const related = latest.get(hit.topic);
+        const prior = related && i - related.index <= 3 &&
+          (related.key === hit.key || related.generic || hit.generic) ? related : null;
+        const lo = j ? hits[j-1].at + hits[j-1].word.length : 0;
+        const hi = j+1 < hits.length ? hits[j+1].at : s.length;
+        const local = hits.length === 1 || all ? s : s.slice(lo, hi);
+        const clue = {...hit, at: hit.at - (all ? 0 : lo)};
+        const frame = {
+          prior, reported, hypothetical, question,
+          asking: intent && !(aspect.ongoing.test(s) && hit.key !== 'feature') &&
+            !(prior && prior.status === 'current' && hit.generic)
+        };
+        let status = classify(local, clue, frame);
+        if (!status) continue;
+        if (status.status === 'reported' && prior && ['current','recurring','resolved'].includes(prior.status)) continue;
+        if (status.status === 'unclear' && prior && prior.status !== 'unclear') continue;
+        const trigger = (hits.length === 1 ? concrete : action(local)) ||
+          (refer && previous.action) || '';
+        // Keep independently reproducible transitions apart. Reappearance after
+        // repair is one timeline even when the new symptom has another trigger.
+        const newScene = prior && trigger && prior.trigger && trigger !== prior.trigger &&
+          !['reported','unclear'].includes(prior.status) && status.status !== 'recurring';
+        const usePrior = prior && !newScene && !(status.status === 'request' && prior.status !== 'request');
+        const start = refer ? previous.start : row.start;
+        if (usePrior) {
+          // A follow-up changes one candidate in place, not a second ticket.
+          // Preserve specific evidence across generic "it's fixed now" clauses.
+          if (!hit.generic && (prior.generic || hit.issue.length > prior.issue.length)) {
+            prior.issue = hit.issue;
+            prior.key = hit.key;
+            prior.generic = false;
+          }
+          if (prior.status === 'recurring' && status.status === 'current') {
+            status = {status: prior.status, reason: prior.reason};
+          }
+          if (trigger) prior.trigger = trigger;
+          else if (prior.status === 'reported' && status.status !== 'reported') prior.trigger = '';
+          Object.assign(prior, status, {end: row.end, index: i});
+          if (!unit.events.includes(prior)) unit.events.push(prior);
+        } else {
+          const e = {topic: hit.topic, key: hit.key, issue: hit.issue, generic: hit.generic,
+                     start, end: row.end, trigger, index: i, ...status};
+          events.push(e);
+          unit.events.push(e);
+          latest.set(hit.topic, e);
+        }
+        unit.topic = hit.topic;
+      }
+      if (row.before === '、' && last && unit.events.length) {
+        unit.events.unshift(...previous.events.slice(-12).filter(e => !unit.events.includes(e)));
+        if (all && unit.events.at(-1).status === 'resolved') {
+          for (const e of unit.events) Object.assign(e, {end: row.end, status: 'resolved', reason: '并列问题一并说明已修复'});
+        }
+      }
+      previous = unit;
+    }
+    const seen = new Set(), result = [];
+    for (const {topic, status, start, end, issue, trigger, reason} of events) {
+      const identity = [topic, status, issue, trigger].join('|');
+      if (seen.has(identity)) continue;
+      seen.add(identity);
+      result.push({topic, status, start, end, quote: chars.slice(start, end).join(''), issue, trigger, reason});
+    }
+    return result;
+  }
+
+  return Object.freeze({analyze});
+});
+
+;
+/* UTC cohorts. An event is evidence within a review, never a separate voter. */
+const Pulse = (() => {
+ 'use strict';
+ const topics=['localization','controller','stability','performance','save','network','balance','ui','content','other'];
+ const states=['current','recurring','resolved','reported','unclear','request'];
+ const active=e=>e.status==='current'||e.status==='recurring';
+ const shift=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+ const range=(day,n)=>({from:shift(day,-n),to:shift(day,n-1)});
+ const pct=(hits,n)=>n?100*hits/n:null;
+ function summary(rows,key='all'){
+   let open=0,resolved=0,positive=0,known=0,hidden=0,seen=0,accepted=0,repeat=0,uncoded=0;
+   for(const r of rows){
+     const es=key==='all'?r.events:r.events.filter(e=>e.topic===key);
+     if(!r.events.length)uncoded++;
+     if(r.vote!==null){known++;if(r.vote)positive++}
+     if(es.some(active)){
+       open++; if(r.vote===true)hidden++;
+       if(es.some(e=>active(e)&&e.checked))accepted++;
+     }
+     if(es.some(e=>e.status==='recurring'))repeat++;
+     if(es.some(e=>e.status==='resolved'))resolved++;
+     if(es.some(e=>e.checked))seen++;
+   }
+   const n=rows.length;
+   return {n,open,resolved,positive,known,hidden,seen,accepted,repeat,uncoded,rate:pct(open,n),rec:pct(positive,known)};
+ }
+ function snapshot(rows,{day,span,hours,unedited,topic}){
+   const {from,to}=range(day,span);
+   const before=[],after=[],missing=[],out=[],daily=new Map();
+   for(let i=-span;i<span;i++)daily.set(shift(day,i),[]);
+   const eligible=rows.filter(r=>(!unedited||!r.edited)&&(hours==='all'||(r.hours!==null&&
+      (hours==='low'?r.hours<2:hours==='mid'?r.hours>=2&&r.hours<10:hours==='high'?r.hours>=10:false))));
+   for(const r of eligible){
+     if(!r.date)missing.push(r);
+     else if(!daily.has(r.date))out.push(r);
+     else{daily.get(r.date).push(r);(r.date<day?before:after).push(r)}
+   }
+   const both=before.concat(after);
+   function pair(key){
+     const a=summary(before,key),b=summary(after,key);
+     return {key,a,b,delta:a.n&&b.n?b.rate-a.rate:null};
+   }
+   const matrix=topics.map(pair).sort((a,b)=>(b.b.open-a.b.open)||(b.a.open-a.a.open)||(b.b.resolved-a.b.resolved));
+   return {from,to,eligible,before,after,both,missing,out,matrix,total:pair('all'),selected:pair(topic),
+     days:Array.from(daily,([date,rs])=>({date,...summary(rs,topic)}))};
+ }
+ function queue(s,{topic,period,status,search,mode}){
+   const source=s[period] instanceof Array?s[period]:s.both.filter(r=>r.date===period);
+   const find=search.trim().toLowerCase();
+   function included(e,r){
+     return (topic==='all'||e.topic===topic)&&(status==='all'||(status==='active'?active(e):status==='hidden'?active(e)&&r.vote===true:
+       status==='accepted'?active(e)&&e.checked:e.status===status));
+   }
+   function matches(r){
+     if(find&&!r.text.toLowerCase().includes(find))return false;
+     if(status==='none')return !r.events.length;
+     if(status==='missed')return !r.events.some(active);
+     return (status==='all'&&topic==='all')||r.events.some(e=>included(e,r));
+   }
+   const rank=r=>mode==='long'?r.text.length:mode==='negative'?Number(r.vote===false):mode==='recent'?0:Math.max(0,...r.events.filter(e=>included(e,r)).map(e=>
+     e.checked?0:(active(e)?(e.status==='recurring'?50:20)+(r.vote===true?10:0)+(e.trigger?5:0):e.status==='unclear'?12:3)));
+   const list=source.filter(matches).map(row=>({row,score:rank(row)}));
+   list.sort((a,b)=>(mode==='latest'?0:b.score-a.score)||b.row.date.localeCompare(a.row.date)||a.row.n-b.row.n);
+   return (mode==='top'?list.slice(0,50):['long','negative','recent'].includes(mode)?list.slice(0,25):list).map(x=>x.row);
+ }
+ function dailyTable(s,topic) {
+   return [['utc','topic','reviews','open_signals','open_percent','resolved_mentions','recurrences',
+     'recommended_with_open_signal','confirmed_open','voted_up','known_votes','recommend_percent'],
+   ...s.days.map(x=>[x.date,topic,x.n,x.open,x.rate?.toFixed(2),x.resolved,x.repeat,x.hidden,x.accepted,x.positive,x.known,x.rec?.toFixed(2)])];
+ }
+ const md=str=>String(str).trim().replace(/[\p{Cc}\p{Cf}]/gu,' ').replace(/[\\<>\[\]#_*`|~!&]/g,c=>'&#'+c.charCodeAt(0)+';').replace(/^([-+=]|\d+[.)])/,m=>'&#'+m.charCodeAt(0)+';'+m.slice(1));
+ function report(s,opts){
+   const {topic,day,game,source,span,hours,unedited,warning}=opts;
+   const {a,b}=s.selected;
+   const show=x=>x.rate===null?'no data':x.open+'/'+x.n+' ('+x.rate.toFixed(1)+'%)';
+   const lines=['# PatchPulse · '+md(game),'',md(source)+' · '+topic+' · UTC',
+    '','Patch day '+day+' · '+span+' days each side · Playtime filter '+hours+' · Exclude known edits '+(unedited?'yes':'no'),
+    '',md(warning),'','## Signals in the selected window','',
+    '- Before '+s.from+' through '+shift(day,-1)+' · '+show(a),
+    '- After '+day+' through '+s.to+' · '+show(b),
+    '- After, still recommending with open signals · '+(b.n?b.hidden:'no data'),
+    '- After, mentioning a resolution · '+(b.n?b.resolved:'no data'),
+    '- After, open signals marked confirmed · '+(b.n?b.accepted:'no data'),
+    '- Outside window · '+s.out.length+' · Without date · '+s.missing.length,
+    '','Rule-based screening with local edits. These rates show flags, not actual issue prevalence. Counts are reviews, once per category. A review may describe both a fix and a current problem. Unknown votes are excluded from recommendation counts. No causal inference or estimate of accuracy. English descriptions are drafts. No review text is included automatically.',
+    '','## Breakdown by topic','',
+    '| Topic | Before, flagged | After, flagged | After, reported improvement | After, confirmed open |',
+    '| --- | ---: | ---: | ---: | ---: |'];
+   for(const g of s.matrix){
+     if(topic!=='all'&&topic!==g.key)continue;
+     if(topic==='all'&&!g.a.open&&!g.b.open&&!g.a.resolved&&!g.b.resolved)continue;
+     lines.push('| '+g.key+' | '+show(g.a)+' | '+show(g.b)+' | '+(g.b.n?g.b.resolved:'no data')+' | '+(g.b.n?g.b.accepted:'no data')+' |');
+   }
+   lines.push('','## Confirmed post-patch items','');
+   let count=0;
+   for(const r of s.after)for(const e of r.events){
+     if(!e.checked||!active(e)||(topic!=='all'&&topic!==e.topic))continue;
+     lines.push('### '+(++count)+'. '+e.topic+' · '+e.status+' · local row '+r.n+' · '+r.date,'',
+       md(e.issue||'Issue needs description')+'','',
+       'Trigger · '+md(e.trigger||'Not established')+'','');
+   }
+   if(!count)lines.push('No post-patch items were marked confirmed in this view. This does not establish that the issue is fixed.','');
+   return lines.join('\n');
+ }
+ // A sidecar contains only explicit decisions. It cannot replace source rows or automatic evidence.
+ async function digest(rows){
+   const bytes=new TextEncoder().encode(JSON.stringify(rows.map(r=>[r.n,r.text,r.vote,r.hours,r.date,!!r.edited])));
+   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ }
+ function decisions(rows){
+   return rows.filter(r=>r.dirty).map(r=>({n:r.n,events:r.events.map(e=>({
+     start:e.start,end:e.end,topic:e.topic,status:e.status,issue:e.issue,trigger:e.trigger,checked:!!e.checked
+   }))}));
+ }
+ function restore(rows,sidecar,hash){
+   const fail=()=>{throw new Error('Invalid changes / 核对记录格式不正确')};
+   if(!sidecar||sidecar.schema!=='PatchPulse.edits.08'||!hash||sidecar.hash!==hash)
+     throw new Error('File mismatch / 只可载入同一批、相同顺序的评测记录');
+   if(!Array.isArray(sidecar.changes)||sidecar.changes.length>rows.length)fail();
+   const map=new Map(rows.map(r=>[r.n,r])),edits=new Map();
+   for(const item of sidecar.changes){
+     const row=map.get(item?.n);
+     if(!row||edits.has(item.n)||!Array.isArray(item.events)||item.events.length>1000)fail();
+     const text=Array.from(row.text);
+     edits.set(item.n,item.events.map(e=>{
+       if(!e||!topics.includes(e.topic)||!states.includes(e.status)||typeof e.checked!=='boolean'||
+         ![e.trigger,e.issue].every(x=>typeof x==='string'&&x.length<=400)||
+         !Number.isInteger(e.start)||!Number.isInteger(e.end)||e.start<0||e.start>=e.end||e.end>text.length)fail();
+       const {start,end,issue,trigger,status,topic,checked}=e;
+       return {start,end,issue,trigger,status,topic,checked,quote:text.slice(start,end).join(''),reason:'本地核对记录'};
+     }));
+   }
+   for(const r of rows){
+     r.dirty=edits.has(r.n);
+     r.events=edits.get(r.n)||r.auto.map(e=>({...e}));
+   }
+ }
+ return {topics,states,active,pct,shift,range,summary,snapshot,queue,dailyTable,report,digest,decisions,restore};
+})();
+if(typeof module==="object")module.exports=Pulse;
+
+;
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id),P=Pulse;
+ const esc=x=>String(x??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
+ const t=(z,e)=>en?e:z, put=(id,v)=>$(id).textContent=v, on=(id,fn)=>$(id).onclick=fn;
+ const label=k=>({all:t('全部主题','All topics'),localization:t('本地化','Localization'),controller:t('手柄','Controller'),
+   stability:t('稳定性','Stability'),performance:t('性能','Performance'),save:t('存档','Saves'),network:t('网络','Network'),
+   balance:t('平衡难度','Balance'),ui:t('界面','UI'),content:t('玩法内容','Content'),other:t('其他','Other'),
+   current:t('仍存在','Current'),recurring:t('复发','Recurring'),resolved:t('已改善','Resolved'),reported:t('转述','Reported'),
+   unclear:t('待判断','Unclear'),request:t('建议','Request')})[k];
+ const fmt=x=>x==null?'—':x.toFixed(1)+'%';
+ const delta=x=>x==null?'—':(x>=.05?'+':'')+(Math.abs(x)<.05?0:x).toFixed(1);
+ const ratio=(n,total)=>total?n+'/'+total:'—';
+ const days=()=>[1,2,3,7,14,30].map(n=>[n,n+t(' 天',' d')]);
+ const options=(pairs,v)=>pairs.map(([k,a])=>`<option value="${esc(k)}"${String(v)===String(k)?' selected':''}>${esc(a)}</option>`).join('');
+ const setOpts=(id,pairs,v)=>$(id).innerHTML=options(pairs,v??$(id).value);
+ const pack=(pairs)=>pairs.map(k=>[k,label(k)]);
+ const local=location.hostname==='127.0.0.1'&&location.protocol==='http:';
+ const today=()=>new Date().toISOString().slice(0,10);
+ let readerReady=false;
+ const prefersEnglish=()=>location.hash!=='#zh'&&!/^zh(?:-|$)/i.test(navigator.language||'');
+ let en=prefersEnglish(),batch,view,page=0,topic='all',period='both',status='all',inputSteam=false,controller,undo=null,lastChange=0;
+ const perPage=8;
+ const samples=[
+['灯塔列车第二章，一拉汽笛就闪退。',0],
+['中文翻译把左转写成右转了，害我坐反三次。',1],
+['一上车手柄就断连，键鼠正常。',0],
+['站台告示的简中字幕乱码，音乐挺好。',1],
+['简体中文翻译很生硬，好多对话看不懂。',1],
+['雨夜车站很美，原声好听。',1],
+['补丁后拉汽笛不再闪退，终于可以玩了。',1],
+['左转右转那处已经翻对了，现在中文没问题。',1],
+['手柄断连这个老毛病总算治好了。',1],
+['手柄断连上周已经好了，今天一打开地图又断了。',0],
+['翻译改好了才怪，车票上的出发地和目的地还是写反了。',1],
+['听说有人进站就黑屏，我没碰到。',1]];
+ // Hand-written fiction, never used for fitting or evaluation.
+ const extra=[
+  ['下车读条时黑屏了。','港口灯光真好看。','字幕全是乱码。'],
+  ['空格跳过对话很方便。','劝你们戴耳机，听海浪。'],
+  ['地图按钮太小，点不到。','读档后一片黑屏。'],
+  ['方言配音好玩。','列车上的猫可以摸。'],
+  ['镜头有点晕。','手柄断连，拔插也没用。'],
+  ['灯塔门口的译名不统一。','到了山顶开始掉帧。'],
+  ['建议可以自定义车票。','一进车库就闪退。'],
+  ['雨夜还是掉帧。','补丁后字幕终于正常了。'],
+  ['存档还在，谢天谢地。','开地图就黑屏。'],
+  ['有轨电车很可爱。','海边那段终于不掉帧了。'],
+  ['海风吹开信纸那段好美。','喜欢新加的车站广播。'],
+  ['修好闪退了，这回顺利通关。','没找到车站广播的音量选项。'],
+  ['想听老版的站台提示音。','车站广播很有味道。'],
+  ['能不能单独关掉车站广播？','好喜欢那只值班猫。','手柄还是断连。']
+ ];
+ const demoRows=()=>{
+   const base=samples.map(([text,v],i)=>({text,n:i+1,vote:!!v,hours:[.6,1,7,3,11,45,2,6,9,23,3,17][i],date:P.shift('2026-02-01',i)}));
+   extra.forEach((lines,i)=>lines.forEach(text=>base.push({text,n:base.length+1,vote:![13,15,18,22,26,34,42].includes(base.length+1),
+     hours:((base.length*13)%170+4)/10,date:P.shift('2026-01-31',i)})));
+   return base;
+ };
+ function locale(){
+   document.documentElement.lang=en?'en':'zh-CN';document.title='PatchPulse · '+t('补丁复盘','Patch review');
+   for(const el of document.querySelectorAll('[data-en]')){
+     if(!el.dataset.zh)el.dataset.zh=el.textContent;
+     el.textContent=t(el.dataset.zh,el.dataset.en);
+   }
+   put('lang',t('English','中文'));
+   $('caseLink').href=t('index.html#zh','index.html');$('q').placeholder=t('查找原文…','Search reviews…');
+   for(const id of ['span','size'])setOpts(id,days(),$(id).value||7);
+   setOpts('hours',[['all',t('不限时长','Any playtime')],['low','< 2 h'],['mid','2 – < 10 h'],['high','≥ 10 h']]);
+   const methods=[['long',t('长评优先','Longest first')],['negative',t('差评优先','Negative first')],['recent',t('最新优先','Newest first')]];
+   setOpts('strategy',methods);
+   setOpts('mode',[['priority',t('优先核对','Priority')],['top',t('优先看 50 条','First 50')],['latest',t('按最新排序','Most recent')],...methods.map(([k,a])=>[k,a+' · 25'])]);
+ }
+ function config(){
+   return {day:$('day').value,span:+$('span').value,hours:$('hours').value,unedited:$('unedited').checked,topic};
+ }
+ function source(){
+   return batch.demo?t('虚构示例 · '+batch.rows.length+' 条自编评测','Fictional example · '+batch.rows.length+' authored reviews'):
+    batch.steam?'Steam · AppID '+batch.appid+' · '+t('简体中文','Simplified Chinese'):t('本地导入','Local import')+' · '+batch.format;
+ }
+ function title(){return batch.demo?t('灯塔列车 / 1.2','Lighthouse Express / 1.2'):batch.name||t('未命名游戏','Untitled game')}
+ function partial(){
+   const st=batch.steam;
+   return st&&(!st.complete||view.from<batch.from||view.to>batch.to||view.to>=batch.fetchedDay);
+ }
+ function dayCoverage(date){
+   if(!batch.steam)return batch.demo?'demo':'unknown';
+   if(date<batch.from||date>batch.to||date>batch.fetchedDay)return 'uncovered';
+   if(!batch.steam.complete){
+     if(batch.steam.oldest&&date<batch.steam.oldest)return 'uncovered';
+     return 'partial';
+   }
+   return date===batch.fetchedDay?'ongoing':'complete';
+ }
+ function coverage(english){
+   const f=(a,b)=>english?b:a,st=batch.steam,notes=[];
+   if(st){
+     notes.push(f('取数区间 ','Requested ')+batch.from+' – '+batch.to+' · '+f('已扫描 ','Scanned ')+st.scanned+'/'+(st.matched??'?')+f(' 条，可用 ',' reviews, usable ')+batch.rows.length+f(' 条，跳过 ',', skipped ')+st.skipped+f(' 条。','.'));
+     if(partial())notes.push(f('覆盖不全，仅描述已取样本。请缩短范围或重新读取。','Incomplete coverage. Sample only. Narrow the window or fetch again.')+' ['+(st.complete?(view.to>=batch.fetchedDay?'ongoing':'window'):st.reason)+']');
+   }else if(!batch.demo)notes.push(f('仅描述导入样本，未核实是否完整。','Imported sample only. Completeness unknown.'));
+   if(!view.before.length||!view.after.length)notes.push(f('至少一期没有评测，无法比较。','A period is empty. No comparison.'));
+   else if(Math.min(view.before.length,view.after.length)<30)notes.push(f('有一期不足 30 条，样本很小。','Fewer than 30 reviews in a period. Small sample.'));
+   notes.push(f('规则可能漏判或误报。下图仅显示标记占比，不能当作真实投诉率。','Rules can miss or misread reviews. Flag rates do not estimate complaint rates.'));
+   return notes.join(' ');
+ }
+ function draw(){
+   const cfg=config();view=P.snapshot(batch.rows,cfg);
+   const {a,b,delta:d}=view.selected;
+   put('origin',source());put('game',title());
+   put('subtitle',view.from+' – '+view.to+'  ·  '+batch.rows.length+t(' 条载入，',' loaded, ')+view.both.length+t(' 条进入比较',' in window'));
+   $('editFilter').hidden=!batch.steam;
+   put('quality',coverage(en));$('tryFix').hidden=!batch.demo||batch.rows[29].dirty;$('notice').className=partial()||!a.n||!b.n?'warn':'';
+   put('chartTitle',label(topic)+t(' · 规则标记占比',' · Open signals from rules'));
+   $('clearTopic').hidden=topic==='all';
+   const metric=(x,k,txt)=>`<button class="metric ${k}" data-period="${k}" data-status="active"><b>${fmt(x.rate)}</b><small>${txt} · ${ratio(x.open,x.n)}</small></button>`;
+   $('kpi').innerHTML=metric(a,'before',t('补丁前','Before'))+(partial()?'<em> / </em>':'<em>→</em>')+metric(b,'after',t('补丁后','After'))+
+     `<span>${partial()?t('区间未取全','Incomplete window'):d==null?t('缺少对照','No comparison'):delta(d)+t(' 个百分点',' pp')}</span>`;
+   const tr=({key,a,b,delta:d})=>`<button data-topic="${key}" class="tr ${topic===key?'selected':''}" aria-pressed="${topic===key}"><span>${label(key)}</span><span>${ratio(a.open,a.n)}</span><span>${ratio(b.open,b.n)}</span><span class="${partial()?'':d>0?'rise':d<0?'fall':''}">${partial()?'—':delta(d)}</span></button>`;
+   $('topics').innerHTML=`<div class="tr th"><span>${t('主题','Topic')}</span><span>${t('之前','Before')}</span><span>${t('之后','After')}</span><span>${t('百分点','pp')}</span></div>`+
+    [view.total,...view.matrix.filter(r=>r.a.open+r.b.open+r.a.resolved+r.b.resolved||topic===r.key||view.both.some(x=>x.events.some(e=>e.topic===r.key)))].map(tr).join('');
+   const jump=(k,v,st)=>`<button data-period="after" data-status="${st}">${k}<b>${v}</b></button>`;
+   $('signals').innerHTML=jump(t('补丁后 · 推荐且被标记','After · Positive & flagged'),b.n?b.hidden:'—','hidden')+
+     jump(t('提到改善','After · Improved'),b.n?b.resolved:'—','resolved')+jump(t('疑似复发','After · Recurring'),b.n?b.repeat:'—','recurring')+
+     jump(t('已确认仍有问题','After · Confirmed open'),b.n?b.accepted:'—','accepted');
+   const votes=x=>x.known?fmt(x.rec)+' ('+x.positive+'/'+x.known+')':t('无票','No votes');
+   put('basis',t('推荐率（全主题）','Recommendation (all topics) ')+votes(a)+(partial()?' / ':' → ')+votes(b)+'  ·  '+
+    t('无日期 ','Undated ')+view.missing.length+'  ·  '+t('区间外 ','Outside window ')+view.out.length+'  ·  '+t('统计方法与排除项','Method & exclusions'));
+   put('method',t('补丁当天按 UTC 整日计入之后。分母为各期符合筛选的非空评测。仍存在或复发计入分子，每条评测在同一主题下最多一次，全部主题再去重。改善与现存问题可以共存。转述、许愿与不确定不进入问题数。缺日期不进比较，缺推荐票不进推荐率。空白日期不按零算。仅作描述，不代表补丁造成变化。','The entire UTC patch day counts as after. Denominators include all non-empty reviews passing filters in each period. Current or recurring issues count once per review per topic and once overall. Fixes can coexist with open issues. Reports, requests and unclear mentions do not count as open. Unknown votes are excluded from recommendation rates. Missing dates do not enter the comparison. Chart gaps mean no data. No causal inference.'));
+   put('dataNotes',t('空正文跳过 ','Empty rows skipped ')+batch.skipped+' · '+t('被时长或编辑筛选排除 ','Excluded by playtime or edits ')+(batch.rows.length-view.eligible.length)+' · '+t('区间内没有识别到事件 ','Unclassified in window ')+(a.uncoded+b.uncoded)+
+   (batch.steam?' · '+t('本批曾编辑 ','Known edits ')+batch.rows.filter(r=>r.edited).length:'')+' · '+t('已确认代表本地操作或导入的核对记录。','Confirmed means a local edit or imported decision, not independent validation.'));
+   chart();extras();list();
+ }
+let currentScan=null;
+ function stopScan(){
+   if(currentScan){
+     currentScan.ctrl.abort();
+     currentScan.worker?.terminate();
+     if(currentScan.url)URL.revokeObjectURL(currentScan.url);
+     currentScan=null;
+   }
+   $('suggest').setAttribute('aria-busy','false');
+   $('suggest').disabled=!!partial()||Math.min(view.before.length,view.after.length)<2;
+ }
+ function extras(){
+   stopScan();
+   $('term').placeholder=t('输入游戏里的词，如 车站广播','Search a phrase from the game');
+   const scope=view.both.length?view.both:view.eligible;
+   const n=scope.filter(r=>!r.events.some(P.active)).length;
+   $('rank').disabled=!n;
+   put('rank',t('补查 '+Math.min(25,n)+' 条','Read '+Math.min(25,n)+' reviews'));
+   put('rankNote',t('有 '+n+' 条评测未被标为仍有问题。默认从最长的读起。','Read the longest first among '+n+' reviews without open flags.'));
+   put('phraseHint',partial()?t('区间未取全。请缩短取数范围后重读，或输入词查看已有样本。','Incomplete coverage. Fetch a shorter window or search the available reviews.'):
+     $('suggest').disabled?t('前后各需至少 2 条有日期的评测。','Use at least two dated reviews on each side.'):
+     t('补丁前 '+view.before.length+' 条，补丁后 '+view.after.length+' 条。提及变多可能是称赞，也可能是抱怨。',view.before.length+' before · '+view.after.length+' after. Rising mentions may be praise or criticism.'));
+   $('terms').replaceChildren();$('wordstat').replaceChildren();
+ }
+
+ function mentions(){
+   const term=$('term').value.trim().toLowerCase();
+   if(!term){$('term').focus();return}
+   const part=rs=>{if(!rs.length)return t('无数据','No data');const n=rs.filter(r=>r.text.toLowerCase().includes(term)).length;return ratio(n,rs.length)+' ('+fmt(P.pct(n,rs.length))+')'};
+   put('wordstat',term+' · '+part(view.before)+(partial()?' / ':' → ')+part(view.after)+' · '+t('原文提及，不区分褒贬。','Mentions only. Sentiment unknown.'));
+   const action=document.createElement('button');action.className='text';action.textContent=t('查看评测 ↗','Read reviews ↗');
+   action.onclick=()=>{topic='all';resetList();$('q').value=term;draw();$('evidence').scrollIntoView()};
+   $('wordstat').append(action);
+ }
+ on('tryFix',()=>{
+   reset();$('q').value='存档还在';list();$('evidence').scrollIntoView();
+   const detail=$('list').querySelector('.event');
+   if(detail)detail.open=true;
+ });
+ on('rank',()=>{
+   topic='all';resetList();status='missed';$('mode').value=$('strategy').value;draw();$('evidence').scrollIntoView();
+ });
+ on('findTerm',mentions);$('term').onkeydown=e=>{if(e.key==='Enter')mentions()};
+ $('term').oninput=()=>put('wordstat','');
+
+
+ function displayPhrases(job,result){
+   if(job!==currentScan)return;
+   stopScan();
+   const area=$('terms');area.replaceChildren();
+   if(!result.items.length)area.textContent=result.limited?t('超出导入范围。可输入关键词查看。','Input exceeds supported limits. Search a phrase directly.'):t('没有符合条件的上升短语（至少两份不同正文、G² ≥ 1）。仍可输入关键词查原文。','No rising phrase had both two distinct sources and G² ≥ 1. You can still search the reviews directly.');
+   for(const item of result.items){
+     const key=document.createElement('button'),counts=document.createElement('span');
+     key.textContent=item.term;
+     counts.textContent=item.before+' → '+item.after;
+     key.append(counts);
+     key.onclick=()=>{$('term').value=item.term;mentions()};
+     area.append(key);
+   }
+   if(result.items.length){
+     const tip=document.createElement('div');tip.className='explain';
+     tip.textContent=t('两期没有变化时也会列出词，请点开原文判断。数字为补丁前 → 后的提及条数，排序时合并重复正文。','Phrases can surface by chance even when nothing has changed. Check the original reviews. Counts show before → after. Ranking groups repeated texts.');
+     area.prepend(tip);
+   }
+ }
+ // The worker is made only from the compiled application. Review text travels
+ // as plain data. If workers are unavailable, the identical scan yields in slices.
+ on('suggest',()=>{
+   if($('suggest').disabled||currentScan)return;
+   const job=currentScan={ctrl:new AbortController()};
+   const btn=$('suggest');
+   btn.disabled=true;btn.setAttribute('aria-busy','true');
+   put('terms',t('正在比较两个时期的原文…','Comparing the two periods…'));put('wordstat','');
+   const data=[view.before,view.after].map(rows=>rows.map(r=>({text:r.text})));
+   const fallback=async()=>{
+     if(job!==currentScan||job.fallback)return;
+     job.fallback=true;job.worker?.terminate();
+     try{
+       const result=await window.PPPhrases08.sliced(data[0],data[1],job.ctrl.signal);
+       displayPhrases(job,result);
+     }catch{
+       if(job!==currentScan)return;
+       stopScan();put('terms',t('这次没有算完。请缩短日期范围后重试。','Scan failed. Try a shorter window.'));
+     }
+   };
+   try{
+     if(typeof Worker==='undefined'){fallback();return}
+     const workerCode=$('vocabulary').textContent+
+       '\nself.onmessage = async e => { const [a,b]=e.data; try { self.postMessage(await self.PPPhrases08.sliced(a,b)); } catch { self.postMessage(null); } };';
+     job.url=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}));
+     const worker=job.worker=new Worker(job.url);
+     worker.onmessage=e=>e.data?displayPhrases(job,e.data):fallback();
+     worker.onmessageerror=fallback;
+     worker.onerror=e=>{e.preventDefault();fallback()};
+     worker.postMessage(data);
+   }catch{fallback()}
+ });
+ function chart(){
+   const days=view.days,w=Math.max(254,$('chart').clientWidth),h=w<470?195:224,L=39,R=w-10,T=28,B=h-28,step=(R-L)/days.length;
+   const x=i=>L+step*(i+.5),y=v=>B-v/100*(B-T),mid=L+step*days.length/2;
+   let svg=`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="UTC"><rect x="${mid}" y="${T}" width="${R-mid}" height="${B-T}" fill="#fdf1f6"/>`;
+   for(const n of [0,25,50,75,100])svg+=`<path d="M${L} ${y(n)}H${R}" stroke="#e4dfea" stroke-dasharray="3 3"/><text x="${L-6}" y="${y(n)+4}" text-anchor="end">${n}%</text>`;
+   svg+=`<path d="M${mid} 22 V${B}" stroke="#ab2858"/><text x="${mid}" y="14" text-anchor="middle">${t('补丁','Patch')} · ${config().day.slice(5)}</text>`;
+   const times=new Set([0,days.length-1]);
+   if(days.length>4)times.add(days.length/2);
+   if(w>480&&days.length>=8){times.add(Math.floor(days.length/4));times.add(Math.floor(days.length*3/4))}
+   days.forEach((v,i)=>{
+     const color=i<days.length/2?'#4937ae':'#ab2858',prev=days[i-1];
+     if(times.has(i))svg+=`<text x="${Math.max(L,Math.min(w-19,x(i)))}" y="${h-5}" text-anchor="middle">${v.date.slice(5)}</text>`;
+     if(v.n&&prev?.n&&i!==days.length/2)svg+=`<path d="M${x(i-1)} ${y(prev.rate)}L${x(i)} ${y(v.rate)}" stroke="${color}" fill="none" stroke-width="2.4"/>`;
+     if(v.n)svg+=`<circle cx="${x(i)}" cy="${y(v.rate)}" r="${step<9?2.3:4.5}" stroke="white" fill="${color}"/>`;
+   });
+   const info=v=>{
+     const state=dayCoverage(v.date);
+     if(state==='uncovered')return v.date+t(' · 未覆盖',' · Not covered');
+     const incomplete=state==='ongoing'||state==='partial';
+     return v.date+(incomplete?t(' · 部分覆盖',' · Partial'):'')+' · '+(v.n?ratio(v.open,v.n)+' · '+fmt(v.rate):
+       incomplete?t('未取到评测','None retrieved'):t('样本无评测','No reviews in sample'));
+   };
+   days.forEach((v,i)=>{svg+=`<g role="button" tabindex="0" data-i="${i}" class="cell" aria-label="${info(v)}"><rect x="${L+step*i}" width="${step}" y="${T-5}" height="${B-T+10}"/></g>`});
+   $('chart').innerHTML=svg+'</svg>';
+   const hint=()=>put('readout',t('点日期核对当天评测。无评测的日期留空。','Select a day to inspect reviews. Gaps mean no reviews.'));
+   hint();
+   $('chart').querySelectorAll('g').forEach(g=>{
+     const v=days[+g.dataset.i];g.onmouseenter=g.onfocus=()=>put('readout',info(v));g.onmouseleave=g.onblur=hint;
+     g.onclick=()=>jump(v.date,'all');g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}};
+   });
+ }
+
+ function mark(r){
+   let i=0,s='';const text=Array.from(r.text);
+   for(const e of [...r.events].sort((a,b)=>a.start-b.start||b.end-a.end)){
+     if(e.end<=i)continue;
+     s+=esc(text.slice(i,e.start).join(''))+`<mark class="${P.active(e)?'hot':''}">${esc(text.slice(Math.max(e.start,i),e.end).join(''))}</mark>`;
+     i=e.end;
+   }
+   return s+esc(text.slice(i).join(''));
+ }
+ function eventCard(e,i){
+   const add=!e;
+   const head=add?t('＋ 补记遗漏','＋ Add missed issue'):`<span class="pill ${P.active(e)?'hot':''}">${e.checked?'✓ ':''}${label(e.topic)} · ${label(e.status)}</span>${esc(e.issue)}${e.trigger?' / '+esc(e.trigger):''} <span class="text">${t('核对','Review')}</span>`;
+   return `<details class="event" data-index="${i}"><summary>${head}</summary></details>`;
+ }
+ function editor(d,r){
+   const e=r.events[+d.dataset.index];
+   const note=batch.demo&&r.n===30&&!r.dirty&&e?t('示例里的误报。“存档还在”表达庆幸，点“移除此项”后，存档问题就会从图表中扣掉。','False positive in the example. This player is relieved their save survived. Remove this item to correct the chart.') : '';
+   d.insertAdjacentHTML('beforeend',`<div class="editor"><p>${e?esc(e.quote):t('新增项关联整条原文。','The new item refers to the entire review.')}</p>
+   <p>${note|| (e?esc(e.checked?t('已本地确认','Marked confirmed'):t(e.reason,'Rule-based suggestion. Check the original.')):'')}</p>
+   <label>${t('主题','Topic')}<select class="topic">${options(pack(P.topics),e?.topic??(topic==='all'?'other':topic))}</select></label>
+   <label>${t('状态','Status')}<select class="state">${options(pack(P.states),e?.status??'unclear')}</select></label>
+   <label class="wide">${t('英文问题摘要','English issue')}<input maxlength="400" class="issue" value="${esc(e?.issue)}"></label>
+   <label class="wide">${t('英文触发条件','Trigger')}<input maxlength="400" class="trigger" placeholder="${t('没说就留空','Leave blank if unknown')}" value="${esc(e?.trigger)}"></label>
+   <button class="accept primary">${t('确认并更新','Confirm & update')}</button>
+   ${e?`<button class="remove">${t('移除此项','Remove item')}</button>`:''}</div>`);
+   const edit=drop=>{
+     const idx=+d.dataset.index;
+     undo={r,events:r.events.slice(),dirty:r.dirty};lastChange++;
+     if(drop)r.events.splice(idx,1);
+     else{
+       const get=k=>d.querySelector('.'+k).value;
+       r.events[idx]={...(e||{start:0,end:Array.from(r.text).length,quote:r.text,reason:''}),
+         topic:get('topic'),status:get('state'),issue:get('issue').trim(),trigger:get('trigger').trim(),checked:true};
+     }
+     r.dirty=true;draw();
+   };
+   d.querySelector('.accept').onclick=()=>edit(false);
+   if(e)d.querySelector('.remove').onclick=()=>edit(true);
+ }
+ function list(){
+   const periods=[['both',t('前后两期','Both periods')],['after',t('补丁后','After')],['before',t('补丁前','Before')],
+     ['missing',t('无日期','Undated')],['out',t('区间外','Outside window')],['eligible',t('全部日期','All dates')]];
+   if(view.days.some(x=>x.date===period))periods.push([period,period]);
+   if(!periods.some(([k])=>k===period))period='both';
+   setOpts('period',periods,period);
+   setOpts('status',[['all',t('全部状态','All states')],['active',t('仍存在或复发','Open signals')],['hidden',t('推荐且被标记','Positive & flagged')],
+     ['accepted',t('已确认仍有问题','Confirmed open')],...pack(P.states),['none',t('没有识别到事件','Unclassified')],['missed',t('未标为仍有问题','No open flag')]],status);
+   const mode=$('mode').value;
+   const matches=P.queue(view,{topic,period,status,mode,search:$('q').value});
+   const max=Math.max(1,Math.ceil(matches.length/perPage));
+   page=Math.min(max-1,Math.max(0,page));
+   $('prev').disabled=!page;$('next').disabled=page===max-1;put('page',(page+1)+' / '+max);
+   put('count',label(topic)+' · '+matches.length+t(' 条',' reviews'));
+   put('listNote',(['long','negative','recent'].includes(mode)?t('按所选顺序取前 25 条。','Up to 25 reviews in the selected order.'):mode==='latest'?t('按日期从新到旧。','Newest first.'):t('未确认的复发优先，再看推荐票里的问题和有触发条件的项目。','Unconfirmed recurrence first, then positive reviews with issues and known triggers.'))+
+     t(' 展开标签核对。这里的筛选只影响列表。',' Expand a label to verify. List filters do not change totals.'));
+   $('undo').hidden=!undo;
+   const slice=matches.slice(page*perPage,(page+1)*perPage);
+   $('list').innerHTML=slice.map(r=>`<div class="review" data-row="${r.n}"><div class="reviewMeta"><b>#${r.n} · ${r.date||t('日期未知','Undated')}</b>
+     <span>${r.vote===null?t('推荐未知','Unknown vote'):r.vote?t('推荐','Recommended'):t('不推荐','Not recommended')}</span>
+     <span>${r.hours===null?'':+r.hours.toFixed(2)+' h'}</span>${r.edited?t('曾编辑','Edited'):''}${r.dirty?t(' · 本地已修改',' · Edited here'):''}</div>
+     <p class="body">${mark(r)}</p>${r.events.map(eventCard).join('')}${eventCard(null,r.events.length)}</div>`).join('')||
+     `<p class="empty">${t('当前筛选没有评测。试试清除核对筛选或调整补丁日期。','No matches. Clear filters or change the patch day.')}</p>`;
+   $('list').querySelectorAll('.review').forEach((el,i)=>el.querySelectorAll('details').forEach(d=>{
+     d.ontoggle=()=>{if(d.open&&!d.querySelector('.editor'))editor(d,slice[i])};
+   }));
+ }
+ function jump(p,s){
+   period=p;status=s;page=0;$('q').value='';$('mode').value='priority';list();$('evidence').scrollIntoView();
+ }
+ function resetList(){period=view.both.length?'both':'eligible';status='all';$('q').value='';$('mode').value='priority';page=0}
+ function reset(){
+   topic='all';$('day').value=batch.day;$('span').value=batch.span;$('hours').value='all';$('unedited').checked=false;
+   view=P.snapshot(batch.rows,config());resetList();draw();
+ }
+ function mount(data){batch=data;$('term').value='';undo=null;lastChange=0;reset();window.scrollTo(0,0)}
+ function analyze(r){r.auto=window.PPEvents08.analyze(r.text);r.events=r.auto.map(e=>({...e}));return r}
+ function demo(){mount({demo:true,rows:demoRows().map(analyze),day:'2026-02-07',span:7,skipped:0})}
+ function download(name,content,type){
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ }
+ function csv(name,rs){download(name,'\uFEFF'+ppCsv(rs),'text/csv;charset=utf-8')}
+ function exportInfo(){
+   put('exportInfo',label(topic)+' · '+view.from+' – '+view.to+' · '+t('两份导出沿用上方图表范围，不受原文列表筛选影响。英文工单只含补丁后已确认仍存在或复发的事件。','Both exports follow the chart, ignoring list filters. Only confirmed post-patch open or recurring events enter the handoff.'));
+ }
+ on('export',()=>{put('outMsg','');exportInfo();$('output').showModal()});
+ on('daily',()=>{
+   const table=P.dailyTable(view,topic);
+   for(const [i,row] of table.entries()){
+     const state=dayCoverage(row[0]);
+     if(i&&(state==='uncovered'||(!row[2]&&['partial','ongoing'].includes(state))))row.fill(null,2);
+     row.push(...(i?[$('day').value,$('hours').value,$('unedited').checked,partial()?'partial':batch.steam?'complete':batch.demo?'demo':'unknown',state]:
+        ['patch_utc','hours_filter','exclude_known_edits','coverage','day_coverage']));
+   }
+   csv('PatchPulse-daily.csv',table);
+ });
+ on('brief',()=>download('PatchPulse-handoff.md',P.report(view,{...config(),game:batch.demo?'Lighthouse Express / 1.2':title(),
+   source:batch.demo?'Fictional example · 42 authored reviews':batch.steam?'Steam · AppID '+batch.appid+' · Simplified Chinese':'Local '+batch.format,
+   warning:coverage(true)}),'text/markdown;charset=utf-8'));
+ on('save',async()=>{
+   try{
+     const payload={schema:'PatchPulse.edits.08',hash:await P.digest(batch.rows),changes:P.decisions(batch.rows)};
+     const text=JSON.stringify(payload);if(new Blob([text]).size>32*1024*1024)throw Error('>32 MiB');
+     download('PatchPulse-edits.json',text,'application/json');lastChange=0;
+   }catch(e){put('outMsg',String(e.message))}
+ });
+ on('resume',()=>$('changes').click());
+ $('changes').onchange=async()=>{
+   const f=$('changes').files[0];if(!f)return;
+   try{
+     if(f.size>32*1024*1024)throw Error('>32 MiB');
+     const data=JSON.parse(await f.text());
+     if(!confirm(t('替换本页全部修改？请只使用可信的核对记录。','Replace all current edits? Only use trusted files.')))return;
+     P.restore(batch.rows,data,await P.digest(batch.rows));undo=null;lastChange=0;draw();
+     put('outMsg',t('已载入修改行数 ','Rows with edits ')+data.changes.length);
+   }catch(e){put('outMsg',e instanceof SyntaxError?t('无法读取 JSON。','Invalid JSON.'):e.message)}
+   finally{$('changes').value=''}
+ };
+ function updateRange(){
+   const day=$('cut').value;
+   if(day&&$('cut').checkValidity()){
+     const {from,to}=P.range(day,+$('size').value);
+     put('window',from+' – '+to+' UTC'+(to>=today()?t(' · 含今天或未来，区间尚未结束。',' · Window includes today or future dates.'):''));
+   }else put('window','');
+ }
+ async function probe(){
+   if(!local)return;
+   try{
+     const res=await fetch('/api/health',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(3500)});
+     readerReady=res.ok&&(await res.json()).ok===true;
+   }catch{readerReady=false}
+   if(inputSteam&&!controller){
+     $('go').disabled=!readerReady;
+     put('service',readerReady?t('本机读取器已打开。','Local reader is running.'):t('本机读取器连接失败。请重新打开 Start-PatchPulse.cmd。','Cannot reach the reader. Restart Start-PatchPulse.cmd.'));
+   }
+ }
+ function inputMode(steam){
+   inputSteam=steam;$('localPanel').hidden=steam;$('steamPanel').hidden=!steam;
+   $('csvTab').classList.toggle('on',!steam);$('steamTab').classList.toggle('on',steam);
+   put('message','');put('go',steam?t('从 Steam 读取','Read Steam'):t('分析评测','Analyze'));
+   $('go').disabled=steam&&!readerReady;
+   if(steam&&local){readerReady=false;$('go').disabled=true;probe()}
+   put('service',local?t('正在检查读取器…','Checking the reader…'):
+     t('当前是离线页面。请从本地版文件夹双击 Start-PatchPulse.cmd，在它打开的新页面里读取 Steam。也可在这里直接导入 CSV。','Offline view. Run Start-PatchPulse.cmd in the local package and use the new tab, or import CSV here.'));
+   updateRange();
+ }
+ function openImport(steam){
+   $('name').value='';$('cut').value=batch.demo?P.shift(today(),-7):batch.day;$('size').value=batch.span;
+   put('replaceHint',t('成功载入会替换当前批次。关闭页面前请导出需要的修改。','A successful import replaces the batch. Export any edits before closing.'));
+   inputMode(steam);$('importBox').showModal();
+ }
+ function busy(b){
+   $('importBox').querySelectorAll('input,select,button,textarea').forEach(x=>{if(x.id!=='stop'&&!x.classList.contains('close'))x.disabled=b});
+   $('go').disabled=b||(inputSteam&&!readerReady);
+ }
+ function cancel(){controller?.abort();controller=null;busy(false);$('importBox').close()}
+ function guard(){return !lastChange||confirm(t('还没保存核对记录。丢弃修改并继续？','Discard unsaved decisions?'))}
+ async function load(){
+   const day=$('cut').value,span=+$('size').value;
+   if(!day||!$('cut').checkValidity()){put('message',t('请填有效补丁日期。','Enter a valid patch day.'));return}
+   if(!guard())return;
+   const active=new AbortController(),signal=active.signal;
+   controller=active;busy(true);
+   try{
+     const result={day,span,name:$('name').value.trim(),...P.range(day,span)};
+     let records;
+     if(inputSteam){
+       const appid=$('appid').value.trim();
+       if(!readerReady||!/^\d{1,10}$/.test(appid)||+appid<1||+appid>4294967295)throw Error(t('请输入有效的数字 AppID。','Enter a numeric AppID.'));
+       put('message',t('正在按页读取，可随时取消…','Reading pages. Cancel at any time…'));
+       result.fetchedDay=today();
+       const params=new URLSearchParams({appid,start:result.from,end:result.to,limit:$('limit').value});
+       const res=await fetch('/api/reviews?'+params,{signal,cache:'no-store',credentials:'omit',redirect:'error'});
+       if(!res.headers.get('content-type')?.includes('application/json'))throw Error(t('请重启本机读取器。','Restart the local reader.'));
+       const st=await res.json();if(!res.ok)throw Error(st.error||'Steam connection failed.');
+       if(!Array.isArray(st.rows)||!st.rows.length)throw Error(t('未收到评测，请换日期或检查 AppID。','No reviews. Check dates or AppID.')+' ['+(st.reason||'empty')+']');
+       records=st.rows.map((r,i)=>({n:i+1,text:r.review,vote:r.voted_up,hours:r.hours,date:r.date,edited:r.edited}));
+       const {rows,...meta}=st;result.steam=meta;result.appid=appid;result.name||='AppID '+appid;
+     }else{
+       const f=$('file').files[0],format=$('format').value;
+       if((f?f.size:new Blob([$('paste').value]).size)>8*1024*1024)throw Error('>8 MiB');
+       let content=$('paste').value;
+       if(f){try{content=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())}
+         catch{throw Error(t('请选择 UTF-8 文件。','Use UTF-8 files.'))}}
+       signal.throwIfAborted();result.format=format.toUpperCase();
+       if(!content.trim())throw Error(t('请选文件或粘贴正文。','Choose a file or paste text.'));
+       records=ppParse(content,format);
+     }
+     result.rows=records.filter(r=>r.text.trim());result.skipped=records.length-result.rows.length;
+     if(!result.rows.length)throw Error(t('没有非空评测。','No non-empty reviews.'));
+     let last=0;
+     for(const [i,r] of result.rows.entries()){
+       if(!i||performance.now()-last>40){
+         put('message',t('正在本地分析 ','Analyzing locally ')+i+' / '+result.rows.length);
+         await new Promise(resolve=>setTimeout(resolve,1));signal.throwIfAborted();last=performance.now();
+       }
+       analyze(r);
+     }
+     signal.throwIfAborted();mount(result);$('file').value='';$('paste').value='';$('importBox').close();
+   }catch(e){if(!signal.aborted)put('message',t('未替换当前数据。','Current data retained. ')+
+       (en&&/[\u4e00-\u9fff]/.test(e.message)?'Check CSV headings, quotes, dates, vote values and size limits. ':'')+e.message)}
+   finally{if(controller===active){controller=null;busy(false)}}
+ }
+
+ on('new',()=>openImport(false));on('connect',()=>openImport(true));on('csvTab',()=>inputMode(false));on('steamTab',()=>inputMode(true));
+ on('go',load);on('stop',cancel);$('importBox').oncancel=e=>{e.preventDefault();cancel()};
+ $('importBox').querySelector('.close').onclick=cancel;$('output').querySelector('.close').onclick=()=>$('output').close();
+ $('cut').onchange=$('size').onchange=updateRange;
+ $('file').onchange=()=>{const f=$('file').files[0];if(f){$('paste').value='';$('format').value=/\.txt$/i.test(f.name)?'txt':'csv'}};
+ $('paste').oninput=()=>{if($('paste').value)$('file').value=''};
+ on('template',()=>csv('Lighthouse-2026-02-07.csv',[['review','date','voted_up','hours'],...demoRows().map(r=>[r.text,r.date,r.vote,r.hours])]));
+ on('lang',()=>{en=!en;locale();draw()});
+ window.addEventListener('hashchange',()=>{en=prefersEnglish();locale();draw()});
+ on('demo',()=>{if(guard())demo()});
+ on('reset',reset);
+ for(const id of ['day','span','hours','unedited'])$(id).onchange=()=>{
+   if(!$('day').value||!$('day').checkValidity())$('day').value=batch.day;
+   page=0;period='both';draw();
+   if(!view.both.length){period='eligible';list()}
+ };
+ on('topics',e=>{
+   const k=e.target.closest('button')?.dataset.topic;if(!k)return;
+   topic=k;resetList();draw();
+ });
+ on('clearTopic',()=>{topic='all';resetList();draw()});
+ for(const id of ['kpi','signals'])on(id,e=>{const b=e.target.closest('button');if(b)jump(b.dataset.period,b.dataset.status)});
+ $('period').onchange=()=>{period=$('period').value;page=0;list()};
+ $('status').onchange=()=>{status=$('status').value;page=0;if(['none','missed'].includes(status)&&topic!=='all'){topic='all';draw()}else list()};
+ $('mode').onchange=$('q').oninput=()=>{page=0;list()};
+ on('undo',()=>{if(undo){undo.r.events=undo.events;undo.r.dirty=undo.dirty;undo=null;lastChange++;draw()}});
+ on('clear',()=>{topic='all';resetList();draw()});
+ for(const id of ['prev','next'])on(id,()=>{page+=id==='prev'?-1:1;list();$('evidence').scrollIntoView()});
+ window.addEventListener('beforeunload',e=>{if(lastChange){e.preventDefault();e.returnValue=''}});
+ locale();demo();
+ new ResizeObserver(()=>chart()).observe($('chart'));
+})();
+</script>
+</body></html>

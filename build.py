@@ -35,6 +35,18 @@ def render(study):
     return page.replace("\n", "\r\n").encode("utf-8")
 
 
+def render_lab():
+    page = read("src/lab.html")
+    scripts = "\n;\n".join(read(f"src/{part}.js") for part in ("intake", "events08", "pulse08", "app08"))
+    phrases = read("src/phrases08.js")
+    check("</script" not in (scripts + phrases).lower(), "inline script")
+    for marker, content in {"JS": scripts, "PHRASES": phrases, "CSS": read("src/lab.css"),
+                            "MARK": silk.logo(), "MOTH": silk.moth()}.items():
+        check(page.count(f"@@{marker}@@") == 1, f"lab slot {marker}")
+        page = page.replace(f"@@{marker}@@", content)
+    return page.encode("utf-8")
+
+
 def compute():
     verify_dates(load(ROOT / "data/date-receipt.json"))
     metrics = analyze(load(ROOT / "data/counts.json"))
@@ -51,7 +63,8 @@ def compute():
     embedded = html.escape(page.decode("utf-8").replace("\r\n", "\n"), quote=True)
     desk, count = re.subn(r'(id="case073" srcdoc=")[^"]*(")', lambda m: m[1]+embedded+m[2], desk)
     check(count == 1, "embedded case slot")
-    return {"results/daily.csv": daily_csv(metrics), "docs/index.html": page,
+    return {"results/daily.csv": daily_csv(metrics), "docs/case.html": page,
+            "docs/index.html": page, "docs/lab.html": render_lab(),
             "docs/workbench.html": desk.replace("\n","\r\n").encode("utf-8")}
 
 
@@ -65,7 +78,7 @@ def main():
         if args.write:
             path.write_bytes(result)
         check(path.read_bytes() == result, f"changed output {name}")
-    print("PASS 51 days, 4 periods, 32 topic rows, 8 English notes, post dates, CSV and HTML")
+    print("PASS 0.8.2 lab + case homepage: 51 days, 4 periods, 32 topic rows, 8 English notes, post dates, CSV and HTML")
 
 
 if __name__ == "__main__":

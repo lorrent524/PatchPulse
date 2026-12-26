@@ -1,0 +1,1094 @@
+{
+  "node": "v24.15.0",
+  "hashes": {
+    "tests/bench081.cjs": "7b7bc4fdeb178a7244a9fdd86599b47757ed5f7ff15f5eea726451a03a431483",
+    "src/phrases08.js": "f09d4e8ff94c132832391a9b05138a79539298da17d3914fcd8f4a24d9183a24"
+  },
+  "originalHash": "bbc297aabeced70493bc45f24d4e062a617268f5f6be496ee7a1dc262685801e",
+  "v080": {
+    "mode": "default",
+    "moduleName": "phrases08.js",
+    "target": "坐缆车黑屏",
+    "insertedAfter": 8,
+    "insertedBefore": 0,
+    "lengths": "Unicode code points including spaces, punctuation and line breaks",
+    "timing": "Synchronous discover() only, wall milliseconds, single process, no warmup",
+    "ranking": {
+      "rowsPerPeriod": 200,
+      "trials": 30,
+      "exactFirst": 0,
+      "exactTop8": 0,
+      "limitedRuns": 30,
+      "medianLengthAcrossRuns": 45.5,
+      "medianWallMs": 55.105000000000004,
+      "runs": [
+        {
+          "total": 400,
+          "seed": 810731,
+          "medianLength": 46,
+          "wallMs": 53.725,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "295db8357aeff16c40cc33b7bd342cd1481f66fd8d079c619d0ca70fc890692e"
+        },
+        {
+          "total": 400,
+          "seed": 810732,
+          "medianLength": 46,
+          "wallMs": 54.613,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "3638acc55802ae21b26ad24d8e162d6e4789825482acce3eaf598e63c9842954"
+        },
+        {
+          "total": 400,
+          "seed": 810733,
+          "medianLength": 46,
+          "wallMs": 42.774,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "98cd9829c2e29bb3b922bc2f1f10f8bcf809319ed4fce66ffa51cdcf617f2248"
+        },
+        {
+          "total": 400,
+          "seed": 810734,
+          "medianLength": 46,
+          "wallMs": 48.583,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "79eb96aaf3beac8ddf5fef2d2e0d5c3a32759116be42ffe0ce51731b3d30f2cf"
+        },
+        {
+          "total": 400,
+          "seed": 810735,
+          "medianLength": 45,
+          "wallMs": 50.589,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "bc144ae16bee3e78c06ad177da028a8e81fa332e49f8469b8a9b59e0f374a8be"
+        },
+        {
+          "total": 400,
+          "seed": 810736,
+          "medianLength": 46,
+          "wallMs": 53.218,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "bfe7114298bebbab5dde43419b32b8905b094fa1dbf2c8f6968717e443175f41"
+        },
+        {
+          "total": 400,
+          "seed": 810737,
+          "medianLength": 45.5,
+          "wallMs": 49.47,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "91b741e5a2a0fbb62994e0d87cf7d1e1e28c8f82d9db80fa4a6b88107291db22"
+        },
+        {
+          "total": 400,
+          "seed": 810738,
+          "medianLength": 44.5,
+          "wallMs": 48.57,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "dc3cf8455aa1b9bad1c899ed5115fff7430be90d9de76378f603031bac9b42ef"
+        },
+        {
+          "total": 400,
+          "seed": 810739,
+          "medianLength": 47,
+          "wallMs": 46.16,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "ad723aac1e7d638274e68e3fa7d72f3b67f2ff80492a3833dae3bd78fcfe6c9b"
+        },
+        {
+          "total": 400,
+          "seed": 810740,
+          "medianLength": 46,
+          "wallMs": 59.077,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "5cce00b13b29496d023e82d5a1ff5b62c2017464fe8c74760a626a96353329a5"
+        },
+        {
+          "total": 400,
+          "seed": 810741,
+          "medianLength": 45,
+          "wallMs": 45.883,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "e1fbac4f492bcbe78dad7b3584d4b68124498b21fbb09d47b8159d0a73979e64"
+        },
+        {
+          "total": 400,
+          "seed": 810742,
+          "medianLength": 44,
+          "wallMs": 51.36,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "edd1cdfdc8843a6bfa08e5d12c95536ec4269393b2b8b1fa13c8a1bf8544504f"
+        },
+        {
+          "total": 400,
+          "seed": 810743,
+          "medianLength": 44,
+          "wallMs": 51.545,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "0536fa41fc1e92f4e581d2dca2d41bb7de4408537d495b88a3562a5e643361be"
+        },
+        {
+          "total": 400,
+          "seed": 810744,
+          "medianLength": 44,
+          "wallMs": 62.484,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "3fc7ef4efcb9cb2e3c7b4551437bbf3cc4677245608944f455b399af89236fc7"
+        },
+        {
+          "total": 400,
+          "seed": 810745,
+          "medianLength": 45,
+          "wallMs": 61.272,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "3d3dcad6f808c73829efda95fc1edfa6c85b93c31fa3b70ee8e5a85d5eca8663"
+        },
+        {
+          "total": 400,
+          "seed": 810746,
+          "medianLength": 46,
+          "wallMs": 58.846,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "27db128330d803f9b0d2e0fe699e52af9936648359028d18eba5a3670080ea31"
+        },
+        {
+          "total": 400,
+          "seed": 810747,
+          "medianLength": 45,
+          "wallMs": 49.5,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "0f43281556e90cefaaaf3e11ba4dd43b2cf197fa18ab434b7969cce18a08965b"
+        },
+        {
+          "total": 400,
+          "seed": 810748,
+          "medianLength": 44,
+          "wallMs": 44.889,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "f7b5c3408f6e4ddc785182dba1c32106fdbbc99555103d31e25ec76e97f2e902"
+        },
+        {
+          "total": 400,
+          "seed": 810749,
+          "medianLength": 45,
+          "wallMs": 43.754,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "d453ca4c70734bf2e41791f7cfe4970622d39adbc1539f799e4e1d32febf7f02"
+        },
+        {
+          "total": 400,
+          "seed": 810750,
+          "medianLength": 45,
+          "wallMs": 55.597,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "f9f66b3ba5cb8b1a21979fa35c308d5861f87e989f9983d2f079dc595b5f0624"
+        },
+        {
+          "total": 400,
+          "seed": 810751,
+          "medianLength": 44,
+          "wallMs": 60.689,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "7e8c93de102bc15f675cbda0b7b2d1a7799a84404ff5967c6d70d5677abe1f3d"
+        },
+        {
+          "total": 400,
+          "seed": 810752,
+          "medianLength": 46,
+          "wallMs": 63.255,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "f983df05973abd428196c7a50abd4e7fd17f2eff096f741910644bd75de55461"
+        },
+        {
+          "total": 400,
+          "seed": 810753,
+          "medianLength": 46,
+          "wallMs": 58.279,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "b769c9b704e1e218b2536ed0bd4c85ad6146157a01c12291236934bbb77ef0a4"
+        },
+        {
+          "total": 400,
+          "seed": 810754,
+          "medianLength": 45,
+          "wallMs": 60.686,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "08c13c112481e65462e950829def532070d9af59d69148605973a459ac217fad"
+        },
+        {
+          "total": 400,
+          "seed": 810755,
+          "medianLength": 46,
+          "wallMs": 56.506,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "c6783b60fd4165a36dad044a80a1b19f12881f68bde01fea98ad654dee22a69d"
+        },
+        {
+          "total": 400,
+          "seed": 810756,
+          "medianLength": 46,
+          "wallMs": 61.073,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "7b56812190ff8f6168553b5eba89357bb972de4f3ffbef42c5ec4eeaae591de3"
+        },
+        {
+          "total": 400,
+          "seed": 810757,
+          "medianLength": 46,
+          "wallMs": 61.031,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "205c45d2c5226570258aa5593234076bac7af3be8411cb3d400bd32fd924913c"
+        },
+        {
+          "total": 400,
+          "seed": 810758,
+          "medianLength": 46,
+          "wallMs": 81.278,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "aee94583d85e907e20e13d10c2b8be8393391ca02f49337c8d6f782eb34a0375"
+        },
+        {
+          "total": 400,
+          "seed": 810759,
+          "medianLength": 45.5,
+          "wallMs": 65.863,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "9a2280fdf0ca1f1f3a3c5e5dc3aff70a7bfd3b43fc9b34d32b86cbe7e258e743"
+        },
+        {
+          "total": 400,
+          "seed": 810760,
+          "medianLength": 45,
+          "wallMs": 60.199,
+          "limited": true,
+          "exactRank": null,
+          "returned": 0,
+          "fingerprint": "0bcfcf607bfcbf8a6b90ea7beab4d5b799e9258df7cc89b0b0ae6e1b545255bb"
+        }
+      ]
+    },
+    "capacity": [
+      {
+        "total": 600,
+        "seed": 810761,
+        "medianLength": 45,
+        "wallMs": 60.342,
+        "limited": true,
+        "exactRank": null,
+        "returned": 0,
+        "fingerprint": "2cfc7e97146c8076eab558723b16f54cc4d2a5a58576ec400b787fa5db6f73c7"
+      },
+      {
+        "total": 1392,
+        "seed": 810762,
+        "medianLength": 45,
+        "wallMs": 57.543,
+        "limited": true,
+        "exactRank": null,
+        "returned": 0,
+        "fingerprint": "5cce3d8d1fa71dfdb77b01a73c96cfa778ce133c38e7e563c807af0b2c5b9905"
+      },
+      {
+        "total": 3000,
+        "seed": 810763,
+        "medianLength": 45,
+        "wallMs": 84.974,
+        "limited": true,
+        "exactRank": null,
+        "returned": 0,
+        "fingerprint": "68f62e2702ee69995a5d390b899176f4a00551335f03e9fd8ab2909513b021d7"
+      },
+      {
+        "total": 10000,
+        "seed": 810764,
+        "medianLength": 45,
+        "wallMs": 74.754,
+        "limited": true,
+        "exactRank": null,
+        "returned": 0,
+        "fingerprint": "b41d4b10fa9680513d5be6fa6f7bf7b48f78bf1a57972d8c43462b209b9e675d"
+      }
+    ]
+  },
+  "control": {
+    "mode": "old-rank",
+    "moduleName": "phrases08.js",
+    "target": "坐缆车黑屏",
+    "insertedAfter": 8,
+    "insertedBefore": 0,
+    "lengths": "Unicode code points including spaces, punctuation and line breaks",
+    "timing": "Synchronous discover() only, wall milliseconds, single process, no warmup",
+    "ranking": {
+      "rowsPerPeriod": 200,
+      "trials": 30,
+      "exactFirst": 1,
+      "exactTop8": 3,
+      "limitedRuns": 0,
+      "medianLengthAcrossRuns": 45.5,
+      "medianWallMs": 12.544,
+      "runs": [
+        {
+          "total": 400,
+          "seed": 810731,
+          "medianLength": 46,
+          "wallMs": 26.321,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "295db8357aeff16c40cc33b7bd342cd1481f66fd8d079c619d0ca70fc890692e"
+        },
+        {
+          "total": 400,
+          "seed": 810732,
+          "medianLength": 46,
+          "wallMs": 19.896,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "3638acc55802ae21b26ad24d8e162d6e4789825482acce3eaf598e63c9842954"
+        },
+        {
+          "total": 400,
+          "seed": 810733,
+          "medianLength": 46,
+          "wallMs": 14.249,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "98cd9829c2e29bb3b922bc2f1f10f8bcf809319ed4fce66ffa51cdcf617f2248"
+        },
+        {
+          "total": 400,
+          "seed": 810734,
+          "medianLength": 46,
+          "wallMs": 13.923,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "79eb96aaf3beac8ddf5fef2d2e0d5c3a32759116be42ffe0ce51731b3d30f2cf"
+        },
+        {
+          "total": 400,
+          "seed": 810735,
+          "medianLength": 45,
+          "wallMs": 17.442,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "bc144ae16bee3e78c06ad177da028a8e81fa332e49f8469b8a9b59e0f374a8be"
+        },
+        {
+          "total": 400,
+          "seed": 810736,
+          "medianLength": 46,
+          "wallMs": 18.094,
+          "limited": false,
+          "exactRank": 4,
+          "returned": 8,
+          "fingerprint": "bfe7114298bebbab5dde43419b32b8905b094fa1dbf2c8f6968717e443175f41"
+        },
+        {
+          "total": 400,
+          "seed": 810737,
+          "medianLength": 45.5,
+          "wallMs": 13.034,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "91b741e5a2a0fbb62994e0d87cf7d1e1e28c8f82d9db80fa4a6b88107291db22"
+        },
+        {
+          "total": 400,
+          "seed": 810738,
+          "medianLength": 44.5,
+          "wallMs": 9.125,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "dc3cf8455aa1b9bad1c899ed5115fff7430be90d9de76378f603031bac9b42ef"
+        },
+        {
+          "total": 400,
+          "seed": 810739,
+          "medianLength": 47,
+          "wallMs": 11.638,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "ad723aac1e7d638274e68e3fa7d72f3b67f2ff80492a3833dae3bd78fcfe6c9b"
+        },
+        {
+          "total": 400,
+          "seed": 810740,
+          "medianLength": 46,
+          "wallMs": 12.856,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "5cce00b13b29496d023e82d5a1ff5b62c2017464fe8c74760a626a96353329a5"
+        },
+        {
+          "total": 400,
+          "seed": 810741,
+          "medianLength": 45,
+          "wallMs": 12.57,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "e1fbac4f492bcbe78dad7b3584d4b68124498b21fbb09d47b8159d0a73979e64"
+        },
+        {
+          "total": 400,
+          "seed": 810742,
+          "medianLength": 44,
+          "wallMs": 14.746,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "edd1cdfdc8843a6bfa08e5d12c95536ec4269393b2b8b1fa13c8a1bf8544504f"
+        },
+        {
+          "total": 400,
+          "seed": 810743,
+          "medianLength": 44,
+          "wallMs": 10.774,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "0536fa41fc1e92f4e581d2dca2d41bb7de4408537d495b88a3562a5e643361be"
+        },
+        {
+          "total": 400,
+          "seed": 810744,
+          "medianLength": 44,
+          "wallMs": 9.534,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "3fc7ef4efcb9cb2e3c7b4551437bbf3cc4677245608944f455b399af89236fc7"
+        },
+        {
+          "total": 400,
+          "seed": 810745,
+          "medianLength": 45,
+          "wallMs": 12.994,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "3d3dcad6f808c73829efda95fc1edfa6c85b93c31fa3b70ee8e5a85d5eca8663"
+        },
+        {
+          "total": 400,
+          "seed": 810746,
+          "medianLength": 46,
+          "wallMs": 14.131,
+          "limited": false,
+          "exactRank": 7,
+          "returned": 8,
+          "fingerprint": "27db128330d803f9b0d2e0fe699e52af9936648359028d18eba5a3670080ea31"
+        },
+        {
+          "total": 400,
+          "seed": 810747,
+          "medianLength": 45,
+          "wallMs": 12.106,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "0f43281556e90cefaaaf3e11ba4dd43b2cf197fa18ab434b7969cce18a08965b"
+        },
+        {
+          "total": 400,
+          "seed": 810748,
+          "medianLength": 44,
+          "wallMs": 12.518,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "f7b5c3408f6e4ddc785182dba1c32106fdbbc99555103d31e25ec76e97f2e902"
+        },
+        {
+          "total": 400,
+          "seed": 810749,
+          "medianLength": 45,
+          "wallMs": 10.393,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "d453ca4c70734bf2e41791f7cfe4970622d39adbc1539f799e4e1d32febf7f02"
+        },
+        {
+          "total": 400,
+          "seed": 810750,
+          "medianLength": 45,
+          "wallMs": 11.909,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "f9f66b3ba5cb8b1a21979fa35c308d5861f87e989f9983d2f079dc595b5f0624"
+        },
+        {
+          "total": 400,
+          "seed": 810751,
+          "medianLength": 44,
+          "wallMs": 8.477,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "7e8c93de102bc15f675cbda0b7b2d1a7799a84404ff5967c6d70d5677abe1f3d"
+        },
+        {
+          "total": 400,
+          "seed": 810752,
+          "medianLength": 46,
+          "wallMs": 10.041,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "f983df05973abd428196c7a50abd4e7fd17f2eff096f741910644bd75de55461"
+        },
+        {
+          "total": 400,
+          "seed": 810753,
+          "medianLength": 46,
+          "wallMs": 15.893,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "b769c9b704e1e218b2536ed0bd4c85ad6146157a01c12291236934bbb77ef0a4"
+        },
+        {
+          "total": 400,
+          "seed": 810754,
+          "medianLength": 45,
+          "wallMs": 12.834,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "08c13c112481e65462e950829def532070d9af59d69148605973a459ac217fad"
+        },
+        {
+          "total": 400,
+          "seed": 810755,
+          "medianLength": 46,
+          "wallMs": 12.373,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "c6783b60fd4165a36dad044a80a1b19f12881f68bde01fea98ad654dee22a69d"
+        },
+        {
+          "total": 400,
+          "seed": 810756,
+          "medianLength": 46,
+          "wallMs": 13.002,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "7b56812190ff8f6168553b5eba89357bb972de4f3ffbef42c5ec4eeaae591de3"
+        },
+        {
+          "total": 400,
+          "seed": 810757,
+          "medianLength": 46,
+          "wallMs": 12.096,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "205c45d2c5226570258aa5593234076bac7af3be8411cb3d400bd32fd924913c"
+        },
+        {
+          "total": 400,
+          "seed": 810758,
+          "medianLength": 46,
+          "wallMs": 9.291,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "aee94583d85e907e20e13d10c2b8be8393391ca02f49337c8d6f782eb34a0375"
+        },
+        {
+          "total": 400,
+          "seed": 810759,
+          "medianLength": 45.5,
+          "wallMs": 11.781,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "9a2280fdf0ca1f1f3a3c5e5dc3aff70a7bfd3b43fc9b34d32b86cbe7e258e743"
+        },
+        {
+          "total": 400,
+          "seed": 810760,
+          "medianLength": 45,
+          "wallMs": 8.935,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "0bcfcf607bfcbf8a6b90ea7beab4d5b799e9258df7cc89b0b0ae6e1b545255bb"
+        }
+      ]
+    },
+    "capacity": [
+      {
+        "total": 600,
+        "seed": 810761,
+        "medianLength": 45,
+        "wallMs": 15.899,
+        "limited": false,
+        "exactRank": null,
+        "returned": 8,
+        "fingerprint": "2cfc7e97146c8076eab558723b16f54cc4d2a5a58576ec400b787fa5db6f73c7"
+      },
+      {
+        "total": 1392,
+        "seed": 810762,
+        "medianLength": 45,
+        "wallMs": 39.057,
+        "limited": false,
+        "exactRank": null,
+        "returned": 8,
+        "fingerprint": "5cce3d8d1fa71dfdb77b01a73c96cfa778ce133c38e7e563c807af0b2c5b9905"
+      },
+      {
+        "total": 3000,
+        "seed": 810763,
+        "medianLength": 45,
+        "wallMs": 78.728,
+        "limited": false,
+        "exactRank": null,
+        "returned": 8,
+        "fingerprint": "68f62e2702ee69995a5d390b899176f4a00551335f03e9fd8ab2909513b021d7"
+      },
+      {
+        "total": 10000,
+        "seed": 810764,
+        "medianLength": 45,
+        "wallMs": 319.882,
+        "limited": false,
+        "exactRank": null,
+        "returned": 8,
+        "fingerprint": "b41d4b10fa9680513d5be6fa6f7bf7b48f78bf1a57972d8c43462b209b9e675d"
+      }
+    ]
+  },
+  "v081": {
+    "mode": "default",
+    "moduleName": "phrases08.js",
+    "target": "坐缆车黑屏",
+    "insertedAfter": 8,
+    "insertedBefore": 0,
+    "lengths": "Unicode code points including spaces, punctuation and line breaks",
+    "timing": "Synchronous discover() only, wall milliseconds, single process, no warmup",
+    "ranking": {
+      "rowsPerPeriod": 200,
+      "trials": 30,
+      "exactFirst": 23,
+      "exactTop8": 27,
+      "limitedRuns": 0,
+      "medianLengthAcrossRuns": 45.5,
+      "medianWallMs": 12.175,
+      "runs": [
+        {
+          "total": 400,
+          "seed": 810731,
+          "medianLength": 46,
+          "wallMs": 32.125,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "295db8357aeff16c40cc33b7bd342cd1481f66fd8d079c619d0ca70fc890692e"
+        },
+        {
+          "total": 400,
+          "seed": 810732,
+          "medianLength": 46,
+          "wallMs": 20,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "3638acc55802ae21b26ad24d8e162d6e4789825482acce3eaf598e63c9842954"
+        },
+        {
+          "total": 400,
+          "seed": 810733,
+          "medianLength": 46,
+          "wallMs": 14.593,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "98cd9829c2e29bb3b922bc2f1f10f8bcf809319ed4fce66ffa51cdcf617f2248"
+        },
+        {
+          "total": 400,
+          "seed": 810734,
+          "medianLength": 46,
+          "wallMs": 14.585,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "79eb96aaf3beac8ddf5fef2d2e0d5c3a32759116be42ffe0ce51731b3d30f2cf"
+        },
+        {
+          "total": 400,
+          "seed": 810735,
+          "medianLength": 45,
+          "wallMs": 16.26,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "bc144ae16bee3e78c06ad177da028a8e81fa332e49f8469b8a9b59e0f374a8be"
+        },
+        {
+          "total": 400,
+          "seed": 810736,
+          "medianLength": 46,
+          "wallMs": 14.516,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "bfe7114298bebbab5dde43419b32b8905b094fa1dbf2c8f6968717e443175f41"
+        },
+        {
+          "total": 400,
+          "seed": 810737,
+          "medianLength": 45.5,
+          "wallMs": 13.818,
+          "limited": false,
+          "exactRank": 3,
+          "returned": 8,
+          "fingerprint": "91b741e5a2a0fbb62994e0d87cf7d1e1e28c8f82d9db80fa4a6b88107291db22"
+        },
+        {
+          "total": 400,
+          "seed": 810738,
+          "medianLength": 44.5,
+          "wallMs": 12.43,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "dc3cf8455aa1b9bad1c899ed5115fff7430be90d9de76378f603031bac9b42ef"
+        },
+        {
+          "total": 400,
+          "seed": 810739,
+          "medianLength": 47,
+          "wallMs": 12.653,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "ad723aac1e7d638274e68e3fa7d72f3b67f2ff80492a3833dae3bd78fcfe6c9b"
+        },
+        {
+          "total": 400,
+          "seed": 810740,
+          "medianLength": 46,
+          "wallMs": 14.494,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "5cce00b13b29496d023e82d5a1ff5b62c2017464fe8c74760a626a96353329a5"
+        },
+        {
+          "total": 400,
+          "seed": 810741,
+          "medianLength": 45,
+          "wallMs": 19.604,
+          "limited": false,
+          "exactRank": null,
+          "returned": 8,
+          "fingerprint": "e1fbac4f492bcbe78dad7b3584d4b68124498b21fbb09d47b8159d0a73979e64"
+        },
+        {
+          "total": 400,
+          "seed": 810742,
+          "medianLength": 44,
+          "wallMs": 11.92,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "edd1cdfdc8843a6bfa08e5d12c95536ec4269393b2b8b1fa13c8a1bf8544504f"
+        },
+        {
+          "total": 400,
+          "seed": 810743,
+          "medianLength": 44,
+          "wallMs": 13.376,
+          "limited": false,
+          "exactRank": 2,
+          "returned": 8,
+          "fingerprint": "0536fa41fc1e92f4e581d2dca2d41bb7de4408537d495b88a3562a5e643361be"
+        },
+        {
+          "total": 400,
+          "seed": 810744,
+          "medianLength": 44,
+          "wallMs": 11.687,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "3fc7ef4efcb9cb2e3c7b4551437bbf3cc4677245608944f455b399af89236fc7"
+        },
+        {
+          "total": 400,
+          "seed": 810745,
+          "medianLength": 45,
+          "wallMs": 13.217,
+          "limited": false,
+          "exactRank": 2,
+          "returned": 8,
+          "fingerprint": "3d3dcad6f808c73829efda95fc1edfa6c85b93c31fa3b70ee8e5a85d5eca8663"
+        },
+        {
+          "total": 400,
+          "seed": 810746,
+          "medianLength": 46,
+          "wallMs": 9.005,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "27db128330d803f9b0d2e0fe699e52af9936648359028d18eba5a3670080ea31"
+        },
+        {
+          "total": 400,
+          "seed": 810747,
+          "medianLength": 45,
+          "wallMs": 9.739,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "0f43281556e90cefaaaf3e11ba4dd43b2cf197fa18ab434b7969cce18a08965b"
+        },
+        {
+          "total": 400,
+          "seed": 810748,
+          "medianLength": 44,
+          "wallMs": 9.974,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "f7b5c3408f6e4ddc785182dba1c32106fdbbc99555103d31e25ec76e97f2e902"
+        },
+        {
+          "total": 400,
+          "seed": 810749,
+          "medianLength": 45,
+          "wallMs": 10.017,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "d453ca4c70734bf2e41791f7cfe4970622d39adbc1539f799e4e1d32febf7f02"
+        },
+        {
+          "total": 400,
+          "seed": 810750,
+          "medianLength": 45,
+          "wallMs": 8.45,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "f9f66b3ba5cb8b1a21979fa35c308d5861f87e989f9983d2f079dc595b5f0624"
+        },
+        {
+          "total": 400,
+          "seed": 810751,
+          "medianLength": 44,
+          "wallMs": 7.372,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "7e8c93de102bc15f675cbda0b7b2d1a7799a84404ff5967c6d70d5677abe1f3d"
+        },
+        {
+          "total": 400,
+          "seed": 810752,
+          "medianLength": 46,
+          "wallMs": 10.378,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "f983df05973abd428196c7a50abd4e7fd17f2eff096f741910644bd75de55461"
+        },
+        {
+          "total": 400,
+          "seed": 810753,
+          "medianLength": 46,
+          "wallMs": 9.637,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "b769c9b704e1e218b2536ed0bd4c85ad6146157a01c12291236934bbb77ef0a4"
+        },
+        {
+          "total": 400,
+          "seed": 810754,
+          "medianLength": 45,
+          "wallMs": 10.708,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "08c13c112481e65462e950829def532070d9af59d69148605973a459ac217fad"
+        },
+        {
+          "total": 400,
+          "seed": 810755,
+          "medianLength": 46,
+          "wallMs": 13.806,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "c6783b60fd4165a36dad044a80a1b19f12881f68bde01fea98ad654dee22a69d"
+        },
+        {
+          "total": 400,
+          "seed": 810756,
+          "medianLength": 46,
+          "wallMs": 14.359,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "7b56812190ff8f6168553b5eba89357bb972de4f3ffbef42c5ec4eeaae591de3"
+        },
+        {
+          "total": 400,
+          "seed": 810757,
+          "medianLength": 46,
+          "wallMs": 8.722,
+          "limited": false,
+          "exactRank": 2,
+          "returned": 8,
+          "fingerprint": "205c45d2c5226570258aa5593234076bac7af3be8411cb3d400bd32fd924913c"
+        },
+        {
+          "total": 400,
+          "seed": 810758,
+          "medianLength": 46,
+          "wallMs": 10.309,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "aee94583d85e907e20e13d10c2b8be8393391ca02f49337c8d6f782eb34a0375"
+        },
+        {
+          "total": 400,
+          "seed": 810759,
+          "medianLength": 45.5,
+          "wallMs": 9.668,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "9a2280fdf0ca1f1f3a3c5e5dc3aff70a7bfd3b43fc9b34d32b86cbe7e258e743"
+        },
+        {
+          "total": 400,
+          "seed": 810760,
+          "medianLength": 45,
+          "wallMs": 11.455,
+          "limited": false,
+          "exactRank": 1,
+          "returned": 8,
+          "fingerprint": "0bcfcf607bfcbf8a6b90ea7beab4d5b799e9258df7cc89b0b0ae6e1b545255bb"
+        }
+      ]
+    },
+    "capacity": [
+      {
+        "total": 600,
+        "seed": 810761,
+        "medianLength": 45,
+        "wallMs": 13.005,
+        "limited": false,
+        "exactRank": 1,
+        "returned": 8,
+        "fingerprint": "2cfc7e97146c8076eab558723b16f54cc4d2a5a58576ec400b787fa5db6f73c7"
+      },
+      {
+        "total": 1392,
+        "seed": 810762,
+        "medianLength": 45,
+        "wallMs": 32.327,
+        "limited": false,
+        "exactRank": 1,
+        "returned": 8,
+        "fingerprint": "5cce3d8d1fa71dfdb77b01a73c96cfa778ce133c38e7e563c807af0b2c5b9905"
+      },
+      {
+        "total": 3000,
+        "seed": 810763,
+        "medianLength": 45,
+        "wallMs": 58.734,
+        "limited": false,
+        "exactRank": 3,
+        "returned": 8,
+        "fingerprint": "68f62e2702ee69995a5d390b899176f4a00551335f03e9fd8ab2909513b021d7"
+      },
+      {
+        "total": 10000,
+        "seed": 810764,
+        "medianLength": 45,
+        "wallMs": 234.737,
+        "limited": false,
+        "exactRank": 2,
+        "returned": 8,
+        "fingerprint": "b41d4b10fa9680513d5be6fa6f7bf7b48f78bf1a57972d8c43462b209b9e675d"
+      }
+    ]
+  }
+}

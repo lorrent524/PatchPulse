@@ -1,0 +1,47 @@
+{
+  "engineSha256": "e3dec7eb6abbd5f055c0c92937047edd5c7249d3533f73372e799b5a96ced6b0",
+  "sets": [
+    {
+      "rows": 120,
+      "unknown": 1,
+      "tp": 1,
+      "fp": 2,
+      "fn": 12,
+      "tn": 104,
+      "activeAmongUnknown": 0,
+      "activeOnPositiveVotes": 12,
+      "missedOnPositiveVotes": 11,
+      "missedWithNoEvent": 11,
+      "missedWithAnyEvent": 1,
+      "appid": 620
+    },
+    {
+      "rows": 120,
+      "unknown": 6,
+      "tp": 4,
+      "fp": 1,
+      "fn": 17,
+      "tn": 92,
+      "activeAmongUnknown": 1,
+      "activeOnPositiveVotes": 12,
+      "missedOnPositiveVotes": 11,
+      "missedWithNoEvent": 14,
+      "missedWithAnyEvent": 3,
+      "appid": 1517290
+    },
+    {
+      "rows": 120,
+      "unknown": 2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 12,
+      "tn": 104,
+      "activeAmongUnknown": 0,
+      "activeOnPositiveVotes": 11,
+      "missedOnPositiveVotes": 10,
+      "missedWithNoEvent": 9,
+      "missedWithAnyEvent": 3,
+      "appid": 1091500
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "hashes": {
+    "src/events08.js": "e3dec7eb6abbd5f055c0c92937047edd5c7249d3533f73372e799b5a96ced6b0",
+    "src/rank08.js": "50a55f6ee0beb3311eb4f2079239c6c26ab011b33c21e2e64b209c4567f83bfa",
+    "data/ranker08.json": "ea79ea8cbbe484265605b466dbead41528cc784b8c8727b17e053f1027147e92",
+    "tests/rank-audit08.cjs": "5b24bfe7154f77b71a72d28304696258f13de53066d933a9d5fcf6c188a04012"
+  },
+  "sets": [
+    {
+      "n": 120,
+      "notFlagged": 117,
+      "missed": 12,
+      "pending": 1,
+      "read": {
+        "10": {
+          "hits": 3,
+          "unscored": 0,
+          "chronological": 1,
+          "longest": 3,
+          "negativeFirst": 2,
+          "randomExpected": 1.03
+        },
+        "25": {
+          "hits": 7,
+          "unscored": 1,
+          "chronological": 3,
+          "longest": 8,
+          "negativeFirst": 4,
+          "randomExpected": 2.56
+        },
+        "50": {
+          "hits": 7,
+          "unscored": 1,
+          "chronological": 5,
+          "longest": 12,
+          "negativeFirst": 6,
+          "randomExpected": 5.13
+        }
+      },
+      "appid": 620
+    },
+    {
+      "n": 120,
+      "notFlagged": 114,
+      "missed": 17,
+      "pending": 5,
+      "read": {
+        "10": {
+          "hits": 3,
+          "unscored": 0,
+          "chronological": 2,
+          "longest": 3,
+          "negativeFirst": 6,
+          "randomExpected": 1.49
+        },
+        "25": {
+          "hits": 6,
+          "unscored": 2,
+          "chronological": 3,
+          "longest": 5,
+          "negativeFirst": 7,
+          "randomExpected": 3.73
+        },
+        "50": {
+          "hits": 12,
+          "unscored": 3,
+          "chronological": 9,
+          "longest": 11,
+          "negativeFirst": 11,
+          "randomExpected": 7.46
+        }
+      },
+      "appid": 1517290
+    },
+    {
+      "n": 120,
+      "notFlagged": 118,
+      "missed": 12,
+      "pending": 2,
+      "read": {
+        "10": {
+          "hits": 1,
+          "unscored": 0,
+          "chronological": 1,
+          "longest": 6,
+          "negativeFirst": 3,
+          "randomExpected": 1.02
+        },
+        "25": {
+          "hits": 4,
+          "unscored": 1,
+          "chronological": 2,
+          "longest": 7,
+          "negativeFirst": 4,
+          "randomExpected": 2.54
+        },
+        "50": {
+          "hits": 7,
+          "unscored": 1,
+          "chronological": 3,
+          "longest": 11,
+          "negativeFirst": 5,
+          "randomExpected": 5.08
+        }
+      },
+      "appid": 1091500
+    }
+  ]
+}
